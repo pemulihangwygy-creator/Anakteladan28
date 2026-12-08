@@ -1,0 +1,43 @@
+name: Episode validation and render
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/4cd47589-anakteladan28']
+    paths: ['scenes/**', 'src/**', 'scripts/**', 'skills/**', 'memory/**', 'public/audio/**', 'package.json', '.github/workflows/render.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      approved: ${{ steps.review.outputs.approved }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - id: review
+        run: node scripts/review-output.mjs
+  render:
+    needs: validate
+    if: needs.validate.outputs.approved == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Generate subtitles and render
+        run: node scripts/make-srt.mjs && node scripts/render.mjs
+      - name: Master audio
+        run: ffmpeg -hide_banner -y -i out/raw.mp4 -c:v copy -af 'loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/subuh-khaibar.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subuh-khaibar
+          path: |
+            out/subuh-khaibar.mp4
+            out/subuh-khaibar.srt
+          retention-days: 14

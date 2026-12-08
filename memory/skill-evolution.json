@@ -1,0 +1,8 @@
+{
+  "studio": "Anakteladan28",
+  "episode": "subuh-khaibar",
+  "visualIdentity": "Celestial Desert Astrolabe",
+  "implementedPrimitives": ["deterministic SVG star field", "layered desert landscape", "symbolic radiance", "robed figure", "camel silhouette", "compass ornament", "map", "general sleep chart", "kinetic caption cards", "progress bar"],
+  "limitations": ["Character animation is basic, not a full articulated rig", "Caption timing is estimated, not verified word-level alignment"],
+  "nextQualityGoals": ["accurate audio alignment", "verified editorial script", "review rendered frames and audio"]
+}

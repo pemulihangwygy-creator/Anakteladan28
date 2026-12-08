@@ -1,0 +1,13 @@
+{
+  "channel": "Anakteladan28",
+  "selection": "voice-00",
+  "selectionScope": "Voice ID is available in this session; external reproducibility is not guaranteed by a saved ID or MP3.",
+  "language": "id-ID",
+  "gender": "masculine",
+  "format": "mp3",
+  "sample": "voicebank/anakteladan28-voice-00-sample.mp3",
+  "episodeMaster": "voicebank/VO-Anakteladan28-Narator-Pria-ID-Master.mp3",
+  "driveSample": "1sg81m_4_GfdaQK1ITGXMoZ6V8NSiOgVi",
+  "driveEpisodeMaster": "1QxYzmut3bKZ1avGdOfiYjwipw5bluPwi",
+  "warning": "The saved master contains the first draft of the episode, not an independently reusable voice model."
+}

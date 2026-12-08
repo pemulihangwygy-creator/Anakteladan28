@@ -1,0 +1,18 @@
+{
+  "status": "blocked",
+  "episode": "subuh-khaibar",
+  "reasons": [
+    "Replace y2, y3, y4, y6, y7 and y8: the first draft asserts details not supported by the cited narration or presents interpretations as facts.",
+    "Regenerate the corresponding timings after audio replacement and verify captions against the actual speech."
+  ],
+  "source": "https://sunnah.com/muslim:680a",
+  "context": "https://pubmed.ncbi.nlm.nih.gov/18603220/",
+  "replacementScripts": {
+    "y2": "Peristiwa ini tercatat dalam Shahih Muslim nomor enam ratus delapan puluh, saat Rasulullah pulang dari Khaibar. Rombongan berjalan pada malam hari, hingga rasa kantuk datang dan mereka berhenti untuk beristirahat.",
+    "y3": "Rasulullah meminta Bilal berjaga pada malam itu. Bilal sempat shalat, sementara Rasulullah dan para sahabat tidur. Ketika fajar mendekat, Bilal bersandar pada tunggangannya sambil menghadap arah terbitnya fajar.",
+    "y4": "Namun Bilal pun tertidur. Sebagai pengetahuan tambahan, dorongan tidur dapat meningkat semakin lama seseorang terjaga. Jam biologis juga memengaruhi rasa kantuk. Ini penjelasan umum, bukan diagnosis atas peristiwa yang dialami Bilal.",
+    "y6": "Dalam riwayat ini, Rasulullah memanggil Bilal. Bilal menjelaskan bahwa ia mengalami hal yang sama seperti rombongan lainnya. Alih-alih berlama-lama menyalahkan, beliau mengarahkan mereka untuk melanjutkan perjalanan sebentar.",
+    "y7": "Mereka menuntun tunggangan menjauh dari tempat itu. Riwayat ini menyebut perpindahan tersebut, tetapi tidak menjelaskan alasan psikologisnya. Pelajaran yang bisa kita ambil: ketika terjadi kesalahan yang tidak disengaja, fokuslah pada langkah perbaikan.",
+    "y8": "Setelah berpindah, Rasulullah berwudhu dan meminta Bilal mengumandangkan ikamah. Lalu beliau mengimami shalat Subuh bersama para sahabat. Kisah ini menunjukkan pentingnya segera bertindak, bukan larut dalam kepanikan."
+  }
+}
