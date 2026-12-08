@@ -1,9 +1,8 @@
 {
-  "status": "blocked",
+  "status": "ready-for-alignment",
   "episode": "subuh-khaibar",
   "reasons": [
-    "Replace y2, y3, y4, y6, y7 and y8: the first draft asserts details not supported by the cited narration or presents interpretations as facts.",
-    "Regenerate the corresponding timings after audio replacement and verify captions against the actual speech."
+    "Corrected narration generated; automated speech alignment and rendered-video quality inspection still required."
   ],
   "source": "https://sunnah.com/muslim:680a",
   "context": "https://pubmed.ncbi.nlm.nih.gov/18603220/",

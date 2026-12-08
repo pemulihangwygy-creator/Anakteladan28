@@ -1,11 +1,15 @@
 {
   "studio": "Anakteladan28",
   "watermarkPosition": "top-right",
-  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
   "graphics": "Hand-coded 2D SVG; no generated images or 3D content",
   "episodeCore": "scenes/subuh_khaibar.mjs",
   "sceneModules": "scenes/y1.mjs through scenes/y9.mjs",
-  "captionStatus": "Estimated; requires verified alignment",
-  "deliveryStatus": "Blocked pending editorial review and corrected audio",
+  "captionStatus": "Word-level ASR alignment runs in GitHub Actions; quality review pending",
+  "deliveryStatus": "Awaiting GitHub render and review",
   "voiceRegistry": "memory/voice-registry.json"
 }

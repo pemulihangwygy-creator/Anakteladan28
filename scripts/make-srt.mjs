@@ -10,7 +10,7 @@ for (const scene of scenes) {
   for (const cue of captionCues(scene)) {
     out += `${++id}\n${clock(offset + cue.start)} --> ${clock(offset + cue.end)}\n${cue.text}\n\n`;
   }
-  offset += Math.round(scene.duration * 30) / 30;
+  offset += Math.ceil(scene.duration * 30) / 30;
 }
 mkdirSync('out', {recursive: true});
 writeFileSync('out/subuh-khaibar.srt', out);

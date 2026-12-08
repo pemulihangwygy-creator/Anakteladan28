@@ -5,3 +5,4 @@ dist/
 .remotion/
 *.wav
 *.log
+scenes/alignment.json

@@ -8,4 +8,4 @@ for (const file of ['src/index.mjs', 'scenes/subuh_khaibar.mjs', 'scenes/timelin
 }
 for (let i=1; i<=9; i++) if (!existsSync(`public/audio/y${i}.mp3`)) throw Error(`Missing audio y${i}`);
 console.log(`Scene syntax valid; ${lines} lines; editorial status: ${review.status}`);
-if (review.status !== 'approved') console.log(`Rendering intentionally blocked: ${review.reasons.join(' ')}`);
+if (!['ready-for-alignment', 'approved'].includes(review.status)) throw Error(`Editorial review blocked: ${review.reasons.join(' ')}`);

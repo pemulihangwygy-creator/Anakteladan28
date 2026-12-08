@@ -2261,7 +2261,7 @@ function Captions({scene, frame}) {
   const seconds = frame / 30;
   const cue = captionCues(scene).find(c => seconds >= c.start && seconds < c.end);
   if (!cue) return null;
-  return h('div',{style:{position:'absolute',top:1375,left:85,right:85,textAlign:'center',fontSize:53,lineHeight:1.25,fontWeight:800,color:cream,textShadow:'0 4px 18px #05080f',letterSpacing:-.5}},cue.text);
+  return h('div',{style:{position:'absolute',top:1375,left:85,right:85,textAlign:'center',fontSize:53,lineHeight:1.25,fontWeight:800,color:cream,textShadow:'0 4px 18px #05080f',letterSpacing:-.5}},cue.words.map((word, i) => h('span',{key:i,style:{color:seconds>=word.start && seconds<word.end ? gold : cream}},word.text+' ')));
 }
 
 function Scene({scene, startFrame}) {

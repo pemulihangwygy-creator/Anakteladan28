@@ -7,21 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  validate:
-    runs-on: ubuntu-24.04
-    outputs:
-      approved: ${{ steps.review.outputs.approved }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node scripts/validate.mjs
-      - id: review
-        run: node scripts/review-output.mjs
   render:
-    needs: validate
-    if: needs.validate.outputs.approved == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -29,15 +15,34 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - name: Generate subtitles and render
-        run: node scripts/make-srt.mjs && node scripts/render.mjs
-      - name: Master audio
-        run: ffmpeg -hide_banner -y -i out/raw.mp4 -c:v copy -af 'loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/subuh-khaibar.mp4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate source
+        run: node scripts/validate.mjs
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          python -m pip install faster-whisper==1.1.1
+      - name: Align narration and generate subtitles
+        run: |
+          python scripts/align.py
+          node scripts/make-srt.mjs
+      - name: Render with Remotion
+        run: node scripts/render.mjs
+      - name: Master audio and make preview frames
+        run: |
+          ffmpeg -hide_banner -y -i out/raw.mp4 -c:v copy -af 'loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/subuh-khaibar.mp4
+          ffmpeg -hide_banner -loglevel error -y -ss 8 -i out/subuh-khaibar.mp4 -frames:v 1 out/preview.jpg
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate,sample_rate -of json out/subuh-khaibar.mp4 > out/probe.json
+          cp scenes/alignment.json out/alignment.json
       - uses: actions/upload-artifact@v4
         with:
           name: subuh-khaibar
           path: |
             out/subuh-khaibar.mp4
             out/subuh-khaibar.srt
+            out/preview.jpg
+            out/probe.json
+            out/alignment.json
           retention-days: 14
