@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['arena/4cd47589-anakteladan28']
-    paths: ['.github/render-release-trigger']
+    paths: ['scenes/**', 'src/**', 'scripts/**', 'skills/**', 'memory/**', 'public/audio/**', 'package.json', '.github/workflows/render.yml']
 permissions:
   contents: read
 jobs:
