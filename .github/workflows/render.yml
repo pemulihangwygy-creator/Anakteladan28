@@ -26,7 +26,8 @@ jobs:
           python -m pip install faster-whisper==1.1.1
       - name: Align narration and generate subtitles
         run: |
-          python scripts/align.py
+          set -o pipefail
+          python scripts/align.py 2>&1 | tee /tmp/alignment.log || { echo "::error::$(tail -n 1 /tmp/alignment.log)"; exit 1; }
           node scripts/make-srt.mjs
       - name: Render with Remotion
         run: node scripts/render.mjs
