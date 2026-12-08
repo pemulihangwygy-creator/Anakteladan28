@@ -2191,7 +2191,7 @@ function Radiance({x, y, frame}) {
     svg('circle',{r:73,fill:'#f8d58c',opacity:.28}),
     svg('circle',{r:53,fill:'#ffedbf',opacity:.9}),
     svg('circle',{r:93,fill:'none',stroke:'#f6d89c',strokeWidth:2,opacity:.5}),
-    text(0, 112, 'ﷺ', {textAnchor:'middle',fontSize:36,fill:'#ffedbf'}));
+    path('M-12 111 H12 M0 99 V123','none',{stroke:'#ffedbf',strokeWidth:2,opacity:.7}));
 }
 
 function MapGraphic({frame}) {
