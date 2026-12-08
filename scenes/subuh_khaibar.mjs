@@ -1,2300 +1,2252 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {scenes, sceneFrames, totalFrames, captionCues} from './timeline.mjs';
-import {eased} from '../skills/visual-primitives.mjs';
-export {totalFrames};
+import '@fontsource/eb-garamond/600.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/800.css';
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from 'remotion';
+import {
+  scenes,
+  sceneFrames,
+  totalFrames,
+  captionCues,
+} from './timeline.mjs';
+export { totalFrames };
 
 const h = React.createElement;
-const gold = '#e5b85f';
-const cream = '#fff3dc';
-const teal = '#91d0c1';
-const starField = [
-  {
-    x: 973,
-    y: 812,
-    radius: 2.13,
-    opacity: 0.57,
-  },
-  {
-    x: 256,
-    y: 578,
-    radius: 1.92,
-    opacity: 0.59,
-  },
-  {
-    x: 1018,
-    y: 566,
-    radius: 2.39,
-    opacity: 0.77,
-  },
-  {
-    x: 1028,
-    y: 179,
-    radius: 2.59,
-    opacity: 0.83,
-  },
-  {
-    x: 963,
-    y: 233,
-    radius: 2.43,
-    opacity: 0.65,
-  },
-  {
-    x: 742,
-    y: 518,
-    radius: 2.88,
-    opacity: 0.74,
-  },
-  {
-    x: 403,
-    y: 713,
-    radius: 2.50,
-    opacity: 0.46,
-  },
-  {
-    x: 236,
-    y: 683,
-    radius: 2.55,
-    opacity: 0.82,
-  },
-  {
-    x: 122,
-    y: 679,
-    radius: 1.94,
-    opacity: 0.61,
-  },
-  {
-    x: 537,
-    y: 178,
-    radius: 2.29,
-    opacity: 0.71,
-  },
-  {
-    x: 381,
-    y: 360,
-    radius: 1.98,
-    opacity: 0.69,
-  },
-  {
-    x: 440,
-    y: 451,
-    radius: 1.67,
-    opacity: 0.42,
-  },
-  {
-    x: 244,
-    y: 190,
-    radius: 1.29,
-    opacity: 0.29,
-  },
-  {
-    x: 880,
-    y: 405,
-    radius: 2.63,
-    opacity: 0.44,
-  },
-  {
-    x: 36,
-    y: 188,
-    radius: 1.73,
-    opacity: 0.27,
-  },
-  {
-    x: 432,
-    y: 796,
-    radius: 1.21,
-    opacity: 0.39,
-  },
-  {
-    x: 350,
-    y: 216,
-    radius: 1.24,
-    opacity: 0.29,
-  },
-  {
-    x: 290,
-    y: 812,
-    radius: 1.23,
-    opacity: 0.32,
-  },
-  {
-    x: 151,
-    y: 778,
-    radius: 2.09,
-    opacity: 0.82,
-  },
-  {
-    x: 1001,
-    y: 497,
-    radius: 0.86,
-    opacity: 0.61,
-  },
-  {
-    x: 830,
-    y: 359,
-    radius: 2.43,
-    opacity: 0.41,
-  },
-  {
-    x: 102,
-    y: 782,
-    radius: 1.26,
-    opacity: 0.33,
-  },
-  {
-    x: 1033,
-    y: 634,
-    radius: 1.87,
-    opacity: 0.78,
-  },
-  {
-    x: 819,
-    y: 720,
-    radius: 2.68,
-    opacity: 0.53,
-  },
-  {
-    x: 277,
-    y: 304,
-    radius: 2.44,
-    opacity: 0.67,
-  },
-  {
-    x: 543,
-    y: 265,
-    radius: 0.84,
-    opacity: 0.85,
-  },
-  {
-    x: 950,
-    y: 268,
-    radius: 1.91,
-    opacity: 0.23,
-  },
-  {
-    x: 462,
-    y: 552,
-    radius: 1.61,
-    opacity: 0.76,
-  },
-  {
-    x: 845,
-    y: 230,
-    radius: 2.25,
-    opacity: 0.44,
-  },
-  {
-    x: 517,
-    y: 125,
-    radius: 1.41,
-    opacity: 0.29,
-  },
-  {
-    x: 750,
-    y: 764,
-    radius: 0.85,
-    opacity: 0.35,
-  },
-  {
-    x: 244,
-    y: 561,
-    radius: 2.88,
-    opacity: 0.62,
-  },
-  {
-    x: 184,
-    y: 415,
-    radius: 1.63,
-    opacity: 0.59,
-  },
-  {
-    x: 407,
-    y: 398,
-    radius: 2.01,
-    opacity: 0.27,
-  },
-  {
-    x: 639,
-    y: 312,
-    radius: 1.13,
-    opacity: 0.45,
-  },
-  {
-    x: 90,
-    y: 258,
-    radius: 2.83,
-    opacity: 0.74,
-  },
-  {
-    x: 533,
-    y: 577,
-    radius: 2.03,
-    opacity: 0.45,
-  },
-  {
-    x: 959,
-    y: 498,
-    radius: 1.77,
-    opacity: 0.51,
-  },
-  {
-    x: 189,
-    y: 583,
-    radius: 2.09,
-    opacity: 0.23,
-  },
-  {
-    x: 936,
-    y: 602,
-    radius: 2.18,
-    opacity: 0.62,
-  },
-  {
-    x: 526,
-    y: 412,
-    radius: 1.39,
-    opacity: 0.26,
-  },
-  {
-    x: 791,
-    y: 711,
-    radius: 1.10,
-    opacity: 0.25,
-  },
-  {
-    x: 199,
-    y: 779,
-    radius: 1.48,
-    opacity: 0.73,
-  },
-  {
-    x: 840,
-    y: 443,
-    radius: 1.99,
-    opacity: 0.78,
-  },
-  {
-    x: 32,
-    y: 824,
-    radius: 2.34,
-    opacity: 0.84,
-  },
-  {
-    x: 447,
-    y: 440,
-    radius: 1.07,
-    opacity: 0.75,
-  },
-  {
-    x: 285,
-    y: 309,
-    radius: 1.11,
-    opacity: 0.58,
-  },
-  {
-    x: 787,
-    y: 309,
-    radius: 1.44,
-    opacity: 0.21,
-  },
-  {
-    x: 90,
-    y: 166,
-    radius: 2.13,
-    opacity: 0.53,
-  },
-  {
-    x: 712,
-    y: 663,
-    radius: 2.84,
-    opacity: 0.25,
-  },
-  {
-    x: 621,
-    y: 480,
-    radius: 2.30,
-    opacity: 0.84,
-  },
-  {
-    x: 738,
-    y: 536,
-    radius: 1.36,
-    opacity: 0.26,
-  },
-  {
-    x: 658,
-    y: 498,
-    radius: 1.43,
-    opacity: 0.60,
-  },
-  {
-    x: 509,
-    y: 115,
-    radius: 1.87,
-    opacity: 0.29,
-  },
-  {
-    x: 109,
-    y: 506,
-    radius: 1.38,
-    opacity: 0.65,
-  },
-  {
-    x: 445,
-    y: 325,
-    radius: 0.84,
-    opacity: 0.82,
-  },
-  {
-    x: 388,
-    y: 223,
-    radius: 1.65,
-    opacity: 0.56,
-  },
-  {
-    x: 802,
-    y: 744,
-    radius: 1.50,
-    opacity: 0.63,
-  },
-  {
-    x: 697,
-    y: 100,
-    radius: 0.98,
-    opacity: 0.46,
-  },
-  {
-    x: 660,
-    y: 314,
-    radius: 1.11,
-    opacity: 0.67,
-  },
-  {
-    x: 412,
-    y: 438,
-    radius: 2.20,
-    opacity: 0.75,
-  },
-  {
-    x: 387,
-    y: 171,
-    radius: 1.36,
-    opacity: 0.67,
-  },
-  {
-    x: 789,
-    y: 690,
-    radius: 1.72,
-    opacity: 0.60,
-  },
-  {
-    x: 98,
-    y: 563,
-    radius: 2.58,
-    opacity: 0.39,
-  },
-  {
-    x: 514,
-    y: 686,
-    radius: 2.86,
-    opacity: 0.49,
-  },
-  {
-    x: 733,
-    y: 436,
-    radius: 2.66,
-    opacity: 0.56,
-  },
-  {
-    x: 476,
-    y: 125,
-    radius: 0.77,
-    opacity: 0.58,
-  },
-  {
-    x: 474,
-    y: 148,
-    radius: 1.34,
-    opacity: 0.31,
-  },
-  {
-    x: 227,
-    y: 367,
-    radius: 2.82,
-    opacity: 0.57,
-  },
-  {
-    x: 569,
-    y: 164,
-    radius: 2.70,
-    opacity: 0.59,
-  },
-  {
-    x: 899,
-    y: 495,
-    radius: 1.98,
-    opacity: 0.81,
-  },
-  {
-    x: 455,
-    y: 722,
-    radius: 2.09,
-    opacity: 0.43,
-  },
-  {
-    x: 840,
-    y: 331,
-    radius: 2.35,
-    opacity: 0.81,
-  },
-  {
-    x: 271,
-    y: 544,
-    radius: 1.24,
-    opacity: 0.44,
-  },
-  {
-    x: 629,
-    y: 231,
-    radius: 0.73,
-    opacity: 0.45,
-  },
-  {
-    x: 236,
-    y: 565,
-    radius: 1.68,
-    opacity: 0.36,
-  },
-  {
-    x: 584,
-    y: 585,
-    radius: 0.79,
-    opacity: 0.29,
-  },
-  {
-    x: 204,
-    y: 364,
-    radius: 1.36,
-    opacity: 0.79,
-  },
-  {
-    x: 1023,
-    y: 579,
-    radius: 2.45,
-    opacity: 0.52,
-  },
-  {
-    x: 574,
-    y: 233,
-    radius: 1.02,
-    opacity: 0.48,
-  },
-  {
-    x: 959,
-    y: 702,
-    radius: 2.66,
-    opacity: 0.53,
-  },
-  {
-    x: 927,
-    y: 262,
-    radius: 1.60,
-    opacity: 0.81,
-  },
-  {
-    x: 314,
-    y: 427,
-    radius: 1.72,
-    opacity: 0.70,
-  },
-  {
-    x: 388,
-    y: 709,
-    radius: 1.39,
-    opacity: 0.29,
-  },
-  {
-    x: 360,
-    y: 356,
-    radius: 2.32,
-    opacity: 0.24,
-  },
-  {
-    x: 527,
-    y: 597,
-    radius: 2.21,
-    opacity: 0.60,
-  },
-  {
-    x: 996,
-    y: 686,
-    radius: 1.63,
-    opacity: 0.61,
-  },
-  {
-    x: 903,
-    y: 453,
-    radius: 2.73,
-    opacity: 0.56,
-  },
-  {
-    x: 335,
-    y: 282,
-    radius: 2.41,
-    opacity: 0.25,
-  },
-  {
-    x: 870,
-    y: 810,
-    radius: 1.38,
-    opacity: 0.85,
-  },
-  {
-    x: 1005,
-    y: 241,
-    radius: 2.05,
-    opacity: 0.51,
-  },
-  {
-    x: 378,
-    y: 441,
-    radius: 2.75,
-    opacity: 0.22,
-  },
-  {
-    x: 187,
-    y: 520,
-    radius: 1.87,
-    opacity: 0.30,
-  },
-  {
-    x: 33,
-    y: 817,
-    radius: 1.54,
-    opacity: 0.42,
-  },
-  {
-    x: 163,
-    y: 795,
-    radius: 1.08,
-    opacity: 0.77,
-  },
-  {
-    x: 883,
-    y: 289,
-    radius: 2.89,
-    opacity: 0.36,
-  },
-  {
-    x: 217,
-    y: 165,
-    radius: 2.59,
-    opacity: 0.54,
-  },
-  {
-    x: 830,
-    y: 207,
-    radius: 2.25,
-    opacity: 0.82,
-  },
-  {
-    x: 304,
-    y: 564,
-    radius: 1.71,
-    opacity: 0.83,
-  },
-  {
-    x: 293,
-    y: 723,
-    radius: 1.79,
-    opacity: 0.40,
-  },
-  {
-    x: 326,
-    y: 802,
-    radius: 2.23,
-    opacity: 0.68,
-  },
-  {
-    x: 306,
-    y: 511,
-    radius: 1.61,
-    opacity: 0.65,
-  },
-  {
-    x: 676,
-    y: 787,
-    radius: 2.56,
-    opacity: 0.78,
-  },
-  {
-    x: 955,
-    y: 599,
-    radius: 1.05,
-    opacity: 0.20,
-  },
-  {
-    x: 284,
-    y: 579,
-    radius: 2.02,
-    opacity: 0.49,
-  },
-  {
-    x: 414,
-    y: 274,
-    radius: 0.72,
-    opacity: 0.20,
-  },
-  {
-    x: 359,
-    y: 772,
-    radius: 1.21,
-    opacity: 0.49,
-  },
-  {
-    x: 539,
-    y: 540,
-    radius: 2.31,
-    opacity: 0.82,
-  },
-  {
-    x: 859,
-    y: 763,
-    radius: 2.43,
-    opacity: 0.44,
-  },
-  {
-    x: 352,
-    y: 609,
-    radius: 0.94,
-    opacity: 0.53,
-  },
-  {
-    x: 182,
-    y: 341,
-    radius: 1.41,
-    opacity: 0.44,
-  },
-  {
-    x: 716,
-    y: 421,
-    radius: 1.17,
-    opacity: 0.56,
-  },
-  {
-    x: 75,
-    y: 627,
-    radius: 0.90,
-    opacity: 0.66,
-  },
-  {
-    x: 482,
-    y: 198,
-    radius: 1.12,
-    opacity: 0.52,
-  },
-  {
-    x: 786,
-    y: 380,
-    radius: 1.65,
-    opacity: 0.24,
-  },
-  {
-    x: 209,
-    y: 748,
-    radius: 2.83,
-    opacity: 0.71,
-  },
-  {
-    x: 727,
-    y: 442,
-    radius: 1.69,
-    opacity: 0.67,
-  },
-  {
-    x: 437,
-    y: 234,
-    radius: 2.22,
-    opacity: 0.65,
-  },
-  {
-    x: 858,
-    y: 288,
-    radius: 2.50,
-    opacity: 0.30,
-  },
-  {
-    x: 973,
-    y: 451,
-    radius: 1.34,
-    opacity: 0.39,
-  },
-  {
-    x: 763,
-    y: 795,
-    radius: 2.26,
-    opacity: 0.49,
-  },
-  {
-    x: 989,
-    y: 846,
-    radius: 2.17,
-    opacity: 0.52,
-  },
-  {
-    x: 141,
-    y: 234,
-    radius: 2.85,
-    opacity: 0.42,
-  },
-  {
-    x: 986,
-    y: 735,
-    radius: 1.25,
-    opacity: 0.72,
-  },
-  {
-    x: 936,
-    y: 366,
-    radius: 1.19,
-    opacity: 0.47,
-  },
-  {
-    x: 442,
-    y: 214,
-    radius: 1.40,
-    opacity: 0.57,
-  },
-  {
-    x: 942,
-    y: 802,
-    radius: 2.86,
-    opacity: 0.72,
-  },
-  {
-    x: 224,
-    y: 585,
-    radius: 1.78,
-    opacity: 0.53,
-  },
-  {
-    x: 613,
-    y: 251,
-    radius: 1.38,
-    opacity: 0.25,
-  },
-  {
-    x: 381,
-    y: 328,
-    radius: 1.50,
-    opacity: 0.77,
-  },
-  {
-    x: 101,
-    y: 164,
-    radius: 1.50,
-    opacity: 0.72,
-  },
-  {
-    x: 604,
-    y: 181,
-    radius: 2.23,
-    opacity: 0.49,
-  },
-  {
-    x: 910,
-    y: 207,
-    radius: 1.96,
-    opacity: 0.80,
-  },
-  {
-    x: 1039,
-    y: 809,
-    radius: 0.78,
-    opacity: 0.38,
-  },
-  {
-    x: 987,
-    y: 290,
-    radius: 0.94,
-    opacity: 0.45,
-  },
-  {
-    x: 385,
-    y: 348,
-    radius: 1.47,
-    opacity: 0.82,
-  },
-  {
-    x: 1042,
-    y: 154,
-    radius: 2.20,
-    opacity: 0.67,
-  },
-  {
-    x: 832,
-    y: 441,
-    radius: 1.45,
-    opacity: 0.68,
-  },
-  {
-    x: 133,
-    y: 255,
-    radius: 1.65,
-    opacity: 0.53,
-  },
-  {
-    x: 110,
-    y: 384,
-    radius: 1.24,
-    opacity: 0.28,
-  },
-  {
-    x: 973,
-    y: 359,
-    radius: 2.17,
-    opacity: 0.65,
-  },
-  {
-    x: 250,
-    y: 666,
-    radius: 2.27,
-    opacity: 0.38,
-  },
-  {
-    x: 611,
-    y: 334,
-    radius: 1.63,
-    opacity: 0.48,
-  },
-  {
-    x: 46,
-    y: 335,
-    radius: 2.26,
-    opacity: 0.83,
-  },
-  {
-    x: 619,
-    y: 265,
-    radius: 2.30,
-    opacity: 0.54,
-  },
-  {
-    x: 352,
-    y: 258,
-    radius: 1.31,
-    opacity: 0.28,
-  },
-  {
-    x: 500,
-    y: 236,
-    radius: 1.45,
-    opacity: 0.61,
-  },
-  {
-    x: 231,
-    y: 157,
-    radius: 0.69,
-    opacity: 0.35,
-  },
-  {
-    x: 51,
-    y: 646,
-    radius: 1.63,
-    opacity: 0.48,
-  },
-  {
-    x: 118,
-    y: 392,
-    radius: 2.72,
-    opacity: 0.59,
-  },
-  {
-    x: 647,
-    y: 252,
-    radius: 0.77,
-    opacity: 0.44,
-  },
-  {
-    x: 455,
-    y: 578,
-    radius: 1.41,
-    opacity: 0.41,
-  },
-  {
-    x: 697,
-    y: 636,
-    radius: 2.10,
-    opacity: 0.44,
-  },
-  {
-    x: 626,
-    y: 308,
-    radius: 1.76,
-    opacity: 0.42,
-  },
-  {
-    x: 273,
-    y: 614,
-    radius: 0.83,
-    opacity: 0.30,
-  },
-  {
-    x: 699,
-    y: 472,
-    radius: 2.42,
-    opacity: 0.42,
-  },
-  {
-    x: 1042,
-    y: 277,
-    radius: 2.66,
-    opacity: 0.40,
-  },
-  {
-    x: 486,
-    y: 243,
-    radius: 2.56,
-    opacity: 0.75,
-  },
-  {
-    x: 903,
-    y: 709,
-    radius: 2.77,
-    opacity: 0.23,
-  },
-  {
-    x: 719,
-    y: 404,
-    radius: 1.74,
-    opacity: 0.84,
-  },
-  {
-    x: 270,
-    y: 487,
-    radius: 2.59,
-    opacity: 0.74,
-  },
-  {
-    x: 679,
-    y: 355,
-    radius: 1.02,
-    opacity: 0.28,
-  },
-  {
-    x: 79,
-    y: 218,
-    radius: 1.87,
-    opacity: 0.67,
-  },
-  {
-    x: 66,
-    y: 629,
-    radius: 1.52,
-    opacity: 0.80,
-  },
-  {
-    x: 147,
-    y: 572,
-    radius: 0.69,
-    opacity: 0.35,
-  },
-  {
-    x: 711,
-    y: 159,
-    radius: 2.07,
-    opacity: 0.78,
-  },
-  {
-    x: 431,
-    y: 777,
-    radius: 1.72,
-    opacity: 0.73,
-  },
-  {
-    x: 692,
-    y: 444,
-    radius: 1.35,
-    opacity: 0.32,
-  },
-  {
-    x: 250,
-    y: 329,
-    radius: 1.14,
-    opacity: 0.36,
-  },
-  {
-    x: 485,
-    y: 697,
-    radius: 1.68,
-    opacity: 0.61,
-  },
-  {
-    x: 646,
-    y: 414,
-    radius: 0.92,
-    opacity: 0.36,
-  },
-  {
-    x: 80,
-    y: 358,
-    radius: 2.61,
-    opacity: 0.45,
-  },
-  {
-    x: 204,
-    y: 429,
-    radius: 1.36,
-    opacity: 0.30,
-  },
-  {
-    x: 577,
-    y: 689,
-    radius: 2.31,
-    opacity: 0.42,
-  },
-  {
-    x: 189,
-    y: 528,
-    radius: 0.74,
-    opacity: 0.82,
-  },
-  {
-    x: 865,
-    y: 286,
-    radius: 2.75,
-    opacity: 0.63,
-  },
-  {
-    x: 329,
-    y: 243,
-    radius: 2.25,
-    opacity: 0.38,
-  },
-  {
-    x: 415,
-    y: 523,
-    radius: 2.15,
-    opacity: 0.39,
-  },
-  {
-    x: 520,
-    y: 116,
-    radius: 2.10,
-    opacity: 0.60,
-  },
-  {
-    x: 1035,
-    y: 798,
-    radius: 1.89,
-    opacity: 0.26,
-  },
-  {
-    x: 569,
-    y: 654,
-    radius: 1.11,
-    opacity: 0.55,
-  },
-  {
-    x: 198,
-    y: 182,
-    radius: 1.99,
-    opacity: 0.22,
-  },
-  {
-    x: 466,
-    y: 777,
-    radius: 2.13,
-    opacity: 0.49,
-  },
-  {
-    x: 476,
-    y: 737,
-    radius: 0.67,
-    opacity: 0.52,
-  },
-  {
-    x: 295,
-    y: 496,
-    radius: 1.74,
-    opacity: 0.21,
-  },
-  {
-    x: 800,
-    y: 562,
-    radius: 1.35,
-    opacity: 0.32,
-  },
-  {
-    x: 140,
-    y: 314,
-    radius: 1.31,
-    opacity: 0.85,
-  },
-  {
-    x: 343,
-    y: 340,
-    radius: 0.76,
-    opacity: 0.36,
-  },
-  {
-    x: 1035,
-    y: 776,
-    radius: 1.55,
-    opacity: 0.64,
-  },
-  {
-    x: 606,
-    y: 240,
-    radius: 2.41,
-    opacity: 0.78,
-  },
-  {
-    x: 543,
-    y: 103,
-    radius: 2.39,
-    opacity: 0.47,
-  },
-  {
-    x: 679,
-    y: 626,
-    radius: 2.78,
-    opacity: 0.63,
-  },
-  {
-    x: 508,
-    y: 705,
-    radius: 1.41,
-    opacity: 0.24,
-  },
-  {
-    x: 299,
-    y: 478,
-    radius: 1.44,
-    opacity: 0.63,
-  },
-  {
-    x: 941,
-    y: 692,
-    radius: 1.79,
-    opacity: 0.69,
-  },
-  {
-    x: 803,
-    y: 645,
-    radius: 0.97,
-    opacity: 0.55,
-  },
-  {
-    x: 438,
-    y: 222,
-    radius: 0.73,
-    opacity: 0.28,
-  },
-  {
-    x: 933,
-    y: 247,
-    radius: 2.43,
-    opacity: 0.24,
-  },
-  {
-    x: 266,
-    y: 204,
-    radius: 2.84,
-    opacity: 0.26,
-  },
-  {
-    x: 439,
-    y: 732,
-    radius: 1.10,
-    opacity: 0.25,
-  },
-  {
-    x: 538,
-    y: 185,
-    radius: 2.36,
-    opacity: 0.45,
-  },
-  {
-    x: 269,
-    y: 650,
-    radius: 2.47,
-    opacity: 0.44,
-  },
-  {
-    x: 943,
-    y: 389,
-    radius: 1.31,
-    opacity: 0.51,
-  },
-  {
-    x: 255,
-    y: 689,
-    radius: 0.69,
-    opacity: 0.43,
-  },
-  {
-    x: 385,
-    y: 361,
-    radius: 1.77,
-    opacity: 0.65,
-  },
-  {
-    x: 178,
-    y: 472,
-    radius: 0.86,
-    opacity: 0.49,
-  },
-  {
-    x: 312,
-    y: 602,
-    radius: 2.24,
-    opacity: 0.25,
-  },
-  {
-    x: 660,
-    y: 539,
-    radius: 2.88,
-    opacity: 0.63,
-  },
-  {
-    x: 982,
-    y: 400,
-    radius: 2.75,
-    opacity: 0.24,
-  },
-  {
-    x: 830,
-    y: 754,
-    radius: 1.20,
-    opacity: 0.51,
-  },
-  {
-    x: 867,
-    y: 574,
-    radius: 1.95,
-    opacity: 0.26,
-  },
-  {
-    x: 507,
-    y: 618,
-    radius: 1.15,
-    opacity: 0.62,
-  },
-  {
-    x: 499,
-    y: 847,
-    radius: 2.57,
-    opacity: 0.26,
-  },
-  {
-    x: 230,
-    y: 441,
-    radius: 2.45,
-    opacity: 0.50,
-  },
-  {
-    x: 524,
-    y: 483,
-    radius: 1.28,
-    opacity: 0.43,
-  },
-  {
-    x: 36,
-    y: 829,
-    radius: 0.77,
-    opacity: 0.54,
-  },
-  {
-    x: 601,
-    y: 721,
-    radius: 0.99,
-    opacity: 0.63,
-  },
-  {
-    x: 325,
-    y: 599,
-    radius: 0.86,
-    opacity: 0.77,
-  },
-  {
-    x: 497,
-    y: 598,
-    radius: 0.74,
-    opacity: 0.40,
-  },
-  {
-    x: 677,
-    y: 268,
-    radius: 1.51,
-    opacity: 0.53,
-  },
-  {
-    x: 742,
-    y: 839,
-    radius: 1.46,
-    opacity: 0.25,
-  },
-  {
-    x: 814,
-    y: 588,
-    radius: 2.81,
-    opacity: 0.82,
-  },
-  {
-    x: 311,
-    y: 388,
-    radius: 2.54,
-    opacity: 0.65,
-  },
-  {
-    x: 564,
-    y: 219,
-    radius: 2.46,
-    opacity: 0.81,
-  },
-  {
-    x: 998,
-    y: 386,
-    radius: 1.70,
-    opacity: 0.48,
-  },
-  {
-    x: 1008,
-    y: 363,
-    radius: 1.08,
-    opacity: 0.50,
-  },
-  {
-    x: 890,
-    y: 809,
-    radius: 2.37,
-    opacity: 0.48,
-  },
-  {
-    x: 657,
-    y: 672,
-    radius: 1.25,
-    opacity: 0.53,
-  },
-  {
-    x: 159,
-    y: 769,
-    radius: 0.99,
-    opacity: 0.26,
-  },
-  {
-    x: 763,
-    y: 327,
-    radius: 1.78,
-    opacity: 0.50,
-  },
-  {
-    x: 96,
-    y: 532,
-    radius: 2.88,
-    opacity: 0.40,
-  },
-  {
-    x: 633,
-    y: 323,
-    radius: 2.05,
-    opacity: 0.30,
-  },
-  {
-    x: 67,
-    y: 315,
-    radius: 2.57,
-    opacity: 0.57,
-  },
-  {
-    x: 549,
-    y: 422,
-    radius: 2.70,
-    opacity: 0.84,
-  },
-  {
-    x: 76,
-    y: 279,
-    radius: 0.93,
-    opacity: 0.50,
-  },
-  {
-    x: 858,
-    y: 723,
-    radius: 2.65,
-    opacity: 0.32,
-  },
-  {
-    x: 516,
-    y: 363,
-    radius: 0.88,
-    opacity: 0.70,
-  },
-  {
-    x: 384,
-    y: 730,
-    radius: 2.12,
-    opacity: 0.48,
-  },
-  {
-    x: 779,
-    y: 225,
-    radius: 2.59,
-    opacity: 0.78,
-  },
-  {
-    x: 401,
-    y: 560,
-    radius: 1.55,
-    opacity: 0.35,
-  },
-  {
-    x: 702,
-    y: 642,
-    radius: 2.10,
-    opacity: 0.61,
-  },
-  {
-    x: 97,
-    y: 682,
-    radius: 1.69,
-    opacity: 0.63,
-  },
-  {
-    x: 737,
-    y: 606,
-    radius: 1.38,
-    opacity: 0.48,
-  },
-  {
-    x: 778,
-    y: 742,
-    radius: 2.51,
-    opacity: 0.79,
-  },
-  {
-    x: 464,
-    y: 496,
-    radius: 1.95,
-    opacity: 0.68,
-  },
-  {
-    x: 616,
-    y: 648,
-    radius: 2.21,
-    opacity: 0.27,
-  },
-  {
-    x: 409,
-    y: 717,
-    radius: 2.40,
-    opacity: 0.38,
-  },
-  {
-    x: 172,
-    y: 762,
-    radius: 0.71,
-    opacity: 0.60,
-  },
-  {
-    x: 340,
-    y: 622,
-    radius: 1.76,
-    opacity: 0.36,
-  },
-  {
-    x: 32,
-    y: 833,
-    radius: 1.64,
-    opacity: 0.28,
-  },
-  {
-    x: 359,
-    y: 798,
-    radius: 2.90,
-    opacity: 0.55,
-  },
-  {
-    x: 332,
-    y: 187,
-    radius: 2.89,
-    opacity: 0.81,
-  },
-  {
-    x: 315,
-    y: 312,
-    radius: 2.55,
-    opacity: 0.33,
-  },
-  {
-    x: 343,
-    y: 365,
-    radius: 1.49,
-    opacity: 0.45,
-  },
-  {
-    x: 829,
-    y: 548,
-    radius: 2.44,
-    opacity: 0.51,
-  },
-  {
-    x: 953,
-    y: 808,
-    radius: 1.90,
-    opacity: 0.59,
-  },
-  {
-    x: 352,
-    y: 640,
-    radius: 2.57,
-    opacity: 0.81,
-  },
-  {
-    x: 662,
-    y: 498,
-    radius: 2.59,
-    opacity: 0.64,
-  },
-  {
-    x: 920,
-    y: 445,
-    radius: 1.40,
-    opacity: 0.71,
-  },
-  {
-    x: 575,
-    y: 510,
-    radius: 2.40,
-    opacity: 0.46,
-  },
-  {
-    x: 184,
-    y: 414,
-    radius: 0.88,
-    opacity: 0.63,
-  },
-  {
-    x: 251,
-    y: 543,
-    radius: 1.50,
-    opacity: 0.61,
-  },
-  {
-    x: 53,
-    y: 618,
-    radius: 0.76,
-    opacity: 0.42,
-  },
-  {
-    x: 86,
-    y: 249,
-    radius: 0.66,
-    opacity: 0.36,
-  },
-  {
-    x: 914,
-    y: 492,
-    radius: 2.64,
-    opacity: 0.59,
-  },
-  {
-    x: 179,
-    y: 747,
-    radius: 1.83,
-    opacity: 0.69,
-  },
-  {
-    x: 999,
-    y: 157,
-    radius: 1.90,
-    opacity: 0.83,
-  },
-  {
-    x: 962,
-    y: 437,
-    radius: 2.28,
-    opacity: 0.22,
-  },
-  {
-    x: 300,
-    y: 360,
-    radius: 0.89,
-    opacity: 0.64,
-  },
-  {
-    x: 991,
-    y: 342,
-    radius: 2.84,
-    opacity: 0.48,
-  },
-  {
-    x: 864,
-    y: 746,
-    radius: 2.66,
-    opacity: 0.77,
-  },
-  {
-    x: 268,
-    y: 265,
-    radius: 2.26,
-    opacity: 0.70,
-  },
-  {
-    x: 833,
-    y: 641,
-    radius: 0.78,
-    opacity: 0.69,
-  },
-  {
-    x: 711,
-    y: 551,
-    radius: 1.45,
-    opacity: 0.25,
-  },
-  {
-    x: 123,
-    y: 136,
-    radius: 2.66,
-    opacity: 0.41,
-  },
-  {
-    x: 382,
-    y: 245,
-    radius: 2.50,
-    opacity: 0.35,
-  },
-  {
-    x: 627,
-    y: 488,
-    radius: 2.59,
-    opacity: 0.58,
-  },
-  {
-    x: 709,
-    y: 828,
-    radius: 2.41,
-    opacity: 0.42,
-  },
-  {
-    x: 266,
-    y: 147,
-    radius: 2.31,
-    opacity: 0.37,
-  },
-  {
-    x: 589,
-    y: 676,
-    radius: 2.73,
-    opacity: 0.36,
-  },
-  {
-    x: 66,
-    y: 104,
-    radius: 1.23,
-    opacity: 0.57,
-  },
-  {
-    x: 116,
-    y: 709,
-    radius: 2.31,
-    opacity: 0.63,
-  },
-  {
-    x: 93,
-    y: 541,
-    radius: 1.11,
-    opacity: 0.36,
-  },
-  {
-    x: 723,
-    y: 349,
-    radius: 1.60,
-    opacity: 0.69,
-  },
-  {
-    x: 1009,
-    y: 164,
-    radius: 2.28,
-    opacity: 0.49,
-  },
-  {
-    x: 757,
-    y: 390,
-    radius: 2.54,
-    opacity: 0.48,
-  },
-  {
-    x: 775,
-    y: 425,
-    radius: 2.17,
-    opacity: 0.29,
-  },
-  {
-    x: 210,
-    y: 765,
-    radius: 1.60,
-    opacity: 0.26,
-  },
-  {
-    x: 50,
-    y: 826,
-    radius: 2.28,
-    opacity: 0.27,
-  },
-  {
-    x: 250,
-    y: 509,
-    radius: 1.06,
-    opacity: 0.80,
-  },
-  {
-    x: 498,
-    y: 454,
-    radius: 2.27,
-    opacity: 0.36,
-  },
-  {
-    x: 334,
-    y: 261,
-    radius: 1.91,
-    opacity: 0.77,
-  },
-  {
-    x: 879,
-    y: 426,
-    radius: 1.65,
-    opacity: 0.80,
-  },
-  {
-    x: 239,
-    y: 155,
-    radius: 0.67,
-    opacity: 0.59,
-  },
-  {
-    x: 497,
-    y: 727,
-    radius: 2.24,
-    opacity: 0.21,
-  },
-  {
-    x: 523,
-    y: 522,
-    radius: 2.37,
-    opacity: 0.22,
-  },
-  {
-    x: 752,
-    y: 207,
-    radius: 0.80,
-    opacity: 0.44,
-  },
-  {
-    x: 1047,
-    y: 440,
-    radius: 1.91,
-    opacity: 0.47,
-  },
-  {
-    x: 345,
-    y: 456,
-    radius: 1.97,
-    opacity: 0.55,
-  },
-  {
-    x: 931,
-    y: 448,
-    radius: 1.38,
-    opacity: 0.75,
-  },
-  {
-    x: 427,
-    y: 222,
-    radius: 1.42,
-    opacity: 0.67,
-  },
-  {
-    x: 576,
-    y: 369,
-    radius: 1.41,
-    opacity: 0.41,
-  },
-  {
-    x: 677,
-    y: 415,
-    radius: 1.25,
-    opacity: 0.35,
-  },
-  {
-    x: 585,
-    y: 292,
-    radius: 1.64,
-    opacity: 0.22,
-  },
-  {
-    x: 998,
-    y: 168,
-    radius: 1.88,
-    opacity: 0.24,
-  },
-  {
-    x: 468,
-    y: 319,
-    radius: 0.78,
-    opacity: 0.50,
-  },
-  {
-    x: 331,
-    y: 809,
-    radius: 1.60,
-    opacity: 0.56,
-  },
-  {
-    x: 892,
-    y: 102,
-    radius: 1.88,
-    opacity: 0.49,
-  },
-  {
-    x: 527,
-    y: 233,
-    radius: 1.76,
-    opacity: 0.31,
-  },
-  {
-    x: 119,
-    y: 356,
-    radius: 1.64,
-    opacity: 0.68,
-  },
-  {
-    x: 233,
-    y: 483,
-    radius: 2.89,
-    opacity: 0.80,
-  },
-  {
-    x: 864,
-    y: 573,
-    radius: 1.75,
-    opacity: 0.78,
-  },
-  {
-    x: 578,
-    y: 741,
-    radius: 2.31,
-    opacity: 0.57,
-  },
-  {
-    x: 208,
-    y: 577,
-    radius: 1.49,
-    opacity: 0.37,
-  },
-  {
-    x: 569,
-    y: 289,
-    radius: 2.65,
-    opacity: 0.58,
-  },
-  {
-    x: 912,
-    y: 103,
-    radius: 1.75,
-    opacity: 0.49,
-  },
-  {
-    x: 64,
-    y: 812,
-    radius: 1.28,
-    opacity: 0.41,
-  },
-  {
-    x: 576,
-    y: 184,
-    radius: 2.78,
-    opacity: 0.28,
-  },
-  {
-    x: 401,
-    y: 824,
-    radius: 1.42,
-    opacity: 0.78,
-  },
-  {
-    x: 1012,
-    y: 275,
-    radius: 0.75,
-    opacity: 0.44,
-  },
-  {
-    x: 413,
-    y: 850,
-    radius: 2.61,
-    opacity: 0.46,
-  },
-  {
-    x: 89,
-    y: 659,
-    radius: 1.28,
-    opacity: 0.39,
-  },
-  {
-    x: 978,
-    y: 654,
-    radius: 2.62,
-    opacity: 0.20,
-  },
-  {
-    x: 458,
-    y: 246,
-    radius: 0.89,
-    opacity: 0.55,
-  },
-  {
-    x: 707,
-    y: 427,
-    radius: 2.73,
-    opacity: 0.77,
-  },
-  {
-    x: 395,
-    y: 325,
-    radius: 2.02,
-    opacity: 0.63,
-  },
-  {
-    x: 827,
-    y: 719,
-    radius: 1.71,
-    opacity: 0.40,
-  },
-  {
-    x: 618,
-    y: 729,
-    radius: 2.82,
-    opacity: 0.47,
-  },
-  {
-    x: 425,
-    y: 811,
-    radius: 2.40,
-    opacity: 0.29,
-  },
-  {
-    x: 231,
-    y: 398,
-    radius: 0.68,
-    opacity: 0.49,
-  },
-  {
-    x: 639,
-    y: 590,
-    radius: 2.44,
-    opacity: 0.39,
-  },
-  {
-    x: 35,
-    y: 682,
-    radius: 1.27,
-    opacity: 0.52,
-  },
-  {
-    x: 912,
-    y: 629,
-    radius: 1.83,
-    opacity: 0.33,
-  },
-  {
-    x: 368,
-    y: 113,
-    radius: 1.97,
-    opacity: 0.24,
-  },
-  {
-    x: 975,
-    y: 405,
-    radius: 1.49,
-    opacity: 0.32,
-  },
-  {
-    x: 55,
-    y: 827,
-    radius: 1.86,
-    opacity: 0.48,
-  },
-  {
-    x: 815,
-    y: 119,
-    radius: 2.53,
-    opacity: 0.45,
-  },
-  {
-    x: 944,
-    y: 552,
-    radius: 1.27,
-    opacity: 0.24,
-  },
-  {
-    x: 1021,
-    y: 112,
-    radius: 2.58,
-    opacity: 0.44,
-  },
-  {
-    x: 912,
-    y: 270,
-    radius: 1.07,
-    opacity: 0.59,
-  },
-  {
-    x: 578,
-    y: 123,
-    radius: 1.58,
-    opacity: 0.75,
-  },
-  {
-    x: 1038,
-    y: 693,
-    radius: 0.83,
-    opacity: 0.23,
-  },
-  {
-    x: 695,
-    y: 810,
-    radius: 1.67,
-    opacity: 0.73,
-  },
-  {
-    x: 890,
-    y: 239,
-    radius: 1.34,
-    opacity: 0.53,
-  },
-  {
-    x: 897,
-    y: 346,
-    radius: 0.96,
-    opacity: 0.73,
-  },
-  {
-    x: 820,
-    y: 523,
-    radius: 0.78,
-    opacity: 0.70,
-  },
-  {
-    x: 927,
-    y: 363,
-    radius: 1.34,
-    opacity: 0.50,
-  },
-  {
-    x: 863,
-    y: 346,
-    radius: 1.34,
-    opacity: 0.28,
-  },
-  {
-    x: 556,
-    y: 122,
-    radius: 1.59,
-    opacity: 0.75,
-  },
-  {
-    x: 156,
-    y: 345,
-    radius: 1.45,
-    opacity: 0.77,
-  },
+const PI = Math.PI;
+const ink = '#1a292a';
+const gold = '#d8ab69';
+const cream = '#f6eddb';
+const rust = '#bd7053';
+const teal = '#96b4a6';
+const paper = '#ecdfc6';
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (n) =>
+  Math.max(0, Math.min(1, n));
+const ease = (n) => {
+  const t = clamp(n);
+  return t * t * (3 - 2 * t);
+};
+const entrance = (
+  frame,
+  start,
+  duration = 24,
+) => ease((frame - start) / duration);
+const seed = (n) => {
+  const x =
+    Math.sin(n * 148.392 + 42.7) * 19451.392;
+  return x - Math.floor(x);
+};
+const s = (tag, props, ...children) =>
+  h(tag, props, ...children);
+const P = (d, fill, extra = {}) =>
+  s('path', { d, fill, ...extra });
+const T = (x, y, value, extra = {}) =>
+  s(
+    'text',
+    { x, y, fill: cream, ...extra },
+    value,
+  );
+const G = (props, ...children) =>
+  s('g', props, ...children);
+const line = (x1, y1, x2, y2, extra = {}) =>
+  s('line', {
+    x1,
+    y1,
+    x2,
+    y2,
+    stroke: gold,
+    ...extra,
+  });
+const C = (cx, cy, r, extra = {}) =>
+  s('circle', { cx, cy, r, ...extra });
+const R = (
+  x,
+  y,
+  width,
+  height,
+  extra = {},
+) =>
+  s('rect', {
+    x,
+    y,
+    width,
+    height,
+    ...extra,
+  });
+const font = {
+  fontFamily: 'Manrope, sans-serif',
+};
+const serif = {
+  fontFamily: 'EB Garamond, Georgia, serif',
+};
+
+function Defs({ dawn }) {
+  return s(
+    'defs',
+    null,
+    s(
+      'linearGradient',
+      {
+        id: 'sky',
+        x1: '0',
+        y1: '0',
+        x2: '0',
+        y2: '1',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: dawn
+          ? '#283c42'
+          : '#0c2028',
+      }),
+      s('stop', {
+        offset: '55%',
+        stopColor: dawn
+          ? '#a66d5b'
+          : '#243b40',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: dawn
+          ? '#e1af78'
+          : '#8a7771',
+      }),
+    ),
+    s(
+      'linearGradient',
+      {
+        id: 'ground',
+        x1: '0',
+        y1: '0',
+        x2: '0',
+        y2: '1',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: dawn
+          ? '#9f6c53'
+          : '#53615c',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#162a2b',
+      }),
+    ),
+    s(
+      'linearGradient',
+      {
+        id: 'paper',
+        x1: '0',
+        y1: '0',
+        x2: '1',
+        y2: '1',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: '#f4e8cd',
+      }),
+      s('stop', {
+        offset: '55%',
+        stopColor: '#dbc9a8',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#c4ad88',
+      }),
+    ),
+    s(
+      'linearGradient',
+      {
+        id: 'robe',
+        x1: '0',
+        y1: '0',
+        x2: '1',
+        y2: '0',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: '#253835',
+      }),
+      s('stop', {
+        offset: '48%',
+        stopColor: '#4b5a4b',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#192d2e',
+      }),
+    ),
+    s(
+      'linearGradient',
+      {
+        id: 'robeRust',
+        x1: '0',
+        y1: '0',
+        x2: '1',
+        y2: '0',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: '#69443e',
+      }),
+      s('stop', {
+        offset: '50%',
+        stopColor: '#a57259',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#503b38',
+      }),
+    ),
+    s(
+      'linearGradient',
+      {
+        id: 'brass',
+        x1: '0',
+        y1: '0',
+        x2: '1',
+        y2: '1',
+      },
+      s('stop', {
+        offset: '0%',
+        stopColor: '#f3d698',
+      }),
+      s('stop', {
+        offset: '50%',
+        stopColor: '#ae8050',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#e7bf7d',
+      }),
+    ),
+    s(
+      'radialGradient',
+      { id: 'sunGlow' },
+      s('stop', {
+        offset: '0%',
+        stopColor: '#fff1c9',
+        stopOpacity: '.8',
+      }),
+      s('stop', {
+        offset: '35%',
+        stopColor: '#efbd78',
+        stopOpacity: '.32',
+      }),
+      s('stop', {
+        offset: '100%',
+        stopColor: '#e9a767',
+        stopOpacity: '0',
+      }),
+    ),
+    s(
+      'pattern',
+      {
+        id: 'fibres',
+        width: 94,
+        height: 88,
+        patternUnits: 'userSpaceOnUse',
+      },
+      P(
+        'M4 9l24 -2 M57 15l17 2 M15 43l30 1 M54 70l29 -3 M4 77l13 1',
+        'none',
+        {
+          stroke: '#493f2d',
+          strokeWidth: 1,
+          opacity: 0.12,
+        },
+      ),
+      C(35, 31, 0.8, {
+        fill: '#564b3d',
+        opacity: 0.24,
+      }),
+      C(82, 48, 1, {
+        fill: '#564b3d',
+        opacity: 0.16,
+      }),
+      C(8, 63, 0.7, {
+        fill: '#564b3d',
+        opacity: 0.18,
+      }),
+    ),
+    s(
+      'pattern',
+      {
+        id: 'weave',
+        width: 13,
+        height: 13,
+        patternUnits: 'userSpaceOnUse',
+      },
+      P('M0 0L13 13 M13 0L0 13', 'none', {
+        stroke: '#e8d1a2',
+        strokeWidth: 0.65,
+        opacity: 0.16,
+      }),
+    ),
+    s(
+      'pattern',
+      {
+        id: 'speckle',
+        width: 86,
+        height: 79,
+        patternUnits: 'userSpaceOnUse',
+      },
+      C(7, 9, 1, {
+        fill: '#f2debd',
+        opacity: 0.3,
+      }),
+      C(33, 29, 0.8, {
+        fill: '#f2debd',
+        opacity: 0.25,
+      }),
+      C(74, 56, 1.2, {
+        fill: '#f2debd',
+        opacity: 0.2,
+      }),
+      P('M16 62l5 -1 M49 12l4 1', 'none', {
+        stroke: '#f2debd',
+        opacity: 0.2,
+      }),
+    ),
+    s(
+      'clipPath',
+      { id: 'artClip' },
+      R(44, 286, 992, 1120, { rx: 4 }),
+    ),
+    s(
+      'clipPath',
+      { id: 'mapClip' },
+      R(116, 420, 848, 720, { rx: 4 }),
+    ),
+    s(
+      'clipPath',
+      { id: 'chartClip' },
+      R(160, 585, 760, 410, { rx: 4 }),
+    ),
+  );
+}
+
+function Wind({ frame, light = false }) {
+  const paths = [
+    'M-180 1110 C60 1060 155 1125 390 1080',
+    'M-150 1175 C80 1120 180 1180 440 1138',
+    'M610 1210 C800 1160 930 1220 1190 1160',
+    'M720 1255 C930 1210 1030 1235 1220 1208',
+    'M-130 1310 C110 1265 270 1300 430 1268',
+    'M550 1350 C760 1305 870 1355 1160 1302',
+  ];
+  return G(
+    { opacity: light ? 0.3 : 0.18 },
+    paths.map((d, i) =>
+      P(d, 'none', {
+        key: i,
+        stroke: light
+          ? '#f8e2bd'
+          : '#b8c1aa',
+        strokeWidth: i % 2 ? 1.6 : 2.4,
+        strokeDasharray: '230 350',
+        strokeDashoffset:
+          -(frame * (0.7 + i * 0.13)) % 580,
+      }),
+    ),
+  );
+}
+
+function Terrain({
+  frame,
+  dawn = false,
+  variant = 0,
+}) {
+  const drift = Math.sin(frame / 170) * 9;
+  const sky = Array.from(
+    { length: 38 },
+    (_, i) => {
+      const x = 48 + seed(i + 7) * 984;
+      const y = 330 + seed(i + 77) * 380;
+      const radius =
+        0.8 + seed(i + 201) * 1.6;
+      return C(x, y, radius, {
+        key: i,
+        fill: '#f4dfbb',
+        opacity: dawn
+          ? 0.12
+          : 0.35 + seed(i + 13) * 0.35,
+      });
+    },
+  );
+  return G(
+    null,
+    R(0, 270, 1080, 1160, {
+      fill: 'url(#sky)',
+    }),
+    G({ opacity: 0.85 }, sky),
+    C(
+      dawn ? 805 : 820,
+      dawn ? 635 : 468,
+      dawn ? 360 : 160,
+      {
+        fill: 'url(#sunGlow)',
+        opacity: dawn ? 0.8 : 0.25,
+      },
+    ),
+    dawn
+      ? C(805, 635, 63, {
+          fill: '#f4ddaa',
+          opacity: 0.9,
+        })
+      : G(
+          null,
+          C(810, 460, 32, {
+            fill: '#e2c999',
+            opacity: 0.75,
+          }),
+          C(825, 448, 30, {
+            fill: '#172b31',
+          }),
+        ),
+    G(
+      {
+        transform: `translate(${drift * 0.4} 0)`,
+      },
+      P(
+        'M-80 995 L52 881 139 932 257 797 342 880 480 758 613 912 728 817 861 919 1018 784 1160 908 1160 1450 -80 1450Z',
+        dawn ? '#776d6b' : '#465657',
+      ),
+      P(
+        'M-100 1083 C8 1012 71 940 170 958 C230 970 267 1034 340 1008 C450 969 511 894 603 927 C709 964 753 1039 837 1006 C960 958 1050 965 1180 1026 L1180 1470 -100 1470Z',
+        dawn ? '#936f63' : '#425852',
+      ),
+      P(
+        'M-100 1140 C36 1084 125 1119 237 1062 C358 1001 442 1115 562 1084 C696 1048 782 1103 896 1062 C984 1031 1071 1061 1180 1027 L1180 1470 -100 1470Z',
+        dawn ? '#a67b62' : '#506257',
+      ),
+    ),
+    G(
+      {
+        opacity: 0.22,
+        stroke: '#e8cc9f',
+        fill: 'none',
+        strokeWidth: 2,
+      },
+      P(
+        'M50 1019q80 -63 153 -27 m-73 -16l28 -19',
+        'none',
+      ),
+      P(
+        'M402 964q68 -60 122 -26 m-44 -15l35 -22',
+        'none',
+      ),
+      P(
+        'M766 967q73 -56 135 -20 m-50 -12l30 -22',
+        'none',
+      ),
+    ),
+    P(
+      'M-100 1227 C68 1160 178 1215 308 1194 C450 1171 575 1220 720 1182 C878 1142 1020 1175 1180 1155 L1180 1480 -100 1480Z',
+      'url(#ground)',
+    ),
+    R(0, 280, 1080, 1160, {
+      fill: 'url(#speckle)',
+      opacity: 0.45,
+    }),
+    G(
+      { transform: `translate(${drift} 0)` },
+      P(
+        'M-30 1302 Q120 1264 241 1292 T506 1287 T778 1266 T1100 1275',
+        'none',
+        {
+          stroke: '#d1b391',
+          strokeWidth: 2,
+          opacity: 0.23,
+        },
+      ),
+      P(
+        'M-30 1340 Q129 1312 265 1335 T559 1312 T839 1329 T1100 1300',
+        'none',
+        {
+          stroke: '#d1b391',
+          strokeWidth: 1.5,
+          opacity: 0.23,
+        },
+      ),
+      P(
+        'M-30 1372 Q120 1344 260 1368 T565 1353 T857 1368 T1100 1336',
+        'none',
+        {
+          stroke: '#d1b391',
+          strokeWidth: 1,
+          opacity: 0.2,
+        },
+      ),
+    ),
+    h(Wind, { frame, light: dawn }),
+  );
+}
+
+function Ornament({
+  x = 0,
+  y = 0,
+  size = 54,
+  opacity = 0.7,
+  frame = 0,
+}) {
+  const points = Array.from(
+    { length: 16 },
+    (_, i) => {
+      const r = i % 2 ? size * 0.7 : size;
+      const a = (i * PI) / 8 - PI / 2;
+      return `${Math.cos(a) * r},${Math.sin(a) * r}`;
+    },
+  ).join(' ');
+  return G(
+    {
+      transform: `translate(${x} ${y})`,
+      opacity,
+      fill: 'none',
+      stroke: gold,
+    },
+    C(0, 0, size * 0.86, { strokeWidth: 1 }),
+    C(0, 0, size * 0.62, { strokeWidth: 1 }),
+    s('polygon', {
+      points,
+      strokeWidth: 1.4,
+      transform: `rotate(${Math.sin(frame / 100) * 3})`,
+    }),
+    s('polygon', {
+      points,
+      strokeWidth: 0.8,
+      transform: 'rotate(22.5)',
+      opacity: 0.45,
+    }),
+    C(0, 0, size * 0.14, {
+      fill: gold,
+      stroke: 'none',
+    }),
+  );
+}
+
+function ClothFigure({
+  x,
+  y,
+  scale = 1,
+  frame = 0,
+  mode = 'stand',
+  color = 'green',
+  flip = false,
+}) {
+  const moving = mode === 'walk';
+  const seated = mode === 'sit';
+  const rest = mode === 'rest';
+  const phase = frame * 0.14;
+  const leg = moving
+    ? Math.sin(phase) * 17
+    : 0;
+  const arm = moving
+    ? Math.sin(phase + PI) * 9
+    : Math.sin(frame / 55) * 2;
+  const breath = Math.sin(frame / 36) * 1.3;
+  const robe =
+    color === 'rust'
+      ? 'url(#robeRust)'
+      : 'url(#robe)';
+  const tilt = rest ? 76 : seated ? 16 : 0;
+  return G(
+    {
+      transform: `translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale})`,
+    },
+    s('ellipse', {
+      cx: 0,
+      cy: 207,
+      rx: 64,
+      ry: 11,
+      fill: '#102323',
+      opacity: 0.35,
+    }),
+    G(
+      {
+        transform: `rotate(${tilt} 0 145) translate(0 ${breath})`,
+      },
+      P(
+        `M-17 119 Q-19 151 ${-29 + leg} 196 L${-9 + leg} 199 Q1 166 8 140Z`,
+        '#27342f',
+      ),
+      P(
+        `M18 120 Q24 153 ${28 - leg} 196 L${43 - leg} 198 Q43 158 33 120Z`,
+        '#202d2a',
+      ),
+      P(
+        `M${-31 + leg} 194 l25 0 5 8 -37 0Z`,
+        '#192727',
+      ),
+      P(
+        `M${27 - leg} 194 l20 0 8 8 -30 0Z`,
+        '#192727',
+      ),
+      P(
+        'M-28 31 Q-48 37 -55 65 Q-59 96 -72 171 Q-38 188 2 185 Q42 188 74 171 Q62 118 53 69 Q46 40 29 31Z',
+        robe,
+        {
+          stroke: '#e7cf9e',
+          strokeOpacity: 0.22,
+          strokeWidth: 1.4,
+        },
+      ),
+      P(
+        'M-28 45 Q-7 80 -20 172 M-6 55 Q4 110 -4 177 M20 54 Q31 105 25 176 M40 61 Q48 109 56 165',
+        'none',
+        {
+          stroke: '#f5d9a9',
+          strokeWidth: 2,
+          opacity: 0.16,
+        },
+      ),
+      P(
+        `M-39 47 Q-56 65 ${-53 + arm} 103 Q${-48 + arm} 120 ${-39 + arm} 127`,
+        'none',
+        {
+          stroke:
+            color === 'rust'
+              ? '#77564b'
+              : '#607264',
+          strokeWidth: 14,
+          strokeLinecap: 'round',
+        },
+      ),
+      P(
+        `M39 50 Q54 68 ${46 - arm} 105 Q${40 - arm} 119 ${34 - arm} 125`,
+        'none',
+        {
+          stroke: '#283b35',
+          strokeWidth: 13,
+          strokeLinecap: 'round',
+        },
+      ),
+      P(
+        'M-31 23 Q-31 -13 0 -19 Q29 -15 31 23 L25 42 Q0 54 -26 40Z',
+        '#d5c39f',
+      ),
+      P(
+        'M-30 15 Q-19 29 2 28 Q20 29 31 14 L27 36 Q8 48 -26 36Z',
+        '#304039',
+      ),
+      P(
+        'M-31 13 Q-25 -15 0 -17 Q23 -13 31 13 Q2 4 -31 13Z',
+        '#e5d2ac',
+      ),
+      P(
+        'M-25 7 Q0 -2 25 8 M-26 13 Q0 5 26 15',
+        'none',
+        {
+          stroke: '#a99578',
+          strokeWidth: 2,
+          opacity: 0.65,
+        },
+      ),
+      P(
+        'M-25 31 Q-3 46 27 31 L35 55 Q2 71 -33 51Z',
+        '#c0aa85',
+        { opacity: 0.78 },
+      ),
+      P('M-23 39 Q1 51 25 39', 'none', {
+        stroke: '#f1dec0',
+        strokeWidth: 2,
+        opacity: 0.55,
+      }),
+    ),
+  );
+}
+
+function Camel({
+  x,
+  y,
+  scale = 1,
+  frame = 0,
+  moving = true,
+  flip = false,
+}) {
+  const a = moving
+    ? Math.sin(frame * 0.13) * 18
+    : Math.sin(frame / 55) * 2;
+  const bob = moving
+    ? Math.sin(frame * 0.26) * 2
+    : Math.sin(frame / 40);
+  const leg = (x0, delta, dark) =>
+    G(
+      {
+        transform: `translate(${x0} 0) rotate(${delta} 0 0)`,
+      },
+      P(
+        'M-9 -4 Q-13 24 -8 53 L-18 100 Q-15 109 -4 107 L7 61 Q12 33 10 -4Z',
+        dark,
+      ),
+      P(
+        'M-18 103 Q-4 97 8 106 L5 112 -20 112Z',
+        '#352e29',
+      ),
+    );
+  return G(
+    {
+      transform: `translate(${x} ${y + bob}) scale(${flip ? -scale : scale} ${scale})`,
+    },
+    s('ellipse', {
+      cx: 0,
+      cy: 110,
+      rx: 132,
+      ry: 12,
+      fill: '#142221',
+      opacity: 0.24,
+    }),
+    leg(-82, a, '#52463a'),
+    leg(49, -a, '#52463a'),
+    P(
+      'M-133 -57 Q-126 -100 -82 -102 Q-55 -168 -13 -103 Q42 -109 72 -71 L98 -66 Q108 -94 114 -139 Q118 -170 137 -178 Q153 -184 163 -169 L179 -161 L175 -148 L152 -145 Q148 -108 146 -69 Q144 -31 100 -18 L66 -8 Q-17 1 -97 -6 Q-137 -14 -133 -57Z',
+      '#77644d',
+      {
+        stroke: '#d9bf91',
+        strokeOpacity: 0.26,
+        strokeWidth: 2,
+      },
+    ),
+    P(
+      'M-120 -64 Q-88 -89 -52 -85 M-45 -99 Q-28 -136 -10 -100 M-102 -21 Q-20 -8 61 -21',
+      'none',
+      {
+        stroke: '#dbc398',
+        strokeWidth: 3,
+        opacity: 0.23,
+      },
+    ),
+    P(
+      'M-143 -67 Q-164 -53 -164 -27',
+      'none',
+      {
+        stroke: '#77644d',
+        strokeWidth: 7,
+        strokeLinecap: 'round',
+      },
+    ),
+    P(
+      'M-91 -100 Q-40 -111 25 -94 L32 -59 Q-24 -75 -93 -63Z',
+      '#a27e59',
+      { stroke: '#e1bb80', strokeWidth: 2 },
+    ),
+    P(
+      'M-84 -90 Q-31 -101 19 -87 M-85 -82 Q-29 -91 22 -78',
+      'none',
+      {
+        stroke: '#e9cf9f',
+        strokeWidth: 2,
+        opacity: 0.48,
+      },
+    ),
+    P(
+      'M-70 -100 L-65 -61 M-28 -105 L-25 -65 M12 -99 L17 -62',
+      'none',
+      {
+        stroke: '#5b4738',
+        strokeWidth: 3,
+        opacity: 0.8,
+      },
+    ),
+    leg(-48, -a * 0.8, '#8c7255'),
+    leg(85, a * 0.8, '#8c7255'),
+    C(161, -160, 2.5, { fill: '#2d302a' }),
+    P(
+      'M141 -145 Q155 -136 172 -146',
+      'none',
+      {
+        stroke: '#4d4135',
+        strokeWidth: 1.6,
+      },
+    ),
+  );
+}
+
+function LuminousMark({
+  x,
+  y,
+  frame = 0,
+  scale = 1,
+}) {
+  const pulse =
+    1 + Math.sin(frame / 28) * 0.035;
+  return G(
+    {
+      transform: `translate(${x} ${y}) scale(${scale * pulse})`,
+    },
+    C(0, 0, 135, {
+      fill: 'url(#sunGlow)',
+      opacity: 0.75,
+    }),
+    C(0, 0, 66, {
+      fill: 'none',
+      stroke: '#f5d8a2',
+      strokeWidth: 1.2,
+      opacity: 0.45,
+    }),
+    C(0, 0, 48, {
+      fill: 'none',
+      stroke: '#ffebc7',
+      strokeWidth: 1,
+      opacity: 0.65,
+    }),
+    C(0, 0, 28, {
+      fill: '#fbe7b8',
+      opacity: 0.9,
+    }),
+    C(0, 0, 18, { fill: '#fff6df' }),
+    G(
+      { opacity: 0.45, stroke: '#ffdfaa' },
+      ...Array.from(
+        { length: 12 },
+        (_, i) => {
+          const a =
+            (i * PI) / 6 + frame / 900;
+          return line(
+            Math.cos(a) * 75,
+            Math.sin(a) * 75,
+            Math.cos(a) * 85,
+            Math.sin(a) * 85,
+            { key: i, strokeWidth: 1.5 },
+          );
+        },
+      ),
+    ),
+  );
+}
+
+function PlaceLabel({
+  x,
+  y,
+  title,
+  sub = '',
+  align = 'left',
+  dark = false,
+}) {
+  const anchor =
+    align === 'right' ? 'end' : 'start';
+  return G(
+    null,
+    T(x, y, title, {
+      ...font,
+      fill: dark ? ink : cream,
+      fontSize: 24,
+      fontWeight: 800,
+      letterSpacing: 2,
+      textAnchor: anchor,
+    }),
+    sub
+      ? T(x, y + 28, sub, {
+          ...font,
+          fill: dark ? '#605849' : '#dfd4bd',
+          fontSize: 17,
+          letterSpacing: 1,
+          textAnchor: anchor,
+        })
+      : null,
+  );
+}
+
+function Compass({
+  x,
+  y,
+  frame = 0,
+  size = 80,
+  dark = false,
+}) {
+  const col = dark ? '#725c40' : gold;
+  return G(
+    {
+      transform: `translate(${x} ${y})`,
+      fill: 'none',
+      stroke: col,
+      opacity: 0.8,
+    },
+    C(0, 0, size, { strokeWidth: 1 }),
+    C(0, 0, size * 0.75, { strokeWidth: 1 }),
+    ...Array.from({ length: 16 }, (_, i) => {
+      const a = (i * PI) / 8;
+      return line(
+        Math.cos(a) * size * 0.84,
+        Math.sin(a) * size * 0.84,
+        Math.cos(a) * size * 0.97,
+        Math.sin(a) * size * 0.97,
+        {
+          key: i,
+          stroke: col,
+          strokeWidth: i % 4 === 0 ? 2 : 1,
+        },
+      );
+    }),
+    G(
+      {
+        transform: `rotate(${Math.sin(frame / 100) * 4})`,
+      },
+      P(
+        `M0 ${-size * 0.62} L${size * 0.12} 0 L0 ${size * 0.62} L${-size * 0.12} 0Z`,
+        col,
+        { fillOpacity: 0.8, stroke: 'none' },
+      ),
+      C(0, 0, 4, {
+        fill: col,
+        stroke: 'none',
+      }),
+    ),
+    T(0, -size - 14, 'N', {
+      ...font,
+      fill: col,
+      fontSize: 14,
+      textAnchor: 'middle',
+      fontWeight: 800,
+    }),
+  );
+}
+
+function OldMap({ frame }) {
+  const reveal = entrance(frame, 20, 100);
+  const route =
+    'M258 505 C 325 537 305 610 378 645 C 430 669 423 735 490 770 C 558 806 588 859 650 872 C 706 884 726 949 800 1000';
+  return G(
+    null,
+    P(
+      'M106 412 Q117 394 140 404 L941 404 Q963 403 974 416 L968 1127 Q957 1147 939 1138 L135 1140 Q115 1140 104 1126Z',
+      'url(#paper)',
+      { stroke: '#d0b283', strokeWidth: 3 },
+    ),
+    R(109, 405, 861, 734, {
+      fill: 'url(#fibres)',
+      opacity: 0.7,
+    }),
+    R(128, 426, 820, 690, {
+      fill: 'none',
+      stroke: '#896d4f',
+      strokeWidth: 1,
+      opacity: 0.6,
+    }),
+    G(
+      { clipPath: 'url(#mapClip)' },
+      G(
+        {
+          stroke: '#8b765b',
+          fill: 'none',
+          opacity: 0.31,
+        },
+        P(
+          'M-20 570 Q200 485 330 580 T690 550 T1110 545',
+          'none',
+          { strokeWidth: 2 },
+        ),
+        P(
+          'M-10 610 Q205 535 337 625 T690 593 T1100 595',
+          'none',
+        ),
+        P(
+          'M-10 655 Q210 585 340 672 T690 640 T1100 640',
+          'none',
+        ),
+        P(
+          'M-10 700 Q220 635 340 719 T680 690 T1100 688',
+          'none',
+        ),
+        P(
+          'M-10 745 Q210 680 345 765 T680 733 T1100 730',
+          'none',
+        ),
+        P(
+          'M-10 789 Q225 729 350 810 T690 777 T1100 775',
+          'none',
+        ),
+        P(
+          'M-10 835 Q215 775 345 855 T680 825 T1100 821',
+          'none',
+        ),
+        P(
+          'M-10 885 Q218 825 353 904 T681 875 T1100 869',
+          'none',
+        ),
+        P(
+          'M-10 930 Q220 872 350 950 T687 920 T1100 916',
+          'none',
+        ),
+        P(
+          'M-10 977 Q220 920 353 998 T690 965 T1100 962',
+          'none',
+        ),
+        P(
+          'M-10 1025 Q222 966 350 1045 T690 1015 T1100 1008',
+          'none',
+        ),
+      ),
+      G(
+        { fill: '#b49d79', opacity: 0.5 },
+        P(
+          'M150 740l31 -32 32 32 27 -25 33 25Z',
+          '#aa9372',
+        ),
+        P(
+          'M628 610l31 -32 32 32 27 -25 33 25Z',
+          '#aa9372',
+        ),
+        P(
+          'M244 1000l31 -32 32 32 27 -25 33 25Z',
+          '#aa9372',
+        ),
+        P(
+          'M695 760l24 -26 24 26 21 -20 26 20Z',
+          '#aa9372',
+        ),
+      ),
+      P(route, 'none', {
+        stroke: '#be6c4e',
+        strokeWidth: 5,
+        strokeLinecap: 'round',
+        strokeDasharray: '10 13',
+        opacity: 0.3,
+      }),
+      P(route, 'none', {
+        stroke: '#a9553f',
+        strokeWidth: 5,
+        strokeLinecap: 'round',
+        strokeDasharray: `${reveal * 760} 760`,
+      }),
+      C(258, 505, 9, { fill: '#a9553f' }),
+      C(258, 505, 17, {
+        fill: 'none',
+        stroke: '#a9553f',
+        strokeWidth: 2,
+      }),
+      C(800, 1000, 9, {
+        fill: '#a9553f',
+        opacity: reveal,
+      }),
+      C(800, 1000, 17, {
+        fill: 'none',
+        stroke: '#a9553f',
+        strokeWidth: 2,
+        opacity: reveal,
+      }),
+      h(PlaceLabel, {
+        x: 287,
+        y: 503,
+        title: 'KHAIBAR',
+        sub: 'TITIK KEPULANGAN',
+        dark: true,
+      }),
+      h(PlaceLabel, {
+        x: 778,
+        y: 1050,
+        title: 'MADINAH',
+        sub: 'ARAH PERJALANAN',
+        align: 'right',
+        dark: true,
+      }),
+      h(Compass, {
+        x: 823,
+        y: 560,
+        size: 66,
+        frame,
+        dark: true,
+      }),
+    ),
+    T(
+      150,
+      1088,
+      'PETA ILUSTRATIF · BUKAN RUTE PASTI',
+      {
+        ...font,
+        fill: '#78654d',
+        fontSize: 16,
+        letterSpacing: 1.5,
+      },
+    ),
+  );
+}
+
+function Rug({ x, y, scale = 1 }) {
+  return G(
+    {
+      transform: `translate(${x} ${y}) scale(${scale})`,
+    },
+    P(
+      'M-88 0 Q-65 -24 0 -22 Q65 -24 88 0 L101 25 Q0 49 -101 25Z',
+      '#976448',
+      { stroke: '#d6b18b', strokeWidth: 2 },
+    ),
+    P(
+      'M-68 4 Q0 -5 68 4 L78 18 Q0 29 -78 18Z',
+      'none',
+      {
+        stroke: '#e4c59a',
+        strokeWidth: 2,
+        opacity: 0.7,
+      },
+    ),
+    P(
+      'M-43 8 l14 8 14 -8 15 8 15 -8 15 8 14 -8',
+      'none',
+      {
+        stroke: '#e4c59a',
+        strokeWidth: 2,
+      },
+    ),
+    ...Array.from({ length: 9 }, (_, i) =>
+      line(
+        -83 + i * 21,
+        27,
+        -87 + i * 21,
+        34,
+        {
+          key: i,
+          stroke: '#ddc39f',
+          strokeWidth: 1.5,
+        },
+      ),
+    ),
+  );
+}
+
+function NightCamp({ frame, dawn = false }) {
+  return G(
+    null,
+    P(
+      'M109 1190 Q380 1150 620 1205 T982 1198',
+      'none',
+      {
+        stroke: '#d8bc93',
+        opacity: 0.26,
+        strokeWidth: 3,
+      },
+    ),
+    h(Rug, { x: 275, y: 1190, scale: 1.12 }),
+    h(Rug, { x: 456, y: 1220, scale: 0.8 }),
+    h(ClothFigure, {
+      x: 272,
+      y: 1120,
+      scale: 0.82,
+      frame,
+      mode: 'rest',
+      color: 'rust',
+    }),
+    h(ClothFigure, {
+      x: 449,
+      y: 1165,
+      scale: 0.64,
+      frame,
+      mode: 'rest',
+    }),
+    h(Camel, {
+      x: 746,
+      y: 1125,
+      scale: 1.1,
+      frame,
+      moving: false,
+      flip: true,
+    }),
+    h(ClothFigure, {
+      x: 630,
+      y: 1123,
+      scale: 0.92,
+      frame,
+      mode: 'sit',
+      color: 'green',
+    }),
+    h(LuminousMark, {
+      x: 447,
+      y: 1040,
+      frame,
+      scale: 0.7,
+    }),
+    h(PlaceLabel, {
+      x: 120,
+      y: 658,
+      title: dawn
+        ? 'FAJAR MENDEKAT'
+        : 'MALAM PERJALANAN',
+      sub: dawn
+        ? 'Bilal berjaga menghadap ufuk'
+        : 'Rombongan berhenti untuk beristirahat',
+    }),
+    P('M120 720H375', 'none', {
+      stroke: gold,
+      strokeWidth: 2,
+      opacity: 0.55,
+    }),
+  );
+}
+
+function SleepDiagram({ frame }) {
+  const reveal = entrance(frame, 28, 115);
+  const ring = entrance(frame, 12, 50);
+  const clockAngle =
+    -90 + Math.min(1, frame / 250) * 290;
+  return G(
+    null,
+    R(94, 450, 892, 680, {
+      rx: 5,
+      fill: '#18312f',
+      fillOpacity: 0.93,
+      stroke: '#d0a46e',
+      strokeWidth: 2,
+    }),
+    R(109, 465, 862, 650, {
+      rx: 2,
+      fill: 'url(#fibres)',
+      opacity: 0.4,
+    }),
+    T(138, 518, 'ILMU TIDUR', {
+      ...font,
+      fill: gold,
+      fontSize: 20,
+      fontWeight: 800,
+      letterSpacing: 4,
+    }),
+    T(138, 562, 'Tubuh dan jam biologis', {
+      ...serif,
+      fill: cream,
+      fontSize: 45,
+      fontWeight: 600,
+    }),
+    line(138, 584, 942, 584, {
+      stroke: '#d5b588',
+      strokeWidth: 1,
+      opacity: 0.5,
+    }),
+    G(
+      { transform: 'translate(295 785)' },
+      C(0, 0, 145, {
+        fill: '#253e39',
+        stroke: '#b99869',
+        strokeWidth: 1.4,
+      }),
+      C(0, 0, 119, {
+        fill: 'none',
+        stroke: '#d4bc90',
+        strokeWidth: 1,
+        opacity: 0.6,
+      }),
+      ...Array.from(
+        { length: 24 },
+        (_, i) => {
+          const a = (i * PI) / 12 - PI / 2;
+          return line(
+            Math.cos(a) * 126,
+            Math.sin(a) * 126,
+            Math.cos(a) *
+              (i % 6 === 0 ? 140 : 134),
+            Math.sin(a) *
+              (i % 6 === 0 ? 140 : 134),
+            {
+              key: i,
+              stroke: '#e8d0a4',
+              strokeWidth:
+                i % 6 === 0 ? 2 : 1,
+            },
+          );
+        },
+      ),
+      P(
+        `M0 -112 A112 112 0 ${ring > 0.5 ? 1 : 0} 1 ${Math.cos(-PI / 2 + 2 * PI * ring) * 112} ${Math.sin(-PI / 2 + 2 * PI * ring) * 112}`,
+        'none',
+        {
+          stroke: '#dda36c',
+          strokeWidth: 9,
+          strokeLinecap: 'round',
+        },
+      ),
+      P('M0 -44 L0 7 L41 30', 'none', {
+        stroke: '#f0d9b2',
+        strokeWidth: 5,
+        strokeLinecap: 'round',
+        transform: `rotate(${clockAngle})`,
+      }),
+      C(0, 0, 7, { fill: '#f0d9b2' }),
+      T(0, 199, 'JAM BIOLOGIS', {
+        ...font,
+        fill: cream,
+        fontSize: 18,
+        textAnchor: 'middle',
+        letterSpacing: 2,
+        fontWeight: 800,
+      }),
+    ),
+    G(
+      { transform: 'translate(505 620)' },
+      T(0, 19, 'TEKANAN TIDUR', {
+        ...font,
+        fill: '#c5d5c5',
+        fontSize: 17,
+        letterSpacing: 2,
+        fontWeight: 800,
+      }),
+      P('M0 260 H360 M0 70 V260', 'none', {
+        stroke: '#d4c4a6',
+        strokeWidth: 1.5,
+        opacity: 0.7,
+      }),
+      P(
+        'M0 220 C70 205 85 174 150 162 S255 95 355 78',
+        'none',
+        {
+          stroke: '#b9c8ac',
+          strokeWidth: 5,
+          strokeLinecap: 'round',
+          strokeDasharray: '500 500',
+          strokeDashoffset:
+            500 * (1 - reveal),
+        },
+      ),
+      G(
+        {
+          opacity: 0.35,
+          stroke: '#c6c9b8',
+          strokeWidth: 1,
+        },
+        line(0, 205, 360, 205),
+        line(0, 150, 360, 150),
+        line(0, 95, 360, 95),
+      ),
+      T(0, 302, 'LEBIH LAMA TERJAGA →', {
+        ...font,
+        fill: '#c5d5c5',
+        fontSize: 16,
+        letterSpacing: 1.5,
+      }),
+      T(
+        0,
+        347,
+        'Ilustrasi umum, bukan diagnosis',
+        {
+          ...font,
+          fill: '#b9c4b6',
+          fontSize: 17,
+        },
+      ),
+    ),
+    T(140, 1080, 'DUA PROSES BERBEDA', {
+      ...font,
+      fill: gold,
+      fontSize: 16,
+      fontWeight: 800,
+      letterSpacing: 2,
+    }),
+  );
+}
+
+function WaterVessel({ x, y, frame }) {
+  const tilt = Math.sin(frame / 45) * 3;
+  const water = frame > 60;
+  return G(
+    { transform: `translate(${x} ${y})` },
+    s('ellipse', {
+      cx: 0,
+      cy: 180,
+      rx: 180,
+      ry: 22,
+      fill: '#172c2a',
+      opacity: 0.26,
+    }),
+    G(
+      { transform: `rotate(${tilt} 0 70)` },
+      P(
+        'M-115 -18 Q-155 -90 -76 -105 Q-33 -107 -40 -71 Q-50 -49 -62 -39',
+        'none',
+        {
+          stroke: '#c49868',
+          strokeWidth: 12,
+        },
+      ),
+      P(
+        'M-55 -89 L58 -89 L52 -62 Q103 -35 105 44 Q106 144 20 167 L-58 157 Q-113 128 -105 42 Q-100 -27 -55 -58Z',
+        '#a97e57',
+        {
+          stroke: '#efd0a1',
+          strokeWidth: 3,
+        },
+      ),
+      P(
+        'M-50 -88 Q0 -101 55 -88 L55 -70 Q0 -59 -50 -70Z',
+        '#d5af78',
+      ),
+      P(
+        'M-78 -5 Q0 -28 83 -7 M-92 21 Q0 1 95 21 M-90 111 Q0 131 89 108',
+        'none',
+        {
+          stroke: '#ecc79a',
+          strokeWidth: 3,
+          opacity: 0.55,
+        },
+      ),
+      P(
+        'M90 0 Q154 -32 198 -4 Q164 0 137 41 L99 47Z',
+        '#b98d62',
+        {
+          stroke: '#e4c298',
+          strokeWidth: 3,
+        },
+      ),
+      P('M-60 33 Q-45 104 -21 135', 'none', {
+        stroke: '#f0c996',
+        strokeWidth: 4,
+        opacity: 0.35,
+      }),
+    ),
+    water
+      ? G(
+          {
+            opacity: entrance(frame, 60, 20),
+          },
+          P(
+            'M198 0 Q230 65 222 148',
+            'none',
+            {
+              stroke: '#b9d8c9',
+              strokeWidth: 7,
+              strokeLinecap: 'round',
+              opacity: 0.8,
+            },
+          ),
+          C(
+            225,
+            161 + Math.sin(frame / 6) * 8,
+            5,
+            {
+              fill: '#dcead5',
+            },
+          ),
+          s('ellipse', {
+            cx: 220,
+            cy: 180,
+            rx:
+              62 + Math.sin(frame / 12) * 4,
+            ry: 12,
+            fill: 'none',
+            stroke: '#c0d9c6',
+            strokeWidth: 2,
+            opacity: 0.6,
+          }),
+        )
+      : null,
+  );
+}
+
+function RosetteSeal({ x, y, frame }) {
+  return G(
+    { transform: `translate(${x} ${y})` },
+    C(0, 0, 99, {
+      fill: '#aa684b',
+      stroke: '#e9ca93',
+      strokeWidth: 3,
+    }),
+    C(0, 0, 82, {
+      fill: 'none',
+      stroke: '#f1d4a4',
+      strokeWidth: 1,
+      opacity: 0.75,
+    }),
+    h(Ornament, {
+      x: 0,
+      y: 0,
+      size: 68,
+      frame,
+      opacity: 0.75,
+    }),
+    C(0, 0, 23, { fill: '#deb77e' }),
+    C(0, 0, 13, { fill: '#8b5946' }),
+  );
+}
+
+function TitlePanel({
+  frame,
+  title,
+  kicker,
+  body,
+  seal = false,
+}) {
+  const t = entrance(frame, 3, 32);
+  return G(
+    {
+      transform: `translate(0 ${(1 - t) * 24})`,
+      opacity: t,
+    },
+    P(
+      'M110 466 L940 466 L962 486 L962 992 L940 1012 L110 1012 L88 992 L88 486Z',
+      'url(#paper)',
+      { stroke: '#e4c395', strokeWidth: 3 },
+    ),
+    R(92, 470, 866, 538, {
+      fill: 'url(#fibres)',
+      opacity: 0.7,
+    }),
+    P(
+      'M123 487 H927 L941 501 V977 L927 991 H123 L109 977 V501Z',
+      'none',
+      {
+        stroke: '#8f7653',
+        strokeWidth: 1.4,
+        opacity: 0.75,
+      },
+    ),
+    line(140, 608, 910, 608, {
+      stroke: '#a58964',
+      strokeWidth: 1,
+    }),
+    T(140, 552, kicker, {
+      ...font,
+      fill: '#9c684c',
+      fontSize: 19,
+      fontWeight: 800,
+      letterSpacing: 4,
+    }),
+    T(140, 696, title, {
+      ...serif,
+      fill: '#273b36',
+      fontSize: 64,
+      fontWeight: 600,
+    }),
+    T(140, 760, body, {
+      ...font,
+      fill: '#554e40',
+      fontSize: 24,
+      fontWeight: 600,
+    }),
+    P('M140 824 H695', 'none', {
+      stroke: '#ad9472',
+      strokeWidth: 1,
+    }),
+    G(
+      { opacity: 0.6 },
+      T(140, 883, 'CATATAN KISAH', {
+        ...font,
+        fill: '#816c53',
+        fontSize: 15,
+        letterSpacing: 2.4,
+        fontWeight: 800,
+      }),
+      T(140, 918, 'HR. MUSLIM 680', {
+        ...font,
+        fill: '#816c53',
+        fontSize: 17,
+        letterSpacing: 2,
+        fontWeight: 800,
+      }),
+    ),
+    seal
+      ? h(RosetteSeal, {
+          x: 828,
+          y: 856,
+          frame,
+        })
+      : h(Ornament, {
+          x: 831,
+          y: 853,
+          size: 67,
+          frame,
+          opacity: 0.6,
+        }),
+  );
+}
+
+function WakeSun({ frame }) {
+  const progress = entrance(frame, 0, 140);
+  return G(
+    null,
+    C(786, 820 - progress * 210, 290, {
+      fill: 'url(#sunGlow)',
+      opacity: 0.65,
+    }),
+    C(786, 820 - progress * 210, 73, {
+      fill: '#f6db9d',
+      opacity: 0.95,
+    }),
+    G(
+      { stroke: '#f0cf9c', opacity: 0.4 },
+      ...Array.from(
+        { length: 12 },
+        (_, i) => {
+          const a = (2 * PI * i) / 12;
+          const x = 786,
+            y = 820 - progress * 210;
+          return line(
+            x + Math.cos(a) * 91,
+            y + Math.sin(a) * 91,
+            x + Math.cos(a) * 120,
+            y + Math.sin(a) * 120,
+            { key: i, strokeWidth: 2 },
+          );
+        },
+      ),
+    ),
+    h(Rug, { x: 290, y: 1230, scale: 1 }),
+    h(ClothFigure, {
+      x: 310,
+      y: 1080,
+      frame,
+      scale: 1.08,
+      mode: frame < 95 ? 'sit' : 'stand',
+      color: 'rust',
+    }),
+    h(ClothFigure, {
+      x: 720,
+      y: 1125,
+      frame,
+      scale: 0.86,
+      mode: frame < 115 ? 'sit' : 'stand',
+    }),
+    h(LuminousMark, {
+      x: 500,
+      y: 1050,
+      frame,
+      scale: 0.78,
+    }),
+    h(PlaceLabel, {
+      x: 125,
+      y: 660,
+      title: 'CAHAYA PAGI',
+      sub: 'Rombongan terbangun setelah matahari terbit',
+    }),
+  );
+}
+
+function Opening({ frame }) {
+  const slide = entrance(frame, 0, 42);
+  return G(
+    null,
+    G(
+      { opacity: 0.35 },
+      h(Ornament, {
+        x: 820,
+        y: 575,
+        size: 160,
+        frame,
+        opacity: 0.55,
+      }),
+    ),
+    h(PlaceLabel, {
+      x: 122,
+      y: 610,
+      title: 'SEBUAH PERTANYAAN',
+      sub: 'Bagaimana jika Subuh terlewat?',
+    }),
+    P('M122 672 H390', 'none', {
+      stroke: gold,
+      strokeWidth: 2,
+      opacity: 0.6,
+    }),
+    G(
+      {
+        transform: `translate(${(1 - slide) * 45} 0)`,
+        opacity: slide,
+      },
+      h(Camel, {
+        x: 704,
+        y: 1156,
+        scale: 1.12,
+        frame,
+        moving: true,
+      }),
+      h(ClothFigure, {
+        x: 312,
+        y: 1073,
+        scale: 1.02,
+        frame,
+        mode: 'walk',
+        color: 'rust',
+      }),
+      h(ClothFigure, {
+        x: 862,
+        y: 1110,
+        scale: 0.77,
+        frame,
+        mode: 'walk',
+      }),
+      h(LuminousMark, {
+        x: 487,
+        y: 1028,
+        frame,
+        scale: 0.9,
+      }),
+    ),
+    T(120, 1306, 'MALAM → PAGI', {
+      ...font,
+      fill: '#e8d9bc',
+      fontSize: 15,
+      letterSpacing: 3,
+      opacity: 0.72,
+    }),
+  );
+}
+
+function Traveling({ frame }) {
+  const travel = (frame * 0.32) % 90;
+  return G(
+    null,
+    P(
+      'M-100 1226 Q230 1172 540 1223 T1180 1195',
+      'none',
+      {
+        stroke: '#ebcb9c',
+        strokeWidth: 2,
+        opacity: 0.35,
+      },
+    ),
+    h(Camel, {
+      x: 320 + travel,
+      y: 1110,
+      scale: 0.9,
+      frame,
+      moving: true,
+    }),
+    h(ClothFigure, {
+      x: 154 + travel,
+      y: 1080,
+      scale: 0.8,
+      frame,
+      mode: 'walk',
+      color: 'rust',
+    }),
+    h(Camel, {
+      x: 732 + travel * 0.65,
+      y: 1190,
+      scale: 1.2,
+      frame: frame + 32,
+      moving: true,
+    }),
+    h(ClothFigure, {
+      x: 540 + travel * 0.65,
+      y: 1110,
+      scale: 1.05,
+      frame,
+      mode: 'walk',
+    }),
+    h(LuminousMark, {
+      x: 514 + travel * 0.65,
+      y: 1015,
+      frame,
+      scale: 0.7,
+    }),
+    h(PlaceLabel, {
+      x: 125,
+      y: 647,
+      title: 'BERPINDAH TEMPAT',
+      sub: 'Rombongan menuntun tunggangan',
+    }),
+    P('M125 710 H455', 'none', {
+      stroke: gold,
+      strokeWidth: 2,
+      opacity: 0.6,
+    }),
+    P(
+      'M123 770 H335 M310 751 L335 770 L310 789',
+      'none',
+      {
+        stroke: '#ecce98',
+        strokeWidth: 2,
+        opacity: 0.65,
+      },
+    ),
+  );
+}
+
+function Worship({ frame }) {
+  const phase = frame / 30;
+  return G(
+    null,
+    G(
+      { opacity: phase < 8 ? 1 : 0.3 },
+      h(PlaceLabel, {
+        x: 130,
+        y: 635,
+        title: 'BERSIAP UNTUK SHALAT',
+        sub: 'Wudhu, ikamah, lalu berjamaah',
+      }),
+      h(WaterVessel, {
+        x: 535,
+        y: 900,
+        frame,
+      }),
+      h(Ornament, {
+        x: 820,
+        y: 695,
+        size: 74,
+        frame,
+        opacity: 0.45,
+      }),
+    ),
+    G(
+      { opacity: entrance(frame, 180, 45) },
+      P(
+        'M100 1120 Q500 1040 980 1120',
+        'none',
+        {
+          stroke: '#ddc5a0',
+          opacity: 0.38,
+          strokeWidth: 2,
+        },
+      ),
+      ...Array.from({ length: 5 }, (_, i) =>
+        h(ClothFigure, {
+          key: i,
+          x: 220 + i * 155,
+          y: 1085 + (i % 2) * 13,
+          scale: 0.76,
+          frame: frame + i * 4,
+          mode: 'stand',
+          color: i % 2 ? 'rust' : 'green',
+        }),
+      ),
+      h(LuminousMark, {
+        x: 540,
+        y: 1015,
+        frame,
+        scale: 0.65,
+      }),
+    ),
+  );
+}
+
+function Response({ frame }) {
+  const t = entrance(frame, 22, 40);
+  return G(
+    null,
+    G(
+      { opacity: 0.28 },
+      h(Ornament, {
+        x: 785,
+        y: 635,
+        size: 164,
+        frame,
+        opacity: 0.6,
+      }),
+    ),
+    P('M105 720 Q225 689 351 724', 'none', {
+      stroke: '#d6b88e',
+      strokeWidth: 2,
+      opacity: 0.45,
+    }),
+    h(ClothFigure, {
+      x: 315,
+      y: 1035,
+      scale: 1.13,
+      frame,
+      mode: 'stand',
+      color: 'rust',
+    }),
+    h(ClothFigure, {
+      x: 760,
+      y: 1060,
+      scale: 1.0,
+      frame,
+      mode: 'stand',
+    }),
+    h(LuminousMark, {
+      x: 535,
+      y: 985,
+      frame,
+      scale: 0.82,
+    }),
+    G(
+      {
+        opacity: t,
+        transform: `translate(0 ${(1 - t) * 18})`,
+      },
+      P(
+        'M215 539 Q215 510 245 510 H573 Q605 510 605 542 V614 Q605 642 575 642 H397 L361 670 L370 642 H245 Q215 642 215 614Z',
+        '#e4d4b5',
+        {
+          fillOpacity: 0.94,
+          stroke: '#c49b6a',
+          strokeWidth: 2,
+        },
+      ),
+      T(250, 568, 'BERGERAK MAJU', {
+        ...font,
+        fill: '#3a4b40',
+        fontSize: 20,
+        fontWeight: 800,
+        letterSpacing: 2.3,
+      }),
+      T(
+        250,
+        607,
+        'Tidak berlama-lama menyalahkan',
+        {
+          ...font,
+          fill: '#625a48',
+          fontSize: 18,
+        },
+      ),
+    ),
+    h(PlaceLabel, {
+      x: 122,
+      y: 1310,
+      title: 'KETENANGAN',
+      sub: 'Menghadapi kesalahan dengan tindakan',
+    }),
+  );
+}
+
+function Art({ scene, frame }) {
+  const dawn = scene.index >= 5;
+  const mode = scene.index;
+  const artwork =
+    mode === 1
+      ? h(Opening, { frame })
+      : mode === 2
+        ? h(OldMap, { frame })
+        : mode === 3
+          ? h(NightCamp, { frame })
+          : mode === 4
+            ? h(SleepDiagram, { frame })
+            : mode === 5
+              ? h(WakeSun, { frame })
+              : mode === 6
+                ? h(Response, { frame })
+                : mode === 7
+                  ? h(Traveling, { frame })
+                  : mode === 8
+                    ? h(Worship, { frame })
+                    : h(TitlePanel, {
+                        frame,
+                        kicker:
+                          'PELAJARAN FIKIH',
+                        title:
+                          'Segera tunaikan',
+                        body: 'Ketika terbangun atau teringat.',
+                        seal: true,
+                      });
+  const intro = entrance(frame, 0, 18);
+  return s(
+    'svg',
+    {
+      viewBox: '0 0 1080 1920',
+      width: '100%',
+      height: '100%',
+      style: {
+        position: 'absolute',
+        inset: 0,
+      },
+    },
+    h(Defs, { dawn }),
+    R(0, 0, 1080, 1920, { fill: '#102527' }),
+    G(
+      { clipPath: 'url(#artClip)' },
+      h(Terrain, {
+        frame,
+        dawn,
+        variant: mode,
+      }),
+      G(
+        {
+          opacity: intro,
+          transform: `translate(0 ${(1 - intro) * 16})`,
+        },
+        artwork,
+      ),
+    ),
+    R(44, 286, 992, 1120, {
+      fill: 'none',
+      stroke: '#d3b186',
+      strokeWidth: 1.5,
+      opacity: 0.65,
+    }),
+    G(
+      {
+        stroke: '#e3c899',
+        strokeWidth: 1,
+        opacity: 0.45,
+      },
+      line(27, 286, 57, 286),
+      line(44, 270, 44, 300),
+      line(1022, 286, 1052, 286),
+      line(1036, 270, 1036, 300),
+      line(27, 1406, 57, 1406),
+      line(44, 1392, 44, 1422),
+      line(1022, 1406, 1052, 1406),
+      line(1036, 1392, 1036, 1422),
+    ),
+    R(0, 0, 1080, 1920, {
+      fill: 'url(#speckle)',
+      opacity: 0.16,
+    }),
+  );
+}
+
+const sectionNames = [
+  'PERTANYAAN PAGI',
+  'PULANG DARI KHAIBAR',
+  'MENANTI FAJAR',
+  'SAAT KANTUK DATANG',
+  'MATAHARI TERBIT',
+  'RESPONS YANG TENANG',
+  'MELANGKAH MAJU',
+  'KEMBALI BERIBADAH',
+  'SEGERA KEMBALI',
 ];
 
-const svg = (tag, props, ...children) => h(tag, props, ...children);
-const path = (d, fill, other = {}) => svg('path', {d, fill, ...other});
-const text = (x, y, value, opts = {}) => svg('text', {x, y, fill: cream, ...opts}, value);
-
-function Shamsa({x, y, radius = 90, opacity = 0.6}) {
-  const points = Array.from({length: 24}, (_, i) => {
-    const angle = Math.PI * i / 12 - Math.PI / 2;
-    const r = i % 2 ? radius * 0.76 : radius;
-    return `${x + Math.cos(angle) * r},${y + Math.sin(angle) * r}`;
-  }).join(' ');
-  return svg('g', {opacity, fill: 'none', stroke: gold, strokeWidth: 2},
-    svg('polygon', {points}),
-    svg('circle', {cx: x, cy: y, r: radius * .66}),
-    svg('circle', {cx: x, cy: y, r: radius * .57}),
-    svg('path', {d: `M${x-radius} ${y}H${x+radius} M${x} ${y-radius}V${y+radius}`, opacity: .3}));
-}
-
-function Landscape({day, frame}) {
-  const skyTop = day ? '#273a54' : '#080c1a';
-  const skyBottom = day ? '#dd8c60' : '#3a3650';
-  const drift = Math.sin(frame / 210) * 8;
-  return svg('g', null,
-    svg('defs', null,
-      svg('linearGradient', {id:'sky', x1:'0', y1:'0', x2:'0', y2:'1'},
-        svg('stop', {offset:'0%', stopColor: skyTop}),
-        svg('stop', {offset:'100%', stopColor: skyBottom})),
-      svg('radialGradient', {id:'glow'},
-        svg('stop', {offset:'0%', stopColor:'#ffe7a7', stopOpacity:'.9'}),
-        svg('stop', {offset:'38%', stopColor:'#ffbd6b', stopOpacity:'.32'}),
-        svg('stop', {offset:'100%', stopColor:'#ffbd6b', stopOpacity:'0'})),
-      svg('linearGradient', {id:'sand', x1:'0', x2:'0', y1:'0', y2:'1'},
-        svg('stop', {offset:'0%', stopColor:day ? '#9b5f48' : '#3b3743'}),
-        svg('stop', {offset:'100%', stopColor:'#121925'}))),
-    svg('rect', {width:1080, height:1920, fill:'url(#sky)'}),
-    svg('g', {opacity:day ? .2 : .8}, starField.map((s, i) => svg('circle', {key:i, cx:s.x, cy:s.y, r:s.radius, fill:'#fff5df', opacity:s.opacity}))),
-    svg('circle', {cx:815, cy:day?678:350, r:day?360:200, fill:'url(#glow)', opacity:day?1:.3}),
-    day ? svg('circle', {cx:815, cy:678, r:54, fill:'#ffe5a4'}) : svg('g', null,
-      svg('circle', {cx:825, cy:340, r:41, fill:'#f5dba5'}),
-      svg('circle', {cx:845, cy:323, r:40, fill:skyTop})),
-    svg('g', {transform:`translate(${drift},0)`},
-      path('M0 1060 L130 902 240 1002 390 840 550 1004 712 878 865 1028 1000 888 1080 1000V1920H0Z', day?'#71566a':'#293044'),
-      path('M0 1130 Q145 1010 290 1112 T580 1095 T850 1090 T1080 1060V1920H0Z', day?'#966551':'#383342'),
-      path('M0 1260 Q215 1150 402 1235 T760 1210 T1080 1210V1920H0Z','url(#sand)')),
-    svg('g', {opacity:.12, stroke:'#e9b884', fill:'none'},
-      Array.from({length:18}, (_,i) => svg('path', {key:i,d:`M${-100+i*73} ${1370+i*21} q170 -28 380 8`,strokeWidth:i%3===0?3:1}))),
-    svg('rect', {width:1080,height:1920,fill:'#07101c',opacity:.12}));
-}
-
-function Figure({x, y, scale = 1, frame, shade = '#272a31', walking = false}) {
-  const stride = walking ? Math.sin(frame / 7) * 18 : Math.sin(frame / 50) * 2;
-  return svg('g', {transform:`translate(${x} ${y}) scale(${scale})`},
-    svg('ellipse', {cx:0,cy:215,rx:70,ry:12,fill:'#090c15',opacity:.3}),
-    path(`M-20 125 L${-27+stride} 207 L${-13+stride} 209 L5 140 Z`, '#171b22'),
-    path(`M20 125 L${27-stride} 207 L${13-stride} 209 L-5 140 Z`, '#171b22'),
-    path('M-31 37 Q-55 47 -58 98 L-70 162 Q-35 184 0 181 Q48 181 68 164 L48 62 Q38 41 27 37Z',shade,{stroke:'#b9a58a',strokeOpacity:.2,strokeWidth:2}),
-    path(`M-38 55 Q-52 85 ${-45+stride*.25} 119`, 'none', {stroke:'#bdb09d',strokeWidth:8,strokeLinecap:'round',opacity:.45}),
-    svg('circle', {cx:0,cy:7,r:28,fill:'#292929'}),
-    path('M-32 7 Q-28 -31 0 -29 Q30 -28 32 8 Q5 -3 -32 7Z','#dbcfac'),
-    path('M-28 5 Q-12 22 11 20 L33 5 L26 34 Q2 46 -26 31Z','#c4b697'),
-    path('M-31 42 Q-9 57 28 40', 'none',{stroke:'#e8d4a7',strokeWidth:3,opacity:.5}));
-}
-
-function Camel({x,y,frame}) {
-  const sway = Math.sin(frame / 10) * 9;
-  return svg('g',{transform:`translate(${x} ${y})`,fill:'#292632'},
-    path('M-120 -48 Q-105 -108 -63 -94 Q-38 -170 2 -98 Q55 -94 68 -56 L103 -42 L116 -137 Q119 -170 143 -180 L166 -171 L171 -152 L145 -143 L143 -65 Q140 -19 95 -8 L65 0 L-95 0 Q-120 -5 -120 -48Z','#292632'),
-    path(`M-100 -8 L${-110+sway} 110 L${-95+sway} 112 L-70 0Z`,'#292632'),
-    path(`M-20 -8 L${-30-sway} 110 L${-15-sway} 112 L6 0Z`,'#292632'),
-    path(`M35 -8 L${25+sway} 110 L${40+sway} 112 L60 0Z`,'#292632'),
-    path('M-125 -45 Q-152 -25 -157 4','none',{stroke:'#292632',strokeWidth:8}),
-    path('M-70 -85 Q-20 -103 39 -80 L35 -50 Q-20 -59 -71 -50Z','#9d7954',{opacity:.7}));
-}
-
-function Radiance({x, y, frame}) {
-  const pulse = 1 + .025 * Math.sin(frame / 20);
-  return svg('g', {transform:`translate(${x} ${y}) scale(${pulse})`},
-    svg('circle',{r:178,fill:'url(#glow)',opacity:.9}),
-    svg('circle',{r:73,fill:'#f8d58c',opacity:.28}),
-    svg('circle',{r:53,fill:'#ffedbf',opacity:.9}),
-    svg('circle',{r:93,fill:'none',stroke:'#f6d89c',strokeWidth:2,opacity:.5}),
-    path('M-12 111 H12 M0 99 V123','none',{stroke:'#ffedbf',strokeWidth:2,opacity:.7}));
-}
-
-function MapGraphic({frame}) {
-  return svg('g',{transform:'translate(130 500)'},
-    svg('rect',{x:0,y:0,width:820,height:530,rx:24,fill:'#111d29',stroke:gold,strokeOpacity:.45,strokeWidth:2}),
-    text(45,65,'PERJALANAN MALAM',{fontSize:25,letterSpacing:5,fill:gold}),
-    svg('g',{opacity:.28,stroke:'#ddb877',fill:'none'},
-      path('M-5 140 Q150 40 290 165 T620 145 T850 140','none'),
-      path('M0 205 Q160 95 320 215 T820 190','none'),
-      path('M0 278 Q200 170 380 300 T820 260','none'),
-      path('M0 390 Q170 290 350 404 T820 360','none')),
-    path('M195 148 Q360 190 403 265 T650 395','none',{stroke:'#e5b85f',strokeWidth:5,strokeDasharray:'12 12',strokeDashoffset:-frame/2}),
-    svg('circle',{cx:195,cy:148,r:9,fill:gold}),svg('circle',{cx:650,cy:395,r:9,fill:gold}),
-    text(105,130,'KHAIBAR',{fontSize:25,fontWeight:'bold'}),
-    text(585,444,'MADINAH',{fontSize:25,fontWeight:'bold'}),
-    svg(Shamsa,{x:690,y:110,radius:49,opacity:.8}));
-}
-
-function SleepChart({frame}) {
-  const n = eased(frame / 75);
-  return svg('g',{transform:'translate(110 500)'},
-    svg('rect',{width:860,height:480,rx:24,fill:'#101c2a',stroke:gold,strokeOpacity:.4,strokeWidth:2}),
-    text(42,64,'JAM BIOLOGIS & KANTUK',{fontSize:27,letterSpacing:3,fill:gold}),
-    text(42,110,'Ilustrasi umum, bukan diagnosis',{fontSize:21,fill:'#c9d5d3'}),
-    path('M90 160V365H775','none',{stroke:'#abb5bd',strokeWidth:2,opacity:.55}),
-    path('M95 320 C205 300 235 250 340 280 S510 180 600 200 S710 180 760 155','none',{
-      stroke:teal,strokeWidth:7,strokeLinecap:'round',strokeDasharray:950,strokeDashoffset:950*(1-n)}),
-    text(100,410,'TERJAGA LEBIH LAMA',{fontSize:20,fill:'#c9d5d3'}),
-    text(695,410,'WAKTU',{fontSize:20,fill:'#c9d5d3'}));
-}
-
-function LessonGraphic({scene, frame}) {
-  const titles = {
-    6:['TENANG','Arahkan pada langkah berikutnya'],
-    7:['MELANGKAH','Fokus pada perbaikan'],
-    8:['BERSIAP','Wudhu • ikamah • shalat'],
-    9:['SEGERA SHALAT','Saat teringat atau terbangun'],
-  };
-  const [title, sub] = titles[scene] || ['','',''];
-  const t = eased(frame / 25);
-  return svg('g',{transform:`translate(128 ${530+(1-t)*40})`,opacity:t},
-    svg('rect',{width:824,height:350,rx:26,fill:'#111c27',stroke:gold,strokeWidth:2,strokeOpacity:.65}),
-    svg(Shamsa,{x:412,y:66,radius:35,opacity:.8}),
-    text(412,165,title,{textAnchor:'middle',fontSize:51,fontWeight:800,fill:gold,letterSpacing:4}),
-    path('M150 198H674','none',{stroke:gold,strokeOpacity:.55}),
-    text(412,254,sub,{textAnchor:'middle',fontSize:25,fill:cream}),
-    scene===9 ? text(412,305,'HR. MUSLIM 680',{textAnchor:'middle',fontSize:18,fill:'#b5c9c5',letterSpacing:3}) : null);
-}
-
-function EpisodeArt({scene, frame}) {
-  const day = scene >= 5;
-  return svg('svg',{viewBox:'0 0 1080 1920',width:'100%',height:'100%',style:{position:'absolute',inset:0}},
-    svg(Landscape,{day,frame}),
-    scene === 2 ? svg(MapGraphic,{frame}) : null,
-    scene === 4 ? svg(SleepChart,{frame}) : null,
-    scene >= 6 ? svg(LessonGraphic,{scene,frame}) : null,
-    scene !== 2 && scene !== 4 && scene < 6 ? svg('g',null,
-      svg(Camel,{x:660,y:1190,frame}),
-      svg(Figure,{x:330,y:1065,scale:1.1,frame,walking:scene===1}),
-      svg(Figure,{x:810,y:1120,scale:.8,frame,shade:'#4a3d3a',walking:scene===1}),
-      svg(Radiance,{x:490,y:1070,frame})) : null,
-    svg('rect',{x:37,y:37,width:1006,height:1846,rx:8,fill:'none',stroke:gold,strokeWidth:1,opacity:.3}),
-    path('M52 196H1028 M52 1710H1028','none',{stroke:gold,strokeWidth:1,opacity:.4}));
-}
-
-function Captions({scene, frame}) {
-  const seconds = frame / 30;
-  const cue = captionCues(scene).find(c => seconds >= c.start && seconds < c.end);
+function Caption({ scene, frame }) {
+  const time = frame / 30;
+  const cues = captionCues(scene);
+  const cue = cues.find(
+    (c) => time >= c.start && time < c.end,
+  );
   if (!cue) return null;
-  return h('div',{style:{position:'absolute',top:1375,left:85,right:85,textAlign:'center',fontSize:53,lineHeight:1.25,fontWeight:800,color:cream,textShadow:'0 4px 18px #05080f',letterSpacing:-.5}},cue.words.map((word, i) => h('span',{key:i,style:{color:seconds>=word.start && seconds<word.end ? gold : cream}},word.text+' ')));
+  return h(
+    'div',
+    {
+      style: {
+        position: 'absolute',
+        left: 100,
+        right: 100,
+        top: 1504,
+        height: 194,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        fontFamily: 'Manrope, sans-serif',
+        fontSize: 49,
+        lineHeight: 1.32,
+        fontWeight: 800,
+        color: '#f9f1e2',
+        textShadow:
+          '0 3px 12px rgba(0,0,0,.35)',
+      },
+    },
+    h(
+      'div',
+      null,
+      cue.words.map((word, i) =>
+        h(
+          'span',
+          {
+            key: i,
+            style: {
+              color:
+                time >= word.start &&
+                time < word.end
+                  ? '#efc483'
+                  : '#f9f1e2',
+            },
+          },
+          word.text + ' ',
+        ),
+      ),
+    ),
+  );
 }
 
-function Scene({scene, startFrame}) {
-  const globalFrame = useCurrentFrame();
-  const frame = globalFrame - startFrame;
-  return h(AbsoluteFill,{style:{fontFamily:'Arial, sans-serif',backgroundColor:'#080c1a'}},
-    h(EpisodeArt,{scene:scene.index,frame}),
-    h('div',{style:{position:'absolute',top:79,left:70,color:gold,fontSize:19,letterSpacing:4,fontWeight:700}},'KISAH & HIKMAH'),
-    h('div',{style:{position:'absolute',top:79,right:65,color:cream,fontWeight:800,fontSize:23,letterSpacing:.2,textShadow:'0 2px 9px #000'}},'Anakteladan28'),
-    h('div',{style:{position:'absolute',top:218,left:72,color:cream,fontSize:23,letterSpacing:3,fontWeight:700}},`${String(scene.index).padStart(2,'0')} / 09`),
-    h('div',{style:{position:'absolute',top:278,left:72,right:72,color:cream,fontSize:53,fontWeight:800,letterSpacing:2}},scene.heading),
-    h('div',{style:{position:'absolute',top:360,left:73,width:90,height:4,background:gold}}),
-    h(Captions,{scene,frame}),
-    h('div',{style:{position:'absolute',bottom:112,left:76,color:'#e8d8b4',opacity:.85,fontSize:20,letterSpacing:2}},'HR. MUSLIM 680'),
-    h('div',{style:{position:'absolute',bottom:50,left:38,right:38,height:5,background:'rgba(255,255,255,.2)'}},
-      h('div',{style:{width:`${100*(globalFrame+1)/totalFrames}%`,height:'100%',background:gold}})));
+function FrameChrome({
+  scene,
+  globalFrame,
+}) {
+  return h(
+    React.Fragment,
+    null,
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          top: 62,
+          left: 57,
+          color: '#dabb8a',
+          fontFamily: 'Manrope, sans-serif',
+          fontWeight: 800,
+          fontSize: 17,
+          letterSpacing: 3,
+        },
+      },
+      'KISAH  /  HIKMAH',
+    ),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          top: 60,
+          right: 57,
+          color: '#f6eddb',
+          fontFamily: 'Manrope, sans-serif',
+          fontWeight: 800,
+          fontSize: 24,
+          letterSpacing: -0.4,
+          textShadow: '0 2px 8px #142322',
+        },
+      },
+      'Anakteladan28',
+    ),
+    h('div', {
+      style: {
+        position: 'absolute',
+        top: 126,
+        left: 58,
+        right: 58,
+        height: 1,
+        background: 'rgba(228,204,166,.36)',
+      },
+    }),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          top: 167,
+          left: 58,
+          color: '#c6a779',
+          fontFamily: 'Manrope, sans-serif',
+          fontWeight: 800,
+          fontSize: 19,
+          letterSpacing: 3,
+        },
+      },
+      `${String(scene.index).padStart(2, '0')} / 09`,
+    ),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          top: 156,
+          left: 204,
+          right: 58,
+          color: cream,
+          fontFamily:
+            'EB Garamond, Georgia, serif',
+          fontWeight: 600,
+          fontSize: 43,
+          letterSpacing: 1,
+        },
+      },
+      sectionNames[scene.index - 1],
+    ),
+    h('div', {
+      style: {
+        position: 'absolute',
+        top: 1452,
+        left: 66,
+        right: 66,
+        height: 1,
+        background: 'rgba(231,207,171,.34)',
+      },
+    }),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          bottom: 103,
+          left: 65,
+          color: '#cdbb9a',
+          fontFamily: 'Manrope, sans-serif',
+          fontSize: 16,
+          letterSpacing: 2.5,
+          fontWeight: 600,
+        },
+      },
+      'HR. MUSLIM 680',
+    ),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          bottom: 103,
+          right: 65,
+          color: '#b7c4b8',
+          fontFamily: 'Manrope, sans-serif',
+          fontSize: 15,
+          letterSpacing: 2,
+        },
+      },
+      'CATATAN KISAH',
+    ),
+    h(
+      'div',
+      {
+        style: {
+          position: 'absolute',
+          bottom: 54,
+          left: 45,
+          right: 45,
+          height: 4,
+          background:
+            'rgba(232,215,186,.21)',
+        },
+      },
+      h('div', {
+        style: {
+          height: '100%',
+          width: `${(100 * (globalFrame + 1)) / totalFrames}%`,
+          background: '#e4bd82',
+        },
+      }),
+    ),
+  );
+}
+
+function Shot({
+  scene,
+  frame,
+  globalFrame,
+}) {
+  return h(
+    AbsoluteFill,
+    {
+      style: { backgroundColor: '#102527' },
+    },
+    h(Art, { scene, frame }),
+    h(FrameChrome, { scene, globalFrame }),
+    h(Caption, { scene, frame }),
+  );
 }
 
 export function Episode() {
-  let offset = 0;
-  const tracks = scenes.map(scene => {
-    const from = offset;
-    const duration = sceneFrames(scene);
-    offset += duration;
-    return h(Sequence,{key:scene.index,from,durationInFrames:duration},
-      h(Audio,{src:staticFile(`audio/y${scene.index}.mp3`)}));
-  });
-  const frame = useCurrentFrame();
+  const globalFrame = useCurrentFrame();
   let start = 0;
-  let current = scenes[scenes.length-1];
+  let selected = scenes[scenes.length - 1];
   for (const scene of scenes) {
-    if (frame < start + sceneFrames(scene)) { current = scene; break; }
+    if (
+      globalFrame <
+      start + sceneFrames(scene)
+    ) {
+      selected = scene;
+      break;
+    }
     start += sceneFrames(scene);
   }
-  return h(AbsoluteFill,null,h(Scene,{scene:current,startFrame:start}),...tracks);
+  let audioStart = 0;
+  const audio = scenes.map((scene) => {
+    const from = audioStart;
+    const duration = sceneFrames(scene);
+    audioStart += duration;
+    return h(
+      Sequence,
+      {
+        key: scene.index,
+        from,
+        durationInFrames: duration,
+      },
+      h(Audio, {
+        src: staticFile(
+          `audio/y${scene.index}.mp3`,
+        ),
+      }),
+    );
+  });
+  return h(
+    AbsoluteFill,
+    null,
+    h(Shot, {
+      scene: selected,
+      frame: globalFrame - start,
+      globalFrame,
+    }),
+    ...audio,
+  );
 }

@@ -1,8 +1,8 @@
 {
   "studio": "Anakteladan28",
   "episode": "subuh-khaibar",
-  "visualIdentity": "Celestial Desert Astrolabe",
-  "implementedPrimitives": ["deterministic SVG star field", "layered desert landscape", "symbolic radiance", "robed figure", "camel silhouette", "compass ornament", "map", "general sleep chart", "kinetic caption cards", "progress bar"],
-  "limitations": ["Character animation is basic, not a full articulated rig", "Caption timing is estimated, not verified word-level alignment"],
-  "nextQualityGoals": ["accurate audio alignment", "verified editorial script", "review rendered frames and audio"]
+  "visualIdentity": "Desert field journal: textured hand-inked illustrations, parchment, brass, sage and burnt ochre",
+  "implementedPrimitives": ["layered parallax desert", "looping wind trails", "paper and woven textures", "two-tone jointed robed companion figures with cloth folds", "gait-driven camel silhouette with saddle", "illuminated illustrative cartography", "astrolabe compass", "kinetic sleep diagram", "sunrise", "ceramic water vessel", "editorial parchment panel", "word-aligned captions", "progress bar"],
+  "constraints": ["Prophet is not depicted as a human figure", "No AI generated images or 3D", "Scientific sleep chart is general illustration, not diagnosis", "Map explicitly illustrative"],
+  "editorialQuality": "Scene transitions and key animations are timed to narration; caption positions use existing automatically estimated word alignment and require human review."
 }

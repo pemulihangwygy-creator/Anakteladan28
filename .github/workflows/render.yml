@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['arena/4cd47589-anakteladan28']
-    paths: ['scenes/**', 'src/**', 'scripts/**', 'skills/**', 'memory/**', 'public/audio/**', 'package.json', '.github/workflows/render.yml']
+    paths: ['.github/render-release-trigger']
 permissions:
   contents: read
 jobs:
@@ -24,11 +24,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg
           npm install --no-audit --no-fund
-          python -m pip install faster-whisper==1.1.1 requests
       - name: Align narration and generate subtitles
         run: |
           set -o pipefail
-          python scripts/align.py 2>&1 | tee /tmp/alignment.log || { echo "::error::$(tail -n 1 /tmp/alignment.log)"; exit 1; }
+          node scripts/use-alignment.mjs
           node scripts/make-srt.mjs 2>&1 | tee /tmp/srt.log || { echo "::error::$(tail -n 3 /tmp/srt.log | tr '\n' ' ')"; exit 1; }
       - name: Render with Remotion
         run: node scripts/render.mjs 2>&1 | tee /tmp/render.log || { echo "::error::$(tail -n 5 /tmp/render.log | tr '\n' ' ')"; exit 1; }
