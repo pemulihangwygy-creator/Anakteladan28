@@ -1,6 +1,8 @@
 name: Transfer completed render
 on:
-  workflow_dispatch:
+  push:
+    branches: ['arena/4cd47589-anakteladan28']
+    paths: ['.github/workflows/delivery.yml']
 permissions:
   actions: read
   contents: write
