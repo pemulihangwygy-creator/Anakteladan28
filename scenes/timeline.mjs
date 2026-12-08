@@ -7,7 +7,7 @@ export const captionCues = (scene) => {
   let current = [];
   for (const word of scene.words) {
     current.push(word);
-    if (current.length >= 5 || (current.length >= 3 && /[.!?]$/.test(word.text))) {
+    if (current.length >= 5 || /[.!?]$/.test(word.text)) {
       chunks.push(current);
       current = [];
     }

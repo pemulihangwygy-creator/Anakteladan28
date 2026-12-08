@@ -358,6 +358,42 @@ function Wind({ frame, light = false }) {
   );
 }
 
+function DesertDetails({ frame, dawn }) {
+  return G(
+    { opacity: dawn ? 0.34 : 0.28 },
+    ...Array.from({ length: 16 }, (_, i) => {
+      const x = 30 + seed(300 + i) * 1010;
+      const y = 1190 + seed(350 + i) * 205;
+      const scale =
+        0.4 + seed(400 + i) * 0.65;
+      return G(
+        {
+          key: i,
+          transform: `translate(${x} ${y}) scale(${scale})`,
+        },
+        P(
+          'M-25 0 L-18 -11 L-7 -14 L0 -23 L14 -19 L24 -9 L28 0 Q2 5 -25 0Z',
+          '#203332',
+        ),
+        P(
+          'M-18 -6 L-7 -11 L0 -19 M5 -9 L14 -16',
+          'none',
+          {
+            stroke: '#dbc19b',
+            strokeWidth: 1.5,
+            opacity: 0.5,
+          },
+        ),
+        P('M-21 1 Q0 4 24 1', 'none', {
+          stroke: '#dfc49c',
+          strokeWidth: 1,
+          opacity: 0.38,
+        }),
+      );
+    }),
+  );
+}
+
 function Terrain({
   frame,
   dawn = false,
@@ -395,21 +431,23 @@ function Terrain({
         opacity: dawn ? 0.8 : 0.25,
       },
     ),
-    dawn
-      ? C(805, 635, 63, {
-          fill: '#f4ddaa',
-          opacity: 0.9,
-        })
-      : G(
-          null,
-          C(810, 460, 32, {
-            fill: '#e2c999',
-            opacity: 0.75,
-          }),
-          C(825, 448, 30, {
-            fill: '#172b31',
-          }),
-        ),
+    dawn && variant === 5
+      ? null
+      : dawn
+        ? C(805, 635, 63, {
+            fill: '#f4ddaa',
+            opacity: 0.9,
+          })
+        : G(
+            null,
+            C(810, 460, 32, {
+              fill: '#e2c999',
+              opacity: 0.75,
+            }),
+            C(825, 448, 30, {
+              fill: '#172b31',
+            }),
+          ),
     G(
       {
         transform: `translate(${drift * 0.4} 0)`,
@@ -485,6 +523,7 @@ function Terrain({
         },
       ),
     ),
+    h(DesertDetails, { frame, dawn }),
     h(Wind, { frame, light: dawn }),
   );
 }
@@ -1754,11 +1793,13 @@ function Traveling({ frame }) {
 }
 
 function Worship({ frame }) {
-  const phase = frame / 30;
   return G(
     null,
     G(
-      { opacity: phase < 8 ? 1 : 0.3 },
+      {
+        opacity:
+          1 - entrance(frame, 132, 30),
+      },
       h(PlaceLabel, {
         x: 130,
         y: 635,
@@ -1779,7 +1820,7 @@ function Worship({ frame }) {
       }),
     ),
     G(
-      { opacity: entrance(frame, 180, 45) },
+      { opacity: entrance(frame, 168, 30) },
       P(
         'M100 1120 Q500 1040 980 1120',
         'none',
@@ -1811,7 +1852,7 @@ function Worship({ frame }) {
 }
 
 function Response({ frame }) {
-  const t = entrance(frame, 22, 40);
+  const t = entrance(frame, 330, 40);
   return G(
     null,
     G(
@@ -1902,7 +1943,39 @@ function Art({ scene, frame }) {
         : mode === 3
           ? h(NightCamp, { frame })
           : mode === 4
-            ? h(SleepDiagram, { frame })
+            ? G(
+                null,
+                G(
+                  {
+                    opacity:
+                      1 -
+                      entrance(
+                        frame,
+                        66,
+                        20,
+                      ),
+                  },
+                  h(NightCamp, {
+                    frame,
+                    dawn: true,
+                  }),
+                ),
+                G(
+                  {
+                    opacity: entrance(
+                      frame,
+                      66,
+                      25,
+                    ),
+                  },
+                  h(SleepDiagram, {
+                    frame: Math.max(
+                      0,
+                      frame - 66,
+                    ),
+                  }),
+                ),
+              )
             : mode === 5
               ? h(WakeSun, { frame })
               : mode === 6
