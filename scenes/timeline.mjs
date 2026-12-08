@@ -1,4 +1,4 @@
-import aligned from './alignment.json';
+import aligned from './alignment.json' with {type: 'json'};
 export const scenes = aligned;
 export const sceneFrames = (scene) => Math.ceil(scene.duration * 30);
 export const totalFrames = scenes.reduce((n, scene) => n + sceneFrames(scene), 0);

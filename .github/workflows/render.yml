@@ -29,9 +29,9 @@ jobs:
         run: |
           set -o pipefail
           python scripts/align.py 2>&1 | tee /tmp/alignment.log || { echo "::error::$(tail -n 1 /tmp/alignment.log)"; exit 1; }
-          node scripts/make-srt.mjs
+          node scripts/make-srt.mjs 2>&1 | tee /tmp/srt.log || { echo "::error::$(tail -n 3 /tmp/srt.log | tr '\n' ' ')"; exit 1; }
       - name: Render with Remotion
-        run: node scripts/render.mjs
+        run: node scripts/render.mjs 2>&1 | tee /tmp/render.log || { echo "::error::$(tail -n 5 /tmp/render.log | tr '\n' ' ')"; exit 1; }
       - name: Master audio and make preview frames
         run: |
           ffmpeg -hide_banner -y -i out/raw.mp4 -c:v copy -af 'loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/subuh-khaibar.mp4
