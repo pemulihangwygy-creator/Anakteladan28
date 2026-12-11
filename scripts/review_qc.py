@@ -109,6 +109,16 @@ for scene_index in range(1, 10):
         }
     )
 
+beats_sheet = Image.new("RGB", (1080, 650), "#08152F")
+draw_beats = ImageDraw.Draw(beats_sheet)
+for col, label in enumerate(("s3-asleep", "s7-wudu-macro", "s9-diptych")):
+    beat_path = REVIEW / f"beat-{label}.jpg"
+    if beat_path.exists():
+        beat_img = Image.open(beat_path).convert("RGB").resize((338, 601), Image.Resampling.LANCZOS)
+        px = 16 + col * 354
+        beats_sheet.paste(beat_img, (px, 34))
+        draw_beats.text((px + 8, 8), label.upper(), fill="#FFD27A")
+beats_sheet.save(PREVIEW / "contact-beats.jpg", quality=90, subsampling=0)
 main_sheet.save(PREVIEW / "contact-main.jpg", quality=90, subsampling=0)
 motion_sheet.save(PREVIEW / "contact-motion.jpg", quality=88, subsampling=0)
 thumbnail = Image.open(ROOT / "out" / "thumbnail.jpg").convert("RGB")

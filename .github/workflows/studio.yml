@@ -78,7 +78,7 @@ jobs:
           if [ -f preview/contact-main.jpg ] && [ -f preview/qc.json ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -f preview/contact-main.jpg preview/contact-motion.jpg preview/thumbnail.jpg preview/qc.json
+            git add -f preview/contact-main.jpg preview/contact-motion.jpg preview/contact-beats.jpg preview/thumbnail.jpg preview/qc.json
             if ! git diff --cached --quiet; then
               git commit -m 'Stage Remotion review contact sheets [review-sync]'
               git push origin HEAD:arena/64cfae3f-anakteladan28
@@ -92,7 +92,7 @@ jobs:
           name: anakteladan28-visual-review
           path: |
             preview/contact-main.jpg
-            preview/contact-motion.jpg
+            preview/contact-motion.jpg preview/contact-beats.jpg
             preview/thumbnail.jpg
             preview/qc.json
           retention-days: 30

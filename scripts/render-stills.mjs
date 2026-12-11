@@ -62,6 +62,28 @@ for (const scene of scenes) {
   }
 }
 
+const extraBeats = [
+  {scene: 3, seconds: 9.7, label: 's3-asleep'},
+  {scene: 7, seconds: 2.85, label: 's7-wudu-macro'},
+  {scene: 9, seconds: 6.15, label: 's9-diptych'},
+];
+for (const beat of extraBeats) {
+  const scene = scenes[beat.scene - 1];
+  const localFrame = Math.round(beat.seconds * FPS);
+  const output = `out/review/beat-${beat.label}.jpg`;
+  await renderStill({
+    composition,
+    serveUrl,
+    frame: scene.startFrame + localFrame,
+    output,
+    imageFormat: 'jpeg',
+    jpegQuality: 90,
+    chromiumOptions,
+    overwrite: true,
+  });
+  console.log(`Beat still ${output}`);
+}
+
 await renderStill({
   composition: thumbnail,
   serveUrl,

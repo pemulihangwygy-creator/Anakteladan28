@@ -178,6 +178,19 @@ function CategoryPill({
   );
 }
 
+function plateProgress(scene, frame, inKey, outKey, inOffset = -0.08, outOffset = -0.18) {
+  const enter = after(scene, frame, inKey, 0.32, inOffset, easeOutCubic);
+  const leave = outKey ? after(scene, frame, outKey, 0.28, outOffset, smooth) : 0;
+  return clamp01(enter * (1 - leave));
+}
+
+function camelRein(camelX, camelY, camelScale, couched, leadX, leadY, leadScale) {
+  return [
+    (leadX + 56 * leadScale - camelX) / camelScale,
+    (leadY - 126 * leadScale - camelY) / camelScale - (couched ? 0 : 0),
+  ];
+}
+
 function CalloutPlate({
   x,
   y,
@@ -213,7 +226,7 @@ function CalloutPlate({
     }),
     T(textX, y + 70, title, {
       fontFamily: DISPLAY,
-      fontSize: 31,
+      fontSize: title.length > 31 ? 27 : 31,
       fontWeight: 700,
       fill: PAL.ivory,
       textAnchor: align === 'center' ? 'middle' : 'start',
@@ -501,26 +514,29 @@ function SceneOne({scene, frame}) {
     ) : null,
     desert > 0.01 ? G(
       {opacity: desert},
-      h(SkyDome, {id: ID, dawn: 0.32, day: 0, sunX: 820, sunY: 690}),
-      h(KhaibarOasis, {id: ID, x: -25, y: 845, scale: 1.18, night: 0.85, frame}),
-      h(LayeredDesert, {id: ID, frame, dawn: 0.3, horizon: 820}),
-      h(SunRise, {id: ID, x: 830, y: 735, radius: 42, opacity: 0.65}),
+      h(SkyDome, {id: ID, dawn: 0.86, day: 0.12, sunX: 830, sunY: 705}),
+      h(KhaibarOasis, {id: ID, x: -25, y: 860, scale: 1.24, night: 0.35, frame}),
+      h(LayeredDesert, {id: ID, frame, dawn: 0.72, day: 0.12, horizon: 830}),
+      h(SunRise, {id: ID, x: 835, y: 720, radius: 48, opacity: 0.85}),
+      h(CampMat, {id: ID, x: 170, y: 1285, width: 190, height: 66, tone: 'cinnabar', opacity: 0.85}),
+      h(TravelBundle, {id: ID, x: 945, y: 1245, scale: 1.05}),
       G(
-        {transform: `translate(${lerp(-70, 95, march)} 0)`},
+        {transform: `translate(${lerp(-45, 55, march)} 0)`},
         h(Dromedary, {
           id: ID,
-          x: 555,
-          y: 1140,
-          scale: 1.22,
+          x: 585,
+          y: 1205,
+          scale: 1.38,
           state: 'walk',
           frame,
           walk: 1 - triad * 0.75,
+          reinTo: camelRein(585, 1205, 1.38, false, 335, 1215, 1.26),
         }),
         h(Companion, {
           id: ID,
-          x: 330,
-          y: 1150,
-          scale: 1.12,
+          x: 335,
+          y: 1215,
+          scale: 1.26,
           variant: 'bilal',
           pose: 'lead',
           frame,
@@ -528,9 +544,9 @@ function SceneOne({scene, frame}) {
         }),
         h(Companion, {
           id: ID,
-          x: 805,
-          y: 1145,
-          scale: 1.08,
+          x: 875,
+          y: 1210,
+          scale: 1.2,
           variant: 'cinnabar',
           pose: 'walk',
           frame,
@@ -541,12 +557,12 @@ function SceneOne({scene, frame}) {
       CalloutPlate({
         x: 58,
         y: 282,
-        width: 610,
+        width: 650,
         kicker: 'PERISTIWA SEPULANG KHAIBAR',
         title: 'Rasulullah, Bilal & para sahabat',
         body: 'Rasulullah tidak digambarkan secara figuratif.',
         accent: PAL.turquoise,
-        progress: between(scene, frame, 'khaibar', 'triad', 0.1, -1.6),
+        progress: plateProgress(scene, frame, 'khaibar', 'triad', 0.05, -1.35),
       }),
       h(TriadRail, {
         y: 1195,
@@ -591,7 +607,7 @@ function SceneTwo({scene, frame}) {
   const cameraX = lerp(35, -25, march);
   return StageSvg(
     null,
-    h(SkyDome, {id: ID, dawn: 0.05 + sleepy * 0.04, moonX: 845, moonY: 360}),
+    h(SkyDome, {id: ID, dawn: 0.16 + sleepy * 0.08, moonX: 150, moonY: 500}),
     h(Camera2D, {x: cameraX, zoom: 1.02 + halt * 0.035, pivotY: 900},
       h(KhaibarOasis, {id: ID, x: -40, y: 855, scale: 1.32, night: 0.92, frame}),
       h(LayeredDesert, {id: ID, frame, dawn: 0.04, horizon: 835, shift: -march * 65}),
@@ -610,18 +626,21 @@ function SceneTwo({scene, frame}) {
       ) : null,
       h(Dromedary, {
         id: ID,
-        x: camelX,
-        y: camelY,
-        scale: 1.42,
+        x: camelX - 35,
+        y: camelY + 15,
+        scale: 1.46,
         state: halt > 0.62 ? 'couch' : walking > 0.1 ? 'walk' : 'stand',
         frame,
         walk: walking,
+        reinTo: halt < 0.5
+          ? camelRein(camelX - 35, camelY + 15, 1.46, false, lerp(405, 450, march), lerp(1110, 1225, march) + 15, 1.28)
+          : null,
       }),
       h(Companion, {
         id: ID,
         x: lerp(405, 450, march),
-        y: lerp(1110, 1225, march),
-        scale: 1.24,
+        y: lerp(1110, 1225, march) + 15,
+        scale: 1.28,
         variant: 'bilal',
         pose: halt > 0.55 ? 'stand' : 'lead',
         frame,
@@ -676,7 +695,7 @@ function SceneTwo({scene, frame}) {
       title: 'Oasis Khaibar',
       body: 'Latar benteng & kebun kurma bersifat ilustratif.',
       accent: PAL.marigold,
-      progress: after(scene, frame, 'khaibar', 0.5) * (1 - task * 0.7),
+      progress: plateProgress(scene, frame, 'khaibar', 'bilalTask', 0.05, -0.35),
     }),
     t > 0 && task > 0.2 ? G(
       {opacity: task},
@@ -707,12 +726,13 @@ function SceneThree({scene, frame}) {
   const seatedOpacity = clamp01(lean * 1.2);
   const bowMix = localRange(frame, 1.45, 2.05, smooth) * (1 - lean);
   const droop = asleep * 34;
-  const dawn = 0.12 + nearDawn * 0.25 + east * 0.08;
+  const dawn = 0.34 + nearDawn * 0.34 + east * 0.14;
   return StageSvg(
     null,
-    h(SkyDome, {id: ID, dawn, moonX: 180, moonY: 345}),
-    h(EastHorizon, {x: 880, y: 805, progress: nearDawn, label: 'ARAH FAJAR · TIMUR'}),
-    h(LayeredDesert, {id: ID, frame, dawn: dawn * 0.65, horizon: 825}),
+    h(SkyDome, {id: ID, dawn, moonX: 150, moonY: 450}),
+    R(0, 700, 1080, 160, rgba(PAL.coral, 0.08 + nearDawn * 0.16)),
+    h(EastHorizon, {x: 875, y: 760, progress: nearDawn, label: 'ARAH FAJAR · TIMUR'}),
+    h(LayeredDesert, {id: ID, frame, dawn: dawn * 0.92, horizon: 815}),
     h(Camera2D, {
       x: lerp(0, -36, asleep),
       zoom: lerp(1, 1.065, asleep),
@@ -725,9 +745,9 @@ function SceneThree({scene, frame}) {
       h(CampMat, {id: ID, x: 665, y: 1285, width: 210, height: 76, tone: 'cinnabar'}),
       h(Companion, {
         id: ID,
-        x: 205,
-        y: 1245,
-        scale: 1.26,
+        x: 210,
+        y: 1255,
+        scale: 1.38,
         variant: 'cinnabar',
         pose: 'sleep',
         frame,
@@ -736,8 +756,8 @@ function SceneThree({scene, frame}) {
       h(Companion, {
         id: ID,
         x: 395,
-        y: 1280,
-        scale: 1.2,
+        y: 1290,
+        scale: 1.32,
         variant: 'palm',
         pose: 'sleep',
         frame,
@@ -747,9 +767,9 @@ function SceneThree({scene, frame}) {
       h(WaterSkin, {x: 935, y: 1275, scale: 1.05}),
       h(Dromedary, {
         id: ID,
-        x: 770,
-        y: 1210,
-        scale: 1.62,
+        x: 700,
+        y: 1225,
+        scale: 1.5,
         state: 'couch',
         frame,
         phase: 11,
@@ -759,18 +779,18 @@ function SceneThree({scene, frame}) {
         {opacity: standingOpacity},
         bowMix < 0.5 ? h(Companion, {
           id: ID,
-          x: 540,
-          y: 1205,
-          scale: 1.48,
+          x: 520,
+          y: 1215,
+          scale: 1.55,
           variant: 'bilal',
           pose: 'pray',
           frame,
           opacity: pray,
         }) : h(Companion, {
           id: ID,
-          x: 545,
-          y: 1205,
-          scale: 1.48,
+          x: 525,
+          y: 1215,
+          scale: 1.55,
           variant: 'bilal',
           pose: 'bow',
           frame,
@@ -778,9 +798,9 @@ function SceneThree({scene, frame}) {
       ) : null,
       seatedOpacity > 0.01 ? h(Companion, {
         id: ID,
-        x: 650,
-        y: 1220,
-        scale: 1.46,
+        x: 585,
+        y: 1230,
+        scale: 1.55,
         variant: 'bilal',
         pose: 'lean',
         frame,
@@ -799,14 +819,14 @@ function SceneThree({scene, frame}) {
         opacity: (1 - lean) * (1 - insight),
       }),
       SubjectTag({
-        x: 545,
-        y: 755,
+        x: 520,
+        y: 835,
         label: asleep > 0.55 ? 'Mata akhirnya terlelap' : 'Bersandar menghadap timur',
         sublabel: asleep > 0.55 ? 'Postur merosot · tanpa niat lalai' : 'Menjelang waktu fajar',
         accent: asleep > 0.55 ? PAL.coral : PAL.marigold,
-        targetX: 650,
-        targetY: 1030,
-        opacity: seatedOpacity * (0.45 + east * 0.55),
+        targetX: 595,
+        targetY: 1065,
+        opacity: plateProgress(scene, frame, 'lean', 'insight', -0.1, -0.1),
       }),
     ),
     G(
@@ -961,13 +981,13 @@ function SleepTwoProcessPlate({scene, frame}) {
         letterSpacing: 2.5,
         fill: PAL.turquoise,
       }),
-      T(56, 356, 'Mengapa kantuk bisa menang?', {
+      T(56, 352, 'Tekanan terjaga + jam biologis', {
         fontFamily: DISPLAY,
-        fontSize: 46,
+        fontSize: 42,
         fontWeight: 700,
         fill: PAL.ivory,
       }),
-      T(60, 395, 'Skema umum pada orang dengan ritme tidur teratur', {
+      T(60, 392, 'Skema konseptual pada orang dengan ritme tidur teratur', {
         fontSize: 22,
         fontWeight: 600,
         fill: PAL.linen,
@@ -1237,9 +1257,9 @@ function SceneFive({scene, frame}) {
     }),
     h(Dromedary, {
       id: ID,
-      x: 795,
-      y: 1210,
-      scale: 1.6,
+      x: 725,
+      y: 1218,
+      scale: 1.48,
       state: 'couch',
       frame,
       pack: false,
@@ -1247,9 +1267,9 @@ function SceneFive({scene, frame}) {
     }),
     h(Companion, {
       id: ID,
-      x: 660,
-      y: 1220,
-      scale: 1.48,
+      x: 605,
+      y: 1228,
+      scale: 1.56,
       variant: 'bilal',
       pose: 'lean',
       startled: call,
@@ -1267,7 +1287,7 @@ function SceneFive({scene, frame}) {
       title: '“Wahai Bilal!”',
       body: 'Arah suara dari luar bingkai; Rasulullah tidak digambarkan.',
       accent: PAL.marigold,
-      progress: call * (1 - honest * 0.75),
+      progress: plateProgress(scene, frame, 'callBilal', 'honest', -0.05, -0.15),
     }) : null,
     honest > 0.02 ? h(CalloutPlate, {
       x: 445,
@@ -1277,7 +1297,7 @@ function SceneFive({scene, frame}) {
       title: '“Kantuk yang sama menguasai diriku.”',
       body: 'Ia tidak mengarang dalih atas apa yang terjadi.',
       accent: PAL.turquoise,
-      progress: honest,
+      progress: after(scene, frame, 'honest', 0.35, -0.1, easeOutCubic),
     }) : null,
     CategoryPill({
       x: 58,
@@ -1414,8 +1434,8 @@ function SceneSix({scene, frame}) {
     h(SkyDome, {id: ID, dawn: 0.85, day: 0.35, sunX: 860, sunY: 610}),
     h(SunRise, {id: ID, x: 860, y: 615, radius: 58, opacity: 0.9}),
     h(LayeredDesert, {id: ID, frame, dawn: 0.85, day: 0.3, horizon: 800, shift: -lead * 45}),
-    h(OldCampTrace, {x: 210, y: 1195, active: 1 - lead * 0.55}),
-    P('M 270 1210 C 420 1170 585 1225 835 1165', 'none', {
+    h(OldCampTrace, {x: 185, y: 1300, active: 1 - lead * 0.55}),
+    P('M 245 1260 C 425 1215 615 1255 885 1195', 'none', {
       stroke: rgba(PAL.marigold, 0.65),
       strokeWidth: 3.5,
       strokeDasharray: `${(lead * 600).toFixed(1)} 620`,
@@ -1442,6 +1462,7 @@ function SceneSix({scene, frame}) {
         state: lead > 0.03 && lead < 0.98 ? 'walk' : 'stand',
         frame,
         walk: walking,
+        reinTo: camelRein(430, 1165, 1.18, false, 205, 1180, 1.08),
       }),
       h(Companion, {
         id: ID,
@@ -1492,24 +1513,67 @@ function SceneSix({scene, frame}) {
     h(CalloutPlate, {
       x: 54,
       y: 276,
-      width: 560,
+      width: 640,
       kicker: 'TERCATAT · MAKNA PERINTAH RASULULLAH',
       title: '“Tuntunlah tunggangan kalian…”',
       body: 'Para sahabat menuntun unta agak menjauh.',
       accent: PAL.marigold,
-      progress: command * (1 - leadership * 0.75),
+      progress: plateProgress(scene, frame, 'command', 'textLimit', -0.05, -0.2),
     }),
-    textLimit > 0.02 ? h(CalloutPlate, {
-      x: 430,
+    h(CalloutPlate, {
+      x: 54,
       y: 276,
-      width: 596,
+      width: 972,
       kicker: 'BATAS TEKS · MUSLIM 680a',
-      title: 'Alasan psikologis tidak dijelaskan',
+      title: 'Alasan psikologis tidak dijabarkan',
       body: 'Riwayat mencatat perpindahannya tanpa menguraikan motif batin.',
       accent: PAL.turquoise,
-      progress: textLimit * (1 - leadership * 0.72),
-    }) : null,
+      progress: plateProgress(scene, frame, 'textLimit', 'leadership', -0.05, -0.2),
+    }),
     h(TakeawaySteps, {scene, frame}),
+  );
+}
+
+function MacroWuduHands({frame, pour}) {
+  const rub = Math.sin(frame * 0.28) * 7 * pour;
+  const skin = '#A87252';
+  const skinLight = '#C5906B';
+  return G(
+    null,
+    P('M 205 820 Q 300 825 425 892 L 405 945 Q 295 892 195 882 Z', PAL.indigo, {
+      stroke: PAL.ink,
+      strokeWidth: 2.5,
+    }),
+    StitchLine({x1: 385, y1: 875, x2: 370, y2: 928, color: PAL.turquoise, width: 3}),
+    P(`M 412 888 Q ${468 + rub} 894 ${500 + rub} 918 Q ${512 + rub} 934 ${492 + rub} 946 L 428 938 Q 398 924 412 888 Z`, skin, {
+      stroke: PAL.ink,
+      strokeWidth: 2.2,
+    }),
+    P(`M ${472 + rub} 907 L ${518 + rub} 924 M ${466 + rub} 918 L ${512 + rub} 936`, 'none', {
+      stroke: skinLight,
+      strokeWidth: 4,
+      strokeLinecap: 'round',
+    }),
+    P('M 760 845 Q 665 860 545 925 L 566 976 Q 670 922 770 908 Z', '#1C3B5E', {
+      stroke: PAL.ink,
+      strokeWidth: 2.5,
+    }),
+    StitchLine({x1: 580, y1: 910, x2: 596, y2: 960, color: PAL.marigold, width: 3}),
+    P(`M 552 922 Q ${505 - rub} 925 ${480 - rub} 952 Q ${474 - rub} 968 ${496 - rub} 978 L 556 972 Q 580 950 552 922 Z`, skin, {
+      stroke: PAL.ink,
+      strokeWidth: 2.2,
+    }),
+    P(`M ${508 - rub} 944 L ${476 - rub} 960 M ${515 - rub} 956 L ${484 - rub} 971`, 'none', {
+      stroke: skinLight,
+      strokeWidth: 4,
+      strokeLinecap: 'round',
+    }),
+    pour > 0.05 ? G(
+      {opacity: pour},
+      C(505, 968, 5, PAL.ivory, {opacity: 0.8}),
+      C(526, 992, 4, PAL.water, {opacity: 0.85}),
+      C(488, 1004, 3.5, PAL.ivory, {opacity: 0.75}),
+    ) : null,
   );
 }
 
@@ -1527,57 +1591,67 @@ function WuduCloseup({scene, frame, opacity}) {
     h(LayeredDesert, {id: ID, frame, dawn: 0.9, horizon: 880}),
     h(Companion, {
       id: ID,
-      x: 355,
-      y: 1125,
-      scale: 1.72,
-      variant: 'sand',
-      pose: 'wash',
-      frame,
-    }),
-    h(Companion, {
-      id: ID,
-      x: 180,
-      y: 1080,
-      scale: 1.18,
+      x: 215,
+      y: 1015,
+      scale: 1.15,
       variant: 'palm',
       pose: 'stand',
       frame,
-      opacity: 0.52,
+      opacity: 0.42,
     }),
+    h(Companion, {
+      id: ID,
+      x: 865,
+      y: 1025,
+      scale: 1.12,
+      variant: 'cinnabar',
+      pose: 'stand',
+      frame,
+      flip: true,
+      opacity: 0.38,
+    }),
+    h(CopperBasin, {
+      id: ID,
+      x: 520,
+      y: 1110,
+      scale: 2.25,
+      frame,
+      active: pour,
+    }),
+    h(MacroWuduHands, {frame, pour}),
     h(GlazedEwer, {
       id: ID,
-      x: 485,
-      y: 890,
-      scale: 1.55,
+      x: 610,
+      y: 855,
+      scale: 1.85,
       tilt,
     }),
     h(PouringWater, {
       id: ID,
-      x1: lerp(420, 500, pour),
-      y1: lerp(788, 735, pour),
-      x2: 448,
-      y2: 925,
+      x1: lerp(520, 600, pour),
+      y1: lerp(728, 668, pour),
+      x2: 505,
+      y2: 910,
       amount: pour,
       frame,
     }),
     h(PouringWater, {
       id: ID,
-      x1: 465,
-      y1: 942,
-      x2: 535,
-      y2: 1048,
-      amount: pour * 0.72,
+      x1: 515,
+      y1: 968,
+      x2: 555,
+      y2: 1058,
+      amount: pour * 0.78,
       frame,
     }),
-    h(CopperBasin, {
-      id: ID,
-      x: 545,
-      y: 1095,
-      scale: 1.85,
-      frame,
-      active: pour,
+    CategoryPill({
+      x: 620,
+      y: 340,
+      label: 'MAKRO · TANPA FIGUR RASULULLAH',
+      tone: 'fact',
+      width: 390,
+      opacity: after(scene, frame, 'wudu', 0.35),
     }),
-    CategoryPill({x: 620, y: 710, label: 'AIR · SUCI · SIAP', tone: 'fact', width: 285, opacity: pour}),
   );
 }
 
@@ -1653,10 +1727,16 @@ function CongregationWide({scene, frame, opacity}) {
     {opacity: clamp01(opacity)},
     R(0, 0, 1080, 1500, '#17314D'),
     R(0, 980, 1080, 520, '#8C6A55'),
-    P(pointedArch(250, 265, 580, 700), paint(ID, 'sky-day'), {
+    R(0, 250, 1080, 745, '#10233F'),
+    R(0, 250, 1080, 745, paint(ID, 'lattice'), {opacity: 0.18}),
+    P(pointedArch(250, 265, 580, 700), paint(ID, 'sky-dawn'), {
       stroke: '#6B4A3B',
-      strokeWidth: 16,
+      strokeWidth: 18,
     }),
+    R(190, 265, 44, 730, '#51392F', {stroke: PAL.ink, strokeWidth: 2}),
+    R(846, 265, 44, 730, '#51392F', {stroke: PAL.ink, strokeWidth: 2}),
+    KilimBand({x: 194, y: 900, width: 36, height: 80, step: 36}),
+    KilimBand({x: 850, y: 900, width: 36, height: 80, step: 36}),
     P(pointedArch(285, 300, 510, 665), 'none', {
       stroke: PAL.marigold,
       strokeWidth: 3,
@@ -1737,8 +1817,8 @@ function CongregationWide({scene, frame, opacity}) {
 
 function SceneSeven({scene, frame}) {
   const t = seconds(frame);
-  const toIqamah = after(scene, frame, 'iqamah', 0.45, -0.25);
-  const toPrayer = after(scene, frame, 'prayer', 0.5, -0.25);
+  const toIqamah = after(scene, frame, 'iqamah', 0.32, -0.12);
+  const toPrayer = after(scene, frame, 'prayer', 0.32, -0.12);
   const wuduOpacity = 1 - toIqamah;
   const iqamahOpacity = toIqamah * (1 - toPrayer);
   const prayerOpacity = toPrayer;
@@ -1782,7 +1862,7 @@ function RulingPanelOne({scene, frame, active}) {
   const accent = active ? PAL.marigold : PAL.turquoiseDark;
   return G(
     {
-      opacity: 0.32 + reveal * 0.68,
+      opacity: 0.58 + reveal * 0.42,
       transform: `translate(${(1 - backOut(reveal)) * -28} 0)`,
     },
     R(54, 360, 972, 304, rgba(active ? PAL.indigo : PAL.night, 0.94), {
@@ -1862,7 +1942,7 @@ function RulingPanelTwo({scene, frame, active}) {
   const accent = active ? PAL.turquoise : PAL.slate;
   return G(
     {
-      opacity: 0.28 + reveal * 0.72,
+      opacity: 0.55 + reveal * 0.45,
       transform: `translate(${(1 - backOut(reveal)) * 28} 0)`,
     },
     R(54, 684, 972, 312, rgba(active ? PAL.indigo : PAL.night, 0.94), {
@@ -1917,7 +1997,7 @@ function RulingPanelThree({scene, frame, active}) {
   const rightAccent = delay > 0.25 ? PAL.coral : PAL.slate;
   return G(
     {
-      opacity: 0.25 + reveal * 0.75,
+      opacity: 0.52 + reveal * 0.48,
       transform: `translate(0 ${(1 - backOut(reveal)) * 26})`,
     },
     R(54, 1016, 972, 422, rgba(active ? PAL.indigo : PAL.night, 0.95), {
@@ -2046,7 +2126,7 @@ function SceneEight({scene, frame}) {
         letterSpacing: 2.3,
         fill: PAL.turquoise,
       }),
-      T(56, 328, 'Tiga ketegasan dari riwayat sahih', {
+      T(56, 328, 'Tiga ketegasan · makna terjemah', {
         fontFamily: DISPLAY,
         fontSize: 40,
         fontWeight: 700,
@@ -2191,9 +2271,9 @@ function ActionDiptych({scene, frame, opacity}) {
 
 function PreventionRail({scene, frame}) {
   const show = after(scene, frame, 'prevention', 0.45, -0.1);
-  const sleep = after(scene, frame, 'sleepEnough', 0.4, -0.1);
-  const alarms = after(scene, frame, 'alarms', 0.4, -0.1);
-  const buddy = after(scene, frame, 'buddy', 0.4, -0.1);
+  const sleep = after(scene, frame, 'prevention', 0.4, 0.12);
+  const alarms = after(scene, frame, 'sleepEnough', 0.4, -0.25);
+  const buddy = after(scene, frame, 'alarms', 0.4, -0.15);
   const items = [
     {
       title: 'Tidur cukup',
@@ -2216,6 +2296,11 @@ function PreventionRail({scene, frame}) {
   ];
   return G(
     {opacity: show},
+    R(36, 1208, 1008, 236, rgba(PAL.night, 0.95), {
+      rx: 22,
+      stroke: rgba(PAL.marigold, 0.55),
+      strokeWidth: 2,
+    }),
     T(56, 1238, 'SETELAH DITUNAIKAN · PERBAIKI SISTEM BANGUN', {
       fontSize: 17,
       fontWeight: 800,
@@ -2303,7 +2388,7 @@ function SceneNine({scene, frame}) {
         accent: PAL.coral,
         targetX: 160,
         targetY: 650,
-        opacity: buddy * (1 - final * 0.6),
+        opacity: buddy * (1 - final),
       }),
       sleepEnough > 0.05 ? SubjectTag({
         x: 315,
@@ -2313,7 +2398,7 @@ function SceneNine({scene, frame}) {
         accent: PAL.turquoise,
         targetX: 310,
         targetY: 1100,
-        opacity: sleepEnough * (1 - final * 0.6),
+        opacity: sleepEnough * (1 - final),
       }) : null,
       SubjectTag({
         x: 680,
@@ -2323,7 +2408,7 @@ function SceneNine({scene, frame}) {
         accent: PAL.marigold,
         targetX: 865,
         targetY: 1030,
-        opacity: alarms * (1 - final * 0.5),
+        opacity: alarms * (1 - final),
       }),
     ) : null,
     dontWait > 0.02 && prevention < 0.98 ? h(CalloutPlate, {
@@ -2334,7 +2419,7 @@ function SceneNine({scene, frame}) {
       title: 'Jangan menunggu esok.',
       body: 'Berwudhu, lalu tunaikan saat teringat.',
       accent: PAL.marigold,
-      progress: dontWait * (1 - prevention),
+      progress: plateProgress(scene, frame, 'dontWait', 'wuduNow', -0.05, -0.15),
     }) : null,
     diptychOpacity > 0.01 ? h(ActionDiptych, {scene, frame, opacity: diptychOpacity}) : null,
     h(PreventionRail, {scene, frame}),
@@ -2733,7 +2818,9 @@ export function Thumbnail() {
       ),
       R(0, 0, 1280, 720, PAL.night),
       R(0, 0, 1280, 720, paint(ID, 'lattice'), {opacity: 0.16}),
-      KilimBand({x: 0, y: 0, width: 24, height: 720, step: 42, base: PAL.indigo, outer: PAL.cinnabar}),
+      R(0, 0, 18, 720, PAL.cinnabarDark),
+      L(18, 0, 18, 720, PAL.marigold, {strokeWidth: 2}),
+      L(6, 0, 6, 720, rgba(PAL.turquoise, 0.6), {strokeWidth: 2}),
       P(pointedArch(736, 64, 500, 650), 'none', {stroke: PAL.marigold, strokeWidth: 5}),
       G(
         {clipPath: `url(#${clipId})`},
