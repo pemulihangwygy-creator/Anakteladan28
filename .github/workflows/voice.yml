@@ -37,10 +37,11 @@ jobs:
           python -m pip install --disable-pip-version-check edge-tts==7.4.2
       - name: Synthesize or verify locked narrator and align every word
         run: |
+          set -o pipefail
           if [ "${{ inputs.force }}" = "true" ]; then
-            python scripts/synthesize_voice.py --force
+            python scripts/synthesize_voice.py --force 2>&1 | tee /tmp/voice.log || { echo "::error::$(tail -n 9 /tmp/voice.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
           else
-            python scripts/synthesize_voice.py
+            python scripts/synthesize_voice.py 2>&1 | tee /tmp/voice.log || { echo "::error::$(tail -n 9 /tmp/voice.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
           fi
       - name: Verify MP3-only narration outputs
         shell: python
