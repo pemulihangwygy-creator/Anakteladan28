@@ -160,20 +160,39 @@ jobs:
             rclone --drive-root-folder-id "$VOICE_FOLDER_ID" copy voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3 gdrive:
             rclone --drive-root-folder-id "$VOICE_FOLDER_ID" copy "out/delivery/Anakteladan28 - VO Master - Subuh Terlewat Sepulang Khaibar.mp3" gdrive:
           fi
-      - name: Stage final GitHub output for connected Drive handoff
-        if: steps.gate.outputs.approved == 'true' && env.HAS_DIRECT_DRIVE != 'true' && inputs.stageDelivery != false
+      - name: Stage final GitHub output on branch for Drive connector handoff
+        if: steps.gate.outputs.approved == 'true' && env.HAS_DIRECT_DRIVE != 'true' && (github.event_name != 'workflow_dispatch' || inputs.stageDelivery)
         run: |
-          python - <<'PY'
-          import pathlib
-          limit = 95 * 1024 * 1024
-          for path in pathlib.Path('out/delivery').iterdir():
-              if path.is_file() and path.stat().st_size >= limit:
-                  raise SystemExit(f'{path.name} is {path.stat().st_size} bytes; exceeds 95 MB staging safety limit')
-          PY
           git rm -rf --ignore-unmatch transfer
           mkdir -p transfer/voicebank
-          cp -p out/delivery/. transfer/
-          cp -p voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3 transfer/voicebank/
+          python - <<'PY'
+          import hashlib, json, pathlib, shutil
+          src = pathlib.Path('out/delivery')
+          dst = pathlib.Path('transfer')
+          chunk = 40 * 1024 * 1024
+          manifest = {}
+          for path in sorted(src.iterdir()):
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              target = dst / path.name
+              if len(data) <= chunk:
+                  shutil.copy2(path, target)
+                  manifest[path.name] = {'bytes': len(data), 'sha256': digest, 'parts': [path.name]}
+              else:
+                  parts = []
+                  for index, start in enumerate(range(0, len(data), chunk), 1):
+                      part_name = f'{path.name}.part{index:03d}'
+                      (dst / part_name).write_bytes(data[start:start + chunk])
+                      parts.append(part_name)
+                  manifest[path.name] = {'bytes': len(data), 'sha256': digest, 'parts': parts}
+              print(f'Staged {path.name}: {len(data):,} bytes')
+          shutil.copy2('voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3', dst / 'voicebank' / 'Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3')
+          shutil.copy2('voicebank/voice-profile.json', dst / 'voicebank' / 'voice-profile.json')
+          shutil.copy2('memory/voice-registry.json', dst / 'voicebank' / 'voice-registry.json')
+          (dst / 'staging-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f transfer
