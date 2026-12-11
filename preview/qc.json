@@ -3,23 +3,22 @@
   "sceneCount": 9,
   "stillCount": 27,
   "failures": [
-    "Scene 1 color variation too low (23.7)",
-    "Scene 3 color variation too low (23.62)"
+    "Scene 7 color variation too low (23.22)"
   ],
   "scenes": [
     {
       "scene": 1,
       "heading": "BANGUN SETELAH TERBIT",
-      "artLuminanceStd": 24.4,
-      "artColorStd": 23.7,
-      "watermarkStd": 50.92,
+      "artLuminanceStd": 31.34,
+      "artColorStd": 30.83,
+      "watermarkStd": 50.2,
       "captionBrightRatio": {
         "early": 0.02277,
         "middle": 0.01742,
-        "late": 0.03021
+        "late": 0.03029
       },
-      "artDiffEarlyMiddle": 42.739,
-      "artDiffMiddleLate": 10.821,
+      "artDiffEarlyMiddle": 47.611,
+      "artDiffMiddleLate": 13.564,
       "captions": {
         "early": [
           "Matahari sudah terbit,"
@@ -36,16 +35,16 @@
     {
       "scene": 2,
       "heading": "PERJALANAN DARI KHAIBAR",
-      "artLuminanceStd": 26.37,
-      "artColorStd": 26.28,
-      "watermarkStd": 51.1,
+      "artLuminanceStd": 26.79,
+      "artColorStd": 26.66,
+      "watermarkStd": 50.99,
       "captionBrightRatio": {
         "early": 0.02241,
         "middle": 0.02738,
         "late": 0.03337
       },
-      "artDiffEarlyMiddle": 9.602,
-      "artDiffMiddleLate": 10.101,
+      "artDiffEarlyMiddle": 9.796,
+      "artDiffMiddleLate": 10.593,
       "captions": {
         "early": [
           "Riwayat Abu Hurairah"
@@ -61,16 +60,16 @@
     {
       "scene": 3,
       "heading": "PENJAGA MENJELANG FAJAR",
-      "artLuminanceStd": 24.05,
-      "artColorStd": 23.62,
-      "watermarkStd": 51.0,
+      "artLuminanceStd": 28.29,
+      "artColorStd": 27.42,
+      "watermarkStd": 50.76,
       "captionBrightRatio": {
         "early": 0.02649,
-        "middle": 0.03344,
-        "late": 0.0302
+        "middle": 0.03346,
+        "late": 0.03029
       },
-      "artDiffEarlyMiddle": 9.18,
-      "artDiffMiddleLate": 11.009,
+      "artDiffEarlyMiddle": 14.075,
+      "artDiffMiddleLate": 13.63,
       "captions": {
         "early": [
           "Bilal shalat semampunya"
@@ -86,15 +85,15 @@
     {
       "scene": 4,
       "heading": "MENGAPA KANTUK MENANG",
-      "artLuminanceStd": 33.82,
-      "artColorStd": 32.91,
+      "artLuminanceStd": 33.0,
+      "artColorStd": 32.13,
       "watermarkStd": 51.02,
       "captionBrightRatio": {
         "early": 0.01664,
         "middle": 0.02864,
         "late": 0.02668
       },
-      "artDiffEarlyMiddle": 4.821,
+      "artDiffEarlyMiddle": 4.809,
       "artDiffMiddleLate": 7.955,
       "captions": {
         "early": [
@@ -111,16 +110,16 @@
     {
       "scene": 5,
       "heading": "TERBANGUN TANPA MENYALAHKAN",
-      "artLuminanceStd": 37.04,
-      "artColorStd": 37.57,
+      "artLuminanceStd": 36.57,
+      "artColorStd": 37.13,
       "watermarkStd": 49.41,
       "captionBrightRatio": {
         "early": 0.03568,
         "middle": 0.03427,
         "late": 0.02763
       },
-      "artDiffEarlyMiddle": 9.341,
-      "artDiffMiddleLate": 5.118,
+      "artDiffEarlyMiddle": 9.191,
+      "artDiffMiddleLate": 5.039,
       "captions": {
         "early": [
           "Matahari lalu menyinari",
@@ -137,16 +136,16 @@
     {
       "scene": 6,
       "heading": "PINDAH, LALU BERTINDAK",
-      "artLuminanceStd": 35.08,
-      "artColorStd": 35.01,
+      "artLuminanceStd": 33.77,
+      "artColorStd": 33.75,
       "watermarkStd": 49.83,
       "captionBrightRatio": {
         "early": 0.04131,
         "middle": 0.04703,
         "late": 0.02124
       },
-      "artDiffEarlyMiddle": 9.17,
-      "artDiffMiddleLate": 14.502,
+      "artDiffEarlyMiddle": 9.567,
+      "artDiffMiddleLate": 14.16,
       "captions": {
         "early": [
           "Beliau memerintahkan",
@@ -164,16 +163,16 @@
     {
       "scene": 7,
       "heading": "WUDHU, IKAMAH, SHALAT",
-      "artLuminanceStd": 29.4,
-      "artColorStd": 29.02,
-      "watermarkStd": 50.19,
+      "artLuminanceStd": 23.78,
+      "artColorStd": 23.22,
+      "watermarkStd": 50.32,
       "captionBrightRatio": {
         "early": 0.0226,
-        "middle": 0.04152,
+        "middle": 0.04153,
         "late": 0.04441
       },
-      "artDiffEarlyMiddle": 24.167,
-      "artDiffMiddleLate": 23.252,
+      "artDiffEarlyMiddle": 19.997,
+      "artDiffMiddleLate": 21.98,
       "captions": {
         "early": [
           "Di tempat berikutnya,"
@@ -191,16 +190,16 @@
     {
       "scene": 8,
       "heading": "KAIDAH: KETIKA TERINGAT",
-      "artLuminanceStd": 36.05,
-      "artColorStd": 34.93,
+      "artLuminanceStd": 37.55,
+      "artColorStd": 36.42,
       "watermarkStd": 51.03,
       "captionBrightRatio": {
         "early": 0.03433,
         "middle": 0.0291,
         "late": 0.03678
       },
-      "artDiffEarlyMiddle": 10.93,
-      "artDiffMiddleLate": 11.438,
+      "artDiffEarlyMiddle": 11.729,
+      "artDiffMiddleLate": 12.356,
       "captions": {
         "early": [
           "Seusai shalat,",
@@ -218,16 +217,16 @@
     {
       "scene": 9,
       "heading": "TUNAIKAN & PERBAIKI SISTEM",
-      "artLuminanceStd": 58.38,
-      "artColorStd": 55.38,
+      "artLuminanceStd": 43.86,
+      "artColorStd": 42.21,
       "watermarkStd": 49.75,
       "captionBrightRatio": {
-        "early": 0.02616,
+        "early": 0.0268,
         "middle": 0.0312,
         "late": 0.03035
       },
-      "artDiffEarlyMiddle": 1.591,
-      "artDiffMiddleLate": 30.115,
+      "artDiffEarlyMiddle": 23.707,
+      "artDiffMiddleLate": 17.045,
       "captions": {
         "early": [
           "Maka bila Subuh terlewat"
@@ -247,7 +246,7 @@
       1280,
       720
     ],
-    "bytes": 277525,
-    "luminanceStd": 55.3
+    "bytes": 282263,
+    "luminanceStd": 55.73
   }
 }
