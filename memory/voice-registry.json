@@ -19,7 +19,20 @@
     "sampleSha256": "56261a806fd46f916dc27819408db205d5553c34004011cc8b5a2efa20fe4a6d",
     "sampleDuration": 24.84,
     "cacheManifest": "memory/voice-cache.json",
-    "drive": {}
+    "drive": {
+      "folderId": "1cGOr4yo3lAeR-upUCLe9lCQNzyzs4ZKm",
+      "folderUrl": "https://drive.google.com/drive/folders/1cGOr4yo3lAeR-upUCLe9lCQNzyzs4ZKm",
+      "sampleFileId": "1URSLSIO0MSNjzttvxbaGbWQeV-tGuIfE",
+      "sampleUrl": "https://drive.google.com/file/d/1URSLSIO0MSNjzttvxbaGbWQeV-tGuIfE/view?usp=drivesdk",
+      "sampleMd5": "aa61bead9a98831a34947b2d77b48fc1",
+      "profileFileId": "1VGePfSWCb190ZomqB67-9YkmqdD72F-B",
+      "profileUrl": "https://drive.google.com/file/d/1VGePfSWCb190ZomqB67-9YkmqdD72F-B/view?usp=drivesdk",
+      "profileMd5": "65878f4ec825f8109bc75e493f7e30d8",
+      "reuseRule": "Keep id-ID-ArdiNeural (rate -3%, pitch -2Hz, volume +0%) across future Anakteladan28 episodes unless the user selects another voice; cache reusable clips in memory/voice-cache.json.",
+      "bundleFileId": "18BMqfvfZcerd0hW92jPmI6_y_9JzW8cE",
+      "bundleUrl": "https://drive.google.com/file/d/18BMqfvfZcerd0hW92jPmI6_y_9JzW8cE/view?usp=drivesdk",
+      "registrySnapshotId": "1jJQMTHGiZdIvuF9KoEpNo3lirLehgUMU"
+    }
   },
   "currentEpisode": {
     "slug": "subuh-terlewat-khaibar-lapis",
@@ -35,7 +48,14 @@
       "y9": "4c3eeb5cbbaeccfebc95e16a0493a6a4963821fce6847f9556e53778b8114e03"
     },
     "totalNarrationSeconds": 165.432,
-    "syncMethod": "Engine WordBoundary timestamps mapped to exact Indonesian script tokens"
+    "syncMethod": "Engine WordBoundary timestamps mapped to exact Indonesian script tokens",
+    "drive": {
+      "episodeFolderId": "1BkddhhfMlzTsDbyNKkWv1VtMIIlhQWYk",
+      "voMasterFileId": "1umz-n6e7pLm_Q4-VMWMpuAN11gMUOHQC",
+      "voiceBankVo03FileId": "1DvDn-DzdiS99SAHgwd9wvoA3j8yCtWTS",
+      "voiceBankVo03Url": "https://drive.google.com/file/d/1DvDn-DzdiS99SAHgwd9wvoA3j8yCtWTS/view?usp=drivesdk",
+      "md5": "2fc6f88be1f5e2334c39482208f67da4"
+    }
   },
   "archive": [
     {
@@ -45,5 +65,5 @@
       "driveEpisodeMaster": "1QxYzmut3bKZ1avGdOfiYjwipw5bluPwi"
     }
   ],
-  "updatedAt": "2026-12-11T03:24:01+00:00"
+  "updatedAt": "2026-12-11T04:15:00+00:00"
 }

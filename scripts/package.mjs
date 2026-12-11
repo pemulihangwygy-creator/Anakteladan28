@@ -62,7 +62,8 @@ const chapterLines = scenes.map((scene) => {
   const clock = `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')}`;
   const title = scene.heading
     .toLowerCase()
-    .replace(/(^|: )\S/g, (letter) => letter.toUpperCase());
+    .replace(/(^|: )\S/g, (letter) => letter.toUpperCase())
+    .replace(/\b(khaibar|subuh|wudhu|ikamah|shalat|bilal)\b/g, (word) => word[0].toUpperCase() + word.slice(1));
   return `${clock} ${title}`;
 }).join('\n');
 const chapters = `BAGIAN VIDEO\n${chapterLines}`;

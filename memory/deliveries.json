@@ -1,0 +1,163 @@
+{
+  "studio": "Anakteladan28",
+  "episode": "subuh-terlewat-khaibar-lapis",
+  "status": "delivered-verified-md5",
+  "completedAt": "2026-12-11T04:15:00+00:00",
+  "github": {
+    "branch": "arena/64cfae3f-anakteladan28",
+    "renderCommit": "98fa704",
+    "stagedFromCommit": "423dbcd",
+    "voiceRunId": 48705338187,
+    "stillApprovalRunId": 48709093422,
+    "fullRenderRunId": 48710199106,
+    "renderUrl": "https://github.com/pemulihangwygy-creator/Anakteladan28/actions/runs/48710199106",
+    "production": "100% GitHub Actions: edge-tts MP3 + Remotion 4 SVG render + two-pass FFmpeg loudnorm + ffprobe/EBU R128 QC"
+  },
+  "videoSpec": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 4968,
+    "seconds": 165.6,
+    "video": "H.264 High yuv420p",
+    "audio": "AAC 48 kHz stereo",
+    "integratedLufs": -14.0,
+    "truePeakDbfs": -1.9,
+    "lraLu": 2.9,
+    "faststart": true
+  },
+  "syncSpec": {
+    "narrator": "id-ID-ArdiNeural",
+    "alignmentMatchMin": 1.0,
+    "captionCues": 89,
+    "maxLines": 2,
+    "maxLineChars": 30,
+    "burnedInCaptions": true,
+    "srtVttMatched": true
+  },
+  "visualIdentity": "lapis-kilim-cinema-v1",
+  "channelFolder": {
+    "id": "1flktrCNS_gizSQuM5hjrO-QQ-gHIobgW",
+    "url": "https://drive.google.com/drive/folders/1flktrCNS_gizSQuM5hjrO-QQ-gHIobgW"
+  },
+  "episodeFolder": {
+    "id": "1BkddhhfMlzTsDbyNKkWv1VtMIIlhQWYk",
+    "url": "https://drive.google.com/drive/folders/1BkddhhfMlzTsDbyNKkWv1VtMIIlhQWYk"
+  },
+  "files": {
+    "video": {
+      "name": "Anakteladan28 - Subuh Terlewat Sepulang Khaibar (Lapis Kilim).mp4",
+      "id": "1bllArgQhvbfL6MgKgjrwpUfQk0WBEaiR",
+      "url": "https://drive.google.com/file/d/1bllArgQhvbfL6MgKgjrwpUfQk0WBEaiR/view?usp=drivesdk",
+      "bytes": 24765651,
+      "md5": "660fc8c42d0474070cd36d27ba9016a5",
+      "sha256": "608b3b56803897187426ae26d312be9532f53209b9e657f779533dc40d9f903a"
+    },
+    "uploadPackageZip": {
+      "name": "Anakteladan28 - Subuh Terlewat Sepulang Khaibar - Paket Upload YouTube.zip",
+      "id": "1uT66_iGabg97ozZUDNkGT939zmyQ9uzP",
+      "url": "https://drive.google.com/file/d/1uT66_iGabg97ozZUDNkGT939zmyQ9uzP/view?usp=drivesdk",
+      "bytes": 3601229,
+      "md5": "5b39c4ef09e06f2a77347aad1776bc5e",
+      "sha256": "3bbe7f1b6f29de3fac2e50473a152e53a2849ca9dfd9ef98d2fccdb6ed99a527"
+    },
+    "youtubeText": {
+      "name": "Paket YouTube - Judul, Deskripsi, Hashtag, Tag.txt",
+      "id": "1vTt6pqGLJLtCRBBPjqI3yZQX9lkEbsfM",
+      "url": "https://drive.google.com/file/d/1vTt6pqGLJLtCRBBPjqI3yZQX9lkEbsfM/view?usp=drivesdk",
+      "bytes": 5105,
+      "md5": "e7b88dedc76d702ce33868d5541003a8",
+      "sha256": "9846ca5aa18e45c6b555b3d86bd52a14962776ca170243572c042b49b7197361"
+    },
+    "thumbnail": {
+      "name": "Anakteladan28 - Thumbnail - Subuh Terlewat Sepulang Khaibar.jpg",
+      "id": "1w4DJjlYDPTWtK7FWq6Xj49QNOX6w9ZZY",
+      "url": "https://drive.google.com/file/d/1w4DJjlYDPTWtK7FWq6Xj49QNOX6w9ZZY/view?usp=drivesdk",
+      "bytes": 225651,
+      "md5": "65e1955650124e2a3a103c6dcaa8c6fc",
+      "sha256": "d19350e828d23ee2b8d6b7d40074a1146bc39baa00ea4a357e8f5228e0937303"
+    },
+    "srt": {
+      "name": "Anakteladan28 - Subuh Terlewat Sepulang Khaibar - ID.srt",
+      "id": "1WjvSdsp2yyG4Jz6_qVRtT-JrVuIxIVss",
+      "url": "https://drive.google.com/file/d/1WjvSdsp2yyG4Jz6_qVRtT-JrVuIxIVss/view?usp=drivesdk",
+      "bytes": 5406,
+      "md5": "d6d4b7fab52f519f8afe99876cc54a9f",
+      "sha256": "67d4a9558d71e43f91a955a53ccf59315be8c3ddf32b25573246c872a5401068"
+    },
+    "vtt": {
+      "name": "Anakteladan28 - Subuh Terlewat Sepulang Khaibar - ID.vtt",
+      "id": "1Jw5ZIT-q4cpYA30TuNY-dTkuznwnCwvw",
+      "url": "https://drive.google.com/file/d/1Jw5ZIT-q4cpYA30TuNY-dTkuznwnCwvw/view?usp=drivesdk",
+      "bytes": 5427,
+      "md5": "dc9ac0f3ac3456b3f95f192360d4abd2",
+      "sha256": "99af4b2d3fcea2f3926b9084cac070d81b1f7a5b380d24d073f59336a6674c27"
+    },
+    "voMaster": {
+      "name": "Anakteladan28 - VO Master - Subuh Terlewat Sepulang Khaibar.mp3",
+      "id": "1umz-n6e7pLm_Q4-VMWMpuAN11gMUOHQC",
+      "url": "https://drive.google.com/file/d/1umz-n6e7pLm_Q4-VMWMpuAN11gMUOHQC/view?usp=drivesdk",
+      "bytes": 3975170,
+      "md5": "2fc6f88be1f5e2334c39482208f67da4",
+      "sha256": "731ae6dfd9d6e99bc7fd7dac2b96b055e8ef6fd59dc1ad269e4cbb6c538ae132"
+    },
+    "metadataJson": {
+      "name": "youtube-metadata.json",
+      "id": "1GypQabzdUy7WBkF56qxx8hTMYSkPkKRy",
+      "url": "https://drive.google.com/file/d/1GypQabzdUy7WBkF56qxx8hTMYSkPkKRy/view?usp=drivesdk",
+      "bytes": 11523,
+      "md5": "ee1869010f2aa4fb2a88cc9b48d07f95",
+      "sha256": "dbce358336b874fac0b595d54a1f47b51e3e9509fc8920054e3a380b0e4320aa"
+    },
+    "renderQcJson": {
+      "name": "qc-render.json",
+      "id": "1IehuyjJ2o3eiTDJui-3bCKUIk5e9kC9V",
+      "url": "https://drive.google.com/file/d/1IehuyjJ2o3eiTDJui-3bCKUIk5e9kC9V/view?usp=drivesdk",
+      "bytes": 2331,
+      "md5": "a399bee0556ef927e65ac5b7cbaa9db1",
+      "sha256": "3c5395f7d1c1a6b7d0de04b76f56c7d90a2089835c4da2d5e7e8c3d736dd8f79"
+    }
+  },
+  "voiceBank": {
+    "folderId": "1cGOr4yo3lAeR-upUCLe9lCQNzyzs4ZKm",
+    "url": "https://drive.google.com/drive/folders/1cGOr4yo3lAeR-upUCLe9lCQNzyzs4ZKm",
+    "primaryProfileId": "anakteladan28-narator-pria-id-ardi-v1",
+    "sample": {
+      "id": "1URSLSIO0MSNjzttvxbaGbWQeV-tGuIfE",
+      "md5": "aa61bead9a98831a34947b2d77b48fc1",
+      "bytes": 596781
+    },
+    "profile": {
+      "id": "1VGePfSWCb190ZomqB67-9YkmqdD72F-B",
+      "md5": "65878f4ec825f8109bc75e493f7e30d8",
+      "bytes": 1296
+    },
+    "episodeVo03": {
+      "id": "1DvDn-DzdiS99SAHgwd9wvoA3j8yCtWTS",
+      "md5": "2fc6f88be1f5e2334c39482208f67da4",
+      "bytes": 3975170
+    },
+    "bundle": {
+      "name": "VOICE-BANK-anakteladan28-ardi-id-v1.zip",
+      "bytes": 532010,
+      "md5": "f7febc41fa06810b5cb0433f34216a98",
+      "sha256": "c176a477a4984458b2a8900db8b9f9ccb9a82e27ad306bb4c4b074982db05c73",
+      "id": "18BMqfvfZcerd0hW92jPmI6_y_9JzW8cE",
+      "url": "https://drive.google.com/file/d/18BMqfvfZcerd0hW92jPmI6_y_9JzW8cE/view?usp=drivesdk"
+    },
+    "registrySnapshot": {
+      "id": "1jJQMTHGiZdIvuF9KoEpNo3lirLehgUMU",
+      "url": "https://drive.google.com/file/d/1jJQMTHGiZdIvuF9KoEpNo3lirLehgUMU/view?usp=drivesdk",
+      "md5": "fd040203e61a93f74c23ba5103fd6ffa",
+      "bytes": 3202
+    }
+  },
+  "referenceComparison": {
+    "referenceDriveId": "1gLqiRYPAl1_b7PPoeDqaQsGYkwBGvbBU",
+    "upgrades": [
+      "720x1280 ~468 kb/s / 24 kHz HE-AAC reference upgraded to 1080x1920 CRF18 / 48 kHz AAC -14 LUFS",
+      "Static stick staging replaced with full-bleed articulated companions, dromedaries with connected reins, Khaibar oasis, macro wudu hands, two-process sleep plate, three-source ruling arch, and modern alarm-across-room payoff",
+      "Exact WordBoundary captions (match 1.0) with primary hadith numbering, non-diagnosis science boundary, and non-figurative Prophet policy"
+    ]
+  }
+}

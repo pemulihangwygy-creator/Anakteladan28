@@ -10,7 +10,11 @@
   "channel": {
     "watermarkText": "Anakteladan28",
     "watermarkPosition": "top-right",
-    "watermarkSafeBox": {"right": 42, "top": 30, "minHeight": 42},
+    "watermarkSafeBox": {
+      "right": 42,
+      "top": 30,
+      "minHeight": 42
+    },
     "language": "id-ID",
     "narratorRegistry": "memory/voice-registry.json",
     "narratorProfile": "voicebank/voice-profile.json",
@@ -41,7 +45,12 @@
     "captionPx": 43,
     "captionMaxLines": 2,
     "captionMaxLineChars": 33,
-    "captionSafeZone": {"left": 68, "right": 120, "top": 1490, "bottom": 1770}
+    "captionSafeZone": {
+      "left": 68,
+      "right": 120,
+      "top": 1490,
+      "bottom": 1770
+    }
   },
   "currentEpisode": {
     "slug": "subuh-terlewat-khaibar-lapis",
@@ -51,7 +60,25 @@
     "sceneModules": "scenes/y1.mjs through scenes/y9.mjs",
     "visualIdentity": "lapis-kilim-cinema-v1",
     "referenceDriveId": "1gLqiRYPAl1_b7PPoeDqaQsGYkwBGvbBU",
-    "pipeline": ["GitHub voicebank + WordBoundary sync", "GitHub Remotion still review", "editor visual inspection", "GitHub full Remotion render + loudness/QC", "Drive video + upload package + voicebank delivery"]
+    "pipeline": [
+      "GitHub voicebank + WordBoundary sync",
+      "GitHub Remotion still review",
+      "editor visual inspection",
+      "GitHub full Remotion render + loudness/QC",
+      "Drive video + upload package + voicebank delivery"
+    ],
+    "status": "delivered",
+    "deliveryMemory": "memory/deliveries.json",
+    "driveEpisodeFolderId": "1BkddhhfMlzTsDbyNKkWv1VtMIIlhQWYk",
+    "driveVideoId": "1bllArgQhvbfL6MgKgjrwpUfQk0WBEaiR",
+    "drivePackageZipId": "1uT66_iGabg97ozZUDNkGT939zmyQ9uzP",
+    "finalQc": {
+      "durationSeconds": 165.6,
+      "integratedLufs": -14.0,
+      "truePeakDbfs": -1.9,
+      "videoSha256": "608b3b56803897187426ae26d312be9532f53209b9e657f779533dc40d9f903a",
+      "driveMd5Verified": true
+    }
   },
   "qualityMemory": {
     "avoidFromEarlierKhaibarRender": [
@@ -67,6 +94,15 @@
       "Keyword-level caption emphasis",
       "Clear story → ruling → present-day action arc",
       "Uncluttered functional progress indication"
+    ],
+    "githubReviewLessons": [
+      "Finish outgoing callout fade before the incoming plate starts; never crossfade two text plates at the same anchor",
+      "Complete full-scene shot cuts 0.02 s before the spoken anchor so anchor-adjacent frames never double-expose",
+      "Keep dromedary head bound x + 190*scale within 1060 px and attach reins from bridle to lead-hand coordinates",
+      "Use macro hands, ewer, and basin when narrating wudu of the Prophet; keep imam position off-frame",
+      "Separate side-view trouser values from floor sajadah values (mid-turquoise + ivory border)",
+      "Two-pass loudnorm linear=true reliably lands VO at -14.0 LUFS / about -1.9 dBTP",
+      "When Azure artifact hosts EOF, stage delivery through a [transfer-sync] branch commit, verify MD5 in Drive, then remove transfer/ in [memory-sync]"
     ]
   }
 }
