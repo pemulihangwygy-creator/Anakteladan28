@@ -24,7 +24,7 @@
       "skill": "full-bleed-focal-composition",
       "from": "Small framed illustration surrounded by dark empty chrome",
       "to": "Full-width 2D stage with large foreground subjects, varied shot distances, clear focal hierarchy, and mobile-readable labels",
-      "reviewMetric": "18 full-resolution stills across early/mid/late beats plus contact sheet and inter-beat pixel-difference checks"
+      "reviewMetric": "27 full-resolution early/middle/late stills + 3 anchor-targeted beat stills + contact sheets, luminance/color std >= 22/24, watermark std >= 8, caption pixel presence, and inter-beat pixel difference"
     },
     {
       "skill": "articulated-2d-subject-rigs",
@@ -45,6 +45,12 @@
       "skill": "github-only-quality-gate",
       "from": "Full render before systematic visual inspection",
       "to": "Editorial approval separated from renderApproved gate; GitHub renders stills first, editor reviews actual Remotion output, then unlocks full H.264/AAC render, loudness normalization, ffprobe checks, SRT/VTT, code-drawn thumbnail, YouTube metadata, and ZIP package"
+    },
+    {
+      "skill": "github-still-review-loop",
+      "from": "First-pass stills with ghosted crossfades, overlapping callout plates, camel edge clipping, and low night-scene chroma variance",
+      "to": "Three GitHub still-review iterations: non-overlapping plate handoff (old leaves before new enters), shot cuts complete before lexical anchor, camel bounds x + 190*scale <= 1060, connected rein math, macro hands for non-figurative wudu, perspective floor sajadah with separated trouser/mat values",
+      "verification": "Run 48709093422 passed all 9 scenes (color std 26.7–42.2, luminance std 26.8–43.9, watermark std ~50)"
     }
   ],
   "nextEpisodeChecklist": [

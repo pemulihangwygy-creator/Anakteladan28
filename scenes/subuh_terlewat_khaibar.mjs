@@ -184,7 +184,7 @@ function plateProgress(scene, frame, inKey, outKey, inOffset = -0.06, outOffset 
   return clamp01(enter * (1 - leave));
 }
 
-function FloorPrayerMat({x, y, width = 190, height = 82, accent = PAL.turquoise}) {
+function FloorPrayerMat({x, y, width = 190, height = 82, accent = PAL.marigold}) {
   const outer = [
     [x - width * 0.42, y - height * 0.5],
     [x + width * 0.42, y - height * 0.5],
@@ -200,11 +200,11 @@ function FloorPrayerMat({x, y, width = 190, height = 82, accent = PAL.turquoise}
   return G(
     null,
     Poly(outer.map(([px, py]) => [px + 5, py + 6]), rgba(PAL.ink, 0.28)),
-    Poly(outer, PAL.indigo, {stroke: PAL.ink, strokeWidth: 2}),
-    Poly(inner, 'none', {stroke: accent, strokeWidth: 3}),
-    P(`M ${x - width * 0.18} ${y + height * 0.2} L ${x - width * 0.15} ${y - height * 0.12} Q ${x} ${y - height * 0.36} ${x + width * 0.15} ${y - height * 0.12} L ${x + width * 0.18} ${y + height * 0.2}`, 'none', {
-      stroke: PAL.marigold,
-      strokeWidth: 2.2,
+    Poly(outer, '#2E7D7B', {stroke: PAL.ink, strokeWidth: 2}),
+    Poly(inner, '#235F66', {stroke: PAL.ivory, strokeWidth: 3}),
+    P(`M ${x - width * 0.18} ${y + height * 0.24} L ${x - width * 0.15} ${y - height * 0.14} Q ${x} ${y - height * 0.38} ${x + width * 0.15} ${y - height * 0.14} L ${x + width * 0.18} ${y + height * 0.24}`, 'none', {
+      stroke: accent,
+      strokeWidth: 2.6,
     }),
     Tassels({x: x - width * 0.46, y: y + height * 0.5, width: width * 0.92, count: 11, length: 8, color: PAL.linen}),
   );
@@ -1739,15 +1739,15 @@ function CongregationWide({scene, frame, opacity}) {
   const bowWeight = clamp01(bow * 1.3) * (1 - prostrate);
   const sujudWeight = clamp01(prostrate * 1.25);
   const rowOne = [
-    {x: 225, y: 1205, variant: 'palm', s: 1.22},
-    {x: 405, y: 1220, variant: 'cinnabar', s: 1.25},
-    {x: 675, y: 1220, variant: 'sand', s: 1.25},
-    {x: 855, y: 1205, variant: 'plum', s: 1.22},
+    {x: 205, y: 1235, variant: 'palm', s: 1.38},
+    {x: 400, y: 1250, variant: 'cinnabar', s: 1.42},
+    {x: 680, y: 1250, variant: 'sand', s: 1.42},
+    {x: 875, y: 1235, variant: 'plum', s: 1.38},
   ];
   const rowTwo = [
-    {x: 315, y: 1305, variant: 'plum', s: 1.14},
-    {x: 540, y: 1320, variant: 'palm', s: 1.18},
-    {x: 765, y: 1305, variant: 'cinnabar', s: 1.14},
+    {x: 300, y: 1355, variant: 'plum', s: 1.3},
+    {x: 540, y: 1370, variant: 'palm', s: 1.34},
+    {x: 780, y: 1355, variant: 'cinnabar', s: 1.3},
   ];
   const people = [...rowOne, ...rowTwo];
   return G(
@@ -2258,16 +2258,17 @@ function ActionDiptych({scene, frame, opacity}) {
         stroke: rgba(PAL.marigold, 0.35),
         strokeWidth: 2.5,
       }),
-      h(FloorPrayerMat, {x: 800, y: 975, width: 230, height: 88, accent: PAL.turquoise}),
+      h(FloorPrayerMat, {x: 800, y: 975, width: 230, height: 88, accent: PAL.marigold}),
       h(ModernMan, {
         id: ID,
         x: modernPose === 'prostrate' ? 755 : 765,
-        y: 965,
+        y: 960,
         scale: 1.48,
         pose: modernPose,
         frame,
         cap: true,
         shirt: PAL.ivory,
+        trousers: '#18293F',
       }),
       T(800, 1090, 'Saat teringat', {
         textAnchor: 'middle',

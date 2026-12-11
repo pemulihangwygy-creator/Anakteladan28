@@ -1,8 +1,8 @@
 {
   "episode": "subuh-terlewat-khaibar-lapis",
   "status": "approved",
-  "renderApproved": false,
-  "reviewGate": "Editorial claims approved; full render unlocks after GitHub-rendered contact sheet passes visual inspection.",
+  "renderApproved": true,
+  "reviewGate": "Editorial claims and GitHub-rendered still contact sheets inspected and approved; full render unlocked.",
   "primarySources": [
     {
       "id": "Sahih Muslim 680a",
@@ -97,5 +97,23 @@
       "Persistent top-right Anakteladan28 watermark",
       "No decorative particle filler"
     ]
+  },
+  "visualReview": {
+    "inspectedRunId": 48709093422,
+    "inspectedCommit": "b3aa38378bdc8a3822f9df8229e6c619f951ccf9",
+    "artifacts": [
+      "preview/contact-main.jpg",
+      "preview/contact-motion.jpg",
+      "preview/contact-beats.jpg",
+      "preview/thumbnail.jpg",
+      "preview/qc.json"
+    ],
+    "automatedQc": "pass (9/9 scenes, 27/27 stills)",
+    "postReviewPolish": [
+      "Enlarged S7 congregation rigs so worshippers carry focal weight over the arch",
+      "Separated S9 side-view prayer trousers from floor sajadah via mid-turquoise/ivory mat values"
+    ],
+    "nonFigurativeCheck": "Prophet never drawn; S7 wudu uses macro hands + ewer + basin; imam position off-frame",
+    "editorNotes": "No overlapping callout plates, no mid-anchor double exposure in S7, separated S6 camels with connected reins, consistent top-right Anakteladan28 watermark."
   }
 }
