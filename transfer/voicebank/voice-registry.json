@@ -1,0 +1,49 @@
+{
+  "channel": "Anakteladan28",
+  "status": "active-reproducible",
+  "primary": {
+    "profileId": "anakteladan28-narator-pria-id-ardi-v1",
+    "engine": "edge-tts",
+    "engineVersion": "7.4.2",
+    "voice": "id-ID-ArdiNeural",
+    "language": "id-ID",
+    "gender": "masculine",
+    "rate": "-3%",
+    "pitch": "-2Hz",
+    "volume": "+0%",
+    "format": "mp3",
+    "sampleRate": 48000,
+    "bitrate": "192k",
+    "profilePath": "voicebank/voice-profile.json",
+    "samplePath": "voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3",
+    "sampleSha256": "56261a806fd46f916dc27819408db205d5553c34004011cc8b5a2efa20fe4a6d",
+    "sampleDuration": 24.84,
+    "cacheManifest": "memory/voice-cache.json",
+    "drive": {}
+  },
+  "currentEpisode": {
+    "slug": "subuh-terlewat-khaibar-lapis",
+    "clips": {
+      "y1": "dd4dc3b4b54abd1b9d6874a036d52d18aebde65986b56661fb17bfb4ac4707b7",
+      "y2": "4cb9b83a5f826236fdc0c581ac30a09c718af9985f4e6c1620ac1bbd716f8d6d",
+      "y3": "ad8150d9b1bebf977e42930cd00d1cf7556e0e253d0464312d2ea29b14fb5e16",
+      "y4": "4dedf189f038e2e4b56d331aa7b87899ddf673bb019987abd84aa1de91a0ba66",
+      "y5": "cc649bd765cd7318890acf58010d56e13caf0d54305e7427f53bb5ea09da6364",
+      "y6": "d4d2219756838ecb9ede7f70069320d6f05ffae71dfb021c3c9f5ce8b567db77",
+      "y7": "ca4e52f85bd7c2b3f01522266ca49a680b98666eba2ecdbe16f5072655884c1c",
+      "y8": "7b51f4573804517283f9229cb441da28a065580b0fed9df84a12d316c352e827",
+      "y9": "4c3eeb5cbbaeccfebc95e16a0493a6a4963821fce6847f9556e53778b8114e03"
+    },
+    "totalNarrationSeconds": 165.432,
+    "syncMethod": "Engine WordBoundary timestamps mapped to exact Indonesian script tokens"
+  },
+  "archive": [
+    {
+      "selection": "voice-00",
+      "note": "Session-bound Arena selection from earlier Khaibar production; retained as archive, not required for reproduction.",
+      "driveSample": "1sg81m_4_GfdaQK1ITGXMoZ6V8NSiOgVi",
+      "driveEpisodeMaster": "1QxYzmut3bKZ1avGdOfiYjwipw5bluPwi"
+    }
+  ],
+  "updatedAt": "2026-12-11T03:24:01+00:00"
+}
