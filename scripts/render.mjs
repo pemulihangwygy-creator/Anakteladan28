@@ -35,8 +35,8 @@ await renderMedia({
     const bucket = Math.floor(progress * 20);
     if (bucket !== lastBucket) {
       lastBucket = bucket;
-      console.log(`Remotion render ${Math.round(progress * 100)}% (${renderedFrames}/${composition.durationInFrames} frames)`, flush);
+      console.log(`Remotion render ${Math.round(progress * 100)}% (${renderedFrames}/${composition.durationInFrames} frames)`);
     }
   },
 });
-console.log('Remotion raw render complete: out/raw.mp4', flush);
+console.log('Remotion raw render complete: out/raw.mp4');

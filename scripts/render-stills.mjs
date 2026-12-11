@@ -58,7 +58,7 @@ for (const scene of scenes) {
       caption: active?.lines ?? [],
       anchors: scene.resolvedAnchors,
     });
-    console.log(`Still ${output} @ frame ${frame}: ${active?.lines?.join(' / ') ?? 'no caption'}`, flush);
+    console.log(`Still ${output} @ frame ${frame}: ${active?.lines?.join(' / ') ?? 'no caption'}`);
   }
 }
 
@@ -73,4 +73,4 @@ await renderStill({
   overwrite: true,
 });
 writeFileSync('out/review/manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Rendered ${manifest.length} review stills + code-drawn thumbnail.`, flush);
+console.log(`Rendered ${manifest.length} review stills + code-drawn thumbnail.`);
