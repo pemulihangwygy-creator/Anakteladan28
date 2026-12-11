@@ -1,0 +1,72 @@
+{
+  "studio": "Anakteladan28",
+  "schemaVersion": 3,
+  "execution": {
+    "production": "GitHub repository and GitHub Actions only",
+    "renderer": "Remotion 4 on ubuntu-24.04 Actions runner",
+    "localPreviewServer": "forbidden",
+    "repositoryHygiene": "No README, tutorials, or general documentation; only production code, structured memory, skills, voicebank, and workflows"
+  },
+  "channel": {
+    "watermarkText": "Anakteladan28",
+    "watermarkPosition": "top-right",
+    "watermarkSafeBox": {"right": 42, "top": 30, "minHeight": 42},
+    "language": "id-ID",
+    "narratorRegistry": "memory/voice-registry.json",
+    "narratorProfile": "voicebank/voice-profile.json",
+    "audioPolicy": "MP3/AAC only; WAV files forbidden"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect": "9:16",
+    "targetLoudnessLufs": -14,
+    "truePeakDb": -1.5
+  },
+  "nonNegotiables": [
+    "Every episode receives a newly named visual identity checked against memory/visual-identities.json",
+    "Hand-coded 2D SVG/CSS only: no AI-generated images, no stock raster cutouts, no 3D",
+    "Prioritize main subjects, characters, objects, setting, material detail, and functional motion; no decorative particle systems",
+    "Prophet Muhammad is never depicted figuratively",
+    "Distinguish primary-report facts, general scientific knowledge, and practical takeaways on screen",
+    "Captions use exact narration word timing and phrase-aware two-line breaks",
+    "Topic scene file scenes/<topic>.mjs contains 2000–3000 genuine lines; modular narration lives in scenes/y1.mjs onward"
+  ],
+  "compositionStandards": {
+    "focalScale": "Primary subject/action occupies roughly 55–80% of the visual stage; avoid small inset illustrations floating in empty chrome",
+    "shotVariety": "Mix full-bleed wide, medium, close-up, overhead/oblique, scientific plate, architectural manuscript, and modern interior staging",
+    "annotationMinPx": 21,
+    "labelMinPx": 26,
+    "captionPx": 43,
+    "captionMaxLines": 2,
+    "captionMaxLineChars": 33,
+    "captionSafeZone": {"left": 68, "right": 120, "top": 1490, "bottom": 1770}
+  },
+  "currentEpisode": {
+    "slug": "subuh-terlewat-khaibar-lapis",
+    "topicScene": "scenes/subuh_terlewat_khaibar.mjs",
+    "compositionId": "Anakteladan28Subuh",
+    "thumbnailId": "Anakteladan28Thumbnail",
+    "sceneModules": "scenes/y1.mjs through scenes/y9.mjs",
+    "visualIdentity": "lapis-kilim-cinema-v1",
+    "referenceDriveId": "1gLqiRYPAl1_b7PPoeDqaQsGYkwBGvbBU",
+    "pipeline": ["GitHub voicebank + WordBoundary sync", "GitHub Remotion still review", "editor visual inspection", "GitHub full Remotion render + loudness/QC", "Drive video + upload package + voicebank delivery"]
+  },
+  "qualityMemory": {
+    "avoidFromEarlierKhaibarRender": [
+      "Small centered illustration box with large unused outer frame",
+      "Tiny annotation text",
+      "Same mountain-and-two-figures staging repeated across most scenes",
+      "Five-word caption chunks splitting names and clauses",
+      "Tiny low-contrast watermark",
+      "Session-only voice ID that cannot be reproduced by GitHub"
+    ],
+    "retainFromReference": [
+      "Immediate relatable question",
+      "Keyword-level caption emphasis",
+      "Clear story → ruling → present-day action arc",
+      "Uncluttered functional progress indication"
+    ]
+  }
+}

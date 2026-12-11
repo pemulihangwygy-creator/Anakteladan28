@@ -1,0 +1,23 @@
+{
+  "name": "anakteladan28-github-studio",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "python3 scripts/synthesize_voice.py",
+    "validate": "node scripts/validate.mjs",
+    "subtitles": "node scripts/package-subtitles.mjs",
+    "review": "node scripts/render-stills.mjs",
+    "render": "node scripts/render.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "5.3.1",
+    "@fontsource/plus-jakarta-sans": "5.3.1",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  }
+}

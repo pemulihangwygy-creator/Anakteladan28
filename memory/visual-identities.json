@@ -1,0 +1,48 @@
+{
+  "channel": "Anakteladan28",
+  "policy": "Do not reuse a previous episode's combined palette, typography, frame geometry, material system, and shot grammar.",
+  "identities": [
+    {
+      "id": "sepuluh-tahun-tanpa-bentakan-v1",
+      "status": "previous",
+      "evidence": "Drive EP Sepuluh Tahun Tanpa Satu Pun Bentakan",
+      "notes": "Warm domestic lantern/historical storytelling; do not clone."
+    },
+    {
+      "id": "lentera-di-tengah-malam-ep002",
+      "status": "previous",
+      "evidence": "Drive Anakteladan28 - EP-002 Lentera di Tengah Malam",
+      "notes": "Nocturnal lantern motif and 720x1280 package; do not reuse its lantern-led composition."
+    },
+    {
+      "id": "desert-field-journal-khaibar-v1",
+      "status": "previous",
+      "evidence": "arena/4cd47589-anakteladan28 memory and review frames",
+      "palette": ["#102527", "#ecdfc6", "#d8ab69", "#bd7053", "#96b4a6"],
+      "typography": ["EB Garamond", "Manrope"],
+      "geometry": "Inset rectangular field-journal window, parchment map/rule cards, brass/sage/ochre desert",
+      "weaknessFound": "Subject scale too small; repeated mountain backdrop; tiny labels"
+    },
+    {
+      "id": "lapis-kilim-cinema-v1",
+      "status": "active",
+      "episode": "subuh-terlewat-khaibar-lapis",
+      "palette": {
+        "nightLapis": "#08152F",
+        "deepIndigo": "#11264A",
+        "turquoiseGlaze": "#39B8AE",
+        "kilnCinnabar": "#D9553F",
+        "sunMarigold": "#FFD27A",
+        "rawIvory": "#F6EBD6",
+        "dateBrown": "#4A2F2A",
+        "palmTeal": "#1F5D5B"
+      },
+      "typography": ["Fraunces", "Plus Jakarta Sans"],
+      "geometry": "Full-bleed cut-gouache and carved-linocut contours, pointed architectural arches, stepped kilim diamonds used structurally in textiles and transitions; no inset journal frame",
+      "materials": ["flat-woven kilim", "ribbed linen", "turquoise crackle glaze", "hammered copper", "Khaibar mudbrick", "palm-frond midribs", "teak grain", "layered sandstone"],
+      "subjectDesign": "Jointed robed companions with hands, sandals, turban folds and pose rigs; detailed dromedary anatomy with hump, two-segment legs, bridle, reins, saddlebags and woven saddlecloth",
+      "shotGrammar": ["bedroom close-wide match cut", "oasis caravan lateral tracking", "east-facing camp hold and head-droop close staging", "full-bleed two-process chart", "sunrise shadow choreography", "oblique lead-mounts movement", "ewer close-up to iqamah medium to rear congregation wide", "three-beat lapis arch ruling sequence", "modern action and alarm-across-room payoff"],
+      "forbiddenEffects": ["particle fields", "floating Z glyphs", "generic star showers", "3D camera or perspective meshes", "AI generated imagery"]
+    }
+  ]
+}

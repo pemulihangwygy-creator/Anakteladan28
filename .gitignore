@@ -9,4 +9,6 @@ transfer/
 google_drive/
 *.wav
 *.log
+__pycache__/
+*.pyc
 .DS_Store

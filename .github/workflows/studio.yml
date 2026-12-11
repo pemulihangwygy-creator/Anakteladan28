@@ -1,0 +1,166 @@
+name: Remotion visual review and episode render
+on:
+  workflow_dispatch:
+    inputs:
+      stageDelivery:
+        description: Stage final files for Drive connector handoff when direct Drive config is absent
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches:
+      - 'arena/64cfae3f-anakteladan28'
+    paths:
+      - 'scenes/subuh_terlewat_khaibar.mjs'
+      - 'scenes/timeline.mjs'
+      - 'skills/**'
+      - 'src/**'
+      - 'scripts/validate.mjs'
+      - 'scripts/render-stills.mjs'
+      - 'scripts/review_qc.py'
+      - 'scripts/render.mjs'
+      - 'scripts/package-subtitles.mjs'
+      - 'scripts/package.mjs'
+      - 'episode/**'
+      - 'memory/studio-brain.json'
+      - 'memory/visual-identities.json'
+      - 'memory/skill-evolution.json'
+      - 'memory/editorial-review.json'
+      - 'package.json'
+      - '.github/workflows/studio.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: remotion-studio-arena-64cfae3f-anakteladan28
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: "!contains(github.event.head_commit.message, '[review-sync]') && !contains(github.event.head_commit.message, '[transfer-sync]') && !contains(github.event.head_commit.message, '[memory-sync]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      REMOTION_CONCURRENCY: '2'
+      HAS_DIRECT_DRIVE: ${{ secrets.GDRIVE_RCLONE_CONF != '' && vars.GDRIVE_EPISODE_FOLDER_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/64cfae3f-anakteladan28
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install GitHub render toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund
+          python -m pip install --disable-pip-version-check pillow
+      - name: Validate structure, voice hashes, captions, and visual policy
+        run: |
+          set -o pipefail
+          node scripts/validate.mjs 2>&1 | tee /tmp/validate.log || { echo "::error::$(tail -n 10 /tmp/validate.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
+      - name: Render 27 episode stills and code-drawn thumbnail with Remotion
+        run: |
+          set -o pipefail
+          node scripts/render-stills.mjs 2>&1 | tee /tmp/stills.log || { echo "::error::$(tail -n 8 /tmp/stills.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
+      - name: Automated still QC and contact sheets
+        id: still_qc
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python scripts/review_qc.py 2>&1 | tee /tmp/review-qc.log || { echo "::error::$(tail -n 12 /tmp/review-qc.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
+      - name: Stage GitHub-rendered review sheets for editor inspection
+        if: always()
+        run: |
+          if [ -f preview/contact-main.jpg ] && [ -f preview/qc.json ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -f preview/contact-main.jpg preview/contact-motion.jpg preview/thumbnail.jpg preview/qc.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Stage Remotion review contact sheets [review-sync]'
+              git push origin HEAD:arena/64cfae3f-anakteladan28
+            fi
+          fi
+      - name: Enforce automated still QC
+        if: steps.still_qc.outcome != 'success'
+        run: exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anakteladan28-visual-review
+          path: |
+            preview/contact-main.jpg
+            preview/contact-motion.jpg
+            preview/thumbnail.jpg
+            preview/qc.json
+          retention-days: 30
+      - name: Read editor full-render gate
+        id: gate
+        run: |
+          approved=$(node -p "JSON.parse(require('fs').readFileSync('memory/editorial-review.json','utf8')).renderApproved === true")
+          echo "approved=${approved}" >> "$GITHUB_OUTPUT"
+          if [ "$approved" != "true" ]; then
+            echo "::notice::GitHub still review complete. Full render awaits editor inspection and renderApproved=true."
+          fi
+      - name: Render full 1080x1920 episode entirely in GitHub Remotion
+        if: steps.gate.outputs.approved == 'true'
+        run: |
+          set -o pipefail
+          node scripts/render.mjs 2>&1 | tee /tmp/render.log || { echo "::error::$(tail -n 8 /tmp/render.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
+      - name: Master H.264/AAC loudness and faststart
+        if: steps.gate.outputs.approved == 'true'
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -i out/raw.mp4 \
+            -map 0:v:0 -map 0:a:0 -c:v copy \
+            -af 'loudnorm=I=-14:TP=-1.5:LRA=9' \
+            -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/final.mp4
+      - name: Generate SRT, VTT, VO MP3, YouTube metadata, QC and ZIP package
+        if: steps.gate.outputs.approved == 'true'
+        run: |
+          set -o pipefail
+          node scripts/package-subtitles.mjs
+          node scripts/package.mjs 2>&1 | tee /tmp/package.log || { echo "::error::$(tail -n 10 /tmp/package.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.approved == 'true'
+        with:
+          name: anakteladan28-subuh-khaibar-delivery
+          path: |
+            out/delivery/**
+          retention-days: 30
+      - name: Direct Drive upload when repository Drive credentials are configured
+        if: steps.gate.outputs.approved == 'true' && env.HAS_DIRECT_DRIVE == 'true'
+        env:
+          RCLONE_CONFIG_TEXT: ${{ secrets.GDRIVE_RCLONE_CONF }}
+          DRIVE_FOLDER_ID: ${{ vars.GDRIVE_EPISODE_FOLDER_ID }}
+          VOICE_FOLDER_ID: ${{ vars.GDRIVE_VOICE_FOLDER_ID }}
+        run: |
+          sudo apt-get install -y rclone
+          umask 077
+          printf '%s' "$RCLONE_CONFIG_TEXT" > "$RUNNER_TEMP/rclone.conf"
+          export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
+          rclone --drive-root-folder-id "$DRIVE_FOLDER_ID" copy out/delivery gdrive: --create-empty-src-dirs=false
+          if [ -n "$VOICE_FOLDER_ID" ]; then
+            rclone --drive-root-folder-id "$VOICE_FOLDER_ID" copy voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3 gdrive:
+            rclone --drive-root-folder-id "$VOICE_FOLDER_ID" copy "out/delivery/Anakteladan28 - VO Master - Subuh Terlewat Sepulang Khaibar.mp3" gdrive:
+          fi
+      - name: Stage final GitHub output for connected Drive handoff
+        if: steps.gate.outputs.approved == 'true' && env.HAS_DIRECT_DRIVE != 'true' && inputs.stageDelivery != false
+        run: |
+          python - <<'PY'
+          import pathlib
+          limit = 95 * 1024 * 1024
+          for path in pathlib.Path('out/delivery').iterdir():
+              if path.is_file() and path.stat().st_size >= limit:
+                  raise SystemExit(f'{path.name} is {path.stat().st_size} bytes; exceeds 95 MB staging safety limit')
+          PY
+          git rm -rf --ignore-unmatch transfer
+          mkdir -p transfer/voicebank
+          cp -p out/delivery/. transfer/
+          cp -p voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3 transfer/voicebank/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f transfer
+          git commit -m 'Stage final GitHub render for Drive handoff [transfer-sync]'
+          git push origin HEAD:arena/64cfae3f-anakteladan28

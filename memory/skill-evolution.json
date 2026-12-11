@@ -1,0 +1,57 @@
+{
+  "studio": "Anakteladan28",
+  "version": 3,
+  "updatedFor": "subuh-terlewat-khaibar-lapis",
+  "upgrades": [
+    {
+      "skill": "reproducible-channel-voice",
+      "from": "Chat-session voice-00 ID with non-reusable master audio",
+      "to": "Locked GitHub-native id-ID-ArdiNeural male Indonesian profile with explicit rate, pitch, volume, MP3 mastering chain, reusable voicebank sample, and SHA-256 clip cache",
+      "verification": "GitHub Actions checks codec=mp3, sample_rate=48000, non-empty clips, and zero WAV files"
+    },
+    {
+      "skill": "word-level-caption-alignment",
+      "from": "Offline Whisper alignment copied into static five-word chunks",
+      "to": "Engine WordBoundary timestamps mapped directly to Indonesian script tokens, minimum 88% exact-token match, monotonicity checks, and dynamic-programming phrase segmentation",
+      "qualityRule": "Maximum two lines, maximum 33 characters per line, protected proper names and number phrases, no dangling conjunctions/prepositions"
+    },
+    {
+      "skill": "narration-driven-animation",
+      "from": "Animations keyed mostly to scene start and generic frame offsets",
+      "to": "Every y-scene declares lexical anchors resolved against spoken word start times; reveals, head droop, curve drawing, shadow change, wudu pour, iqamah gesture, ruling steps, and alarm payoff follow those anchors"
+    },
+    {
+      "skill": "full-bleed-focal-composition",
+      "from": "Small framed illustration surrounded by dark empty chrome",
+      "to": "Full-width 2D stage with large foreground subjects, varied shot distances, clear focal hierarchy, and mobile-readable labels",
+      "reviewMetric": "18 full-resolution stills across early/mid/late beats plus contact sheet and inter-beat pixel-difference checks"
+    },
+    {
+      "skill": "articulated-2d-subject-rigs",
+      "from": "Repeated static two-tone robe silhouettes and simple camel outline",
+      "to": "Parametric companion poses (stand, walk, pray, bow, sit-lean, sleep, startled, lead, iqamah, wash, rear-row) and dromedary states (walk, stand, couch) with limbs, head, hands, cloth folds, saddle, tack, and contact shadows"
+    },
+    {
+      "skill": "material-specific-svg-detail",
+      "from": "Generic grain/wind overlays",
+      "to": "Purpose-built kilim weave, stitched hems, linen ribs, glazed ewer, copper basin, mudbrick courses, palm-frond leaflets, sandstone strata, teak planks, and domestic prayer objects; zero particle effects"
+    },
+    {
+      "skill": "epistemic-visual-labeling",
+      "from": "Science and psychological interpretation visually blended with historical narration",
+      "to": "Distinct on-screen categories: FAKTA RIWAYAT, ILMU UMUM · BUKAN DIAGNOSIS, AMBILAN PELAJARAN, MAKNA SABDA, and LANGKAH PRAKTIS; Muslim 680a text limit on moving place explicitly stated; Muslim 681 waking-delay distinction added"
+    },
+    {
+      "skill": "github-only-quality-gate",
+      "from": "Full render before systematic visual inspection",
+      "to": "Editorial approval separated from renderApproved gate; GitHub renders stills first, editor reviews actual Remotion output, then unlocks full H.264/AAC render, loudness normalization, ffprobe checks, SRT/VTT, code-drawn thumbnail, YouTube metadata, and ZIP package"
+    }
+  ],
+  "nextEpisodeChecklist": [
+    "Read visual-identities.json and choose a non-repeating art direction before drawing",
+    "Keep id-ID-ArdiNeural profile unless user selects a new voice; reuse voice-cache.json",
+    "Keep functional subject animation over decorative overlays",
+    "Keep every factual overlay readable at phone size and synchronized to resolvedAnchors",
+    "Inspect GitHub-rendered contact sheet before setting renderApproved=true"
+  ]
+}
