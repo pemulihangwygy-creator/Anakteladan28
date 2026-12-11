@@ -1,0 +1,253 @@
+{
+  "status": "failed",
+  "sceneCount": 9,
+  "stillCount": 27,
+  "failures": [
+    "Scene 1 color variation too low (23.7)",
+    "Scene 3 color variation too low (23.62)"
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "heading": "BANGUN SETELAH TERBIT",
+      "artLuminanceStd": 24.4,
+      "artColorStd": 23.7,
+      "watermarkStd": 50.92,
+      "captionBrightRatio": {
+        "early": 0.02277,
+        "middle": 0.01742,
+        "late": 0.03021
+      },
+      "artDiffEarlyMiddle": 42.739,
+      "artDiffMiddleLate": 10.821,
+      "captions": {
+        "early": [
+          "Matahari sudah terbit,"
+        ],
+        "middle": [
+          "Rasulullah, Bilal,"
+        ],
+        "late": [
+          "lalu cegah",
+          "agar tidak terulang."
+        ]
+      }
+    },
+    {
+      "scene": 2,
+      "heading": "PERJALANAN DARI KHAIBAR",
+      "artLuminanceStd": 26.37,
+      "artColorStd": 26.28,
+      "watermarkStd": 51.1,
+      "captionBrightRatio": {
+        "early": 0.02241,
+        "middle": 0.02738,
+        "late": 0.03337
+      },
+      "artDiffEarlyMiddle": 9.602,
+      "artDiffMiddleLate": 10.101,
+      "captions": {
+        "early": [
+          "Riwayat Abu Hurairah"
+        ],
+        "middle": [
+          "hari sepulang dari Khaibar."
+        ],
+        "late": [
+          "rombongan sepanjang malam itu."
+        ]
+      }
+    },
+    {
+      "scene": 3,
+      "heading": "PENJAGA MENJELANG FAJAR",
+      "artLuminanceStd": 24.05,
+      "artColorStd": 23.62,
+      "watermarkStd": 51.0,
+      "captionBrightRatio": {
+        "early": 0.02649,
+        "middle": 0.03344,
+        "late": 0.0302
+      },
+      "artDiffEarlyMiddle": 9.18,
+      "artDiffMiddleLate": 11.009,
+      "captions": {
+        "early": [
+          "Bilal shalat semampunya"
+        ],
+        "middle": [
+          "pada untanya menghadap timur."
+        ],
+        "late": [
+          "tubuh kebal terhadap kantuk."
+        ]
+      }
+    },
+    {
+      "scene": 4,
+      "heading": "MENGAPA KANTUK MENANG",
+      "artLuminanceStd": 33.82,
+      "artColorStd": 32.91,
+      "watermarkStd": 51.02,
+      "captionBrightRatio": {
+        "early": 0.01664,
+        "middle": 0.02864,
+        "late": 0.02668
+      },
+      "artDiffEarlyMiddle": 4.821,
+      "artDiffMiddleLate": 7.955,
+      "captions": {
+        "early": [
+          "Dalam ilmu tidur,"
+        ],
+        "middle": [
+          "kuat menjelang akhir malam."
+        ],
+        "late": [
+          "sistem bangun yang andal."
+        ]
+      }
+    },
+    {
+      "scene": 5,
+      "heading": "TERBANGUN TANPA MENYALAHKAN",
+      "artLuminanceStd": 37.04,
+      "artColorStd": 37.57,
+      "watermarkStd": 49.41,
+      "captionBrightRatio": {
+        "early": 0.03568,
+        "middle": 0.03427,
+        "late": 0.02763
+      },
+      "artDiffEarlyMiddle": 9.341,
+      "artDiffMiddleLate": 5.118,
+      "captions": {
+        "early": [
+          "Matahari lalu menyinari",
+          "rombongan."
+        ],
+        "middle": [
+          "kantuk yang sama menguasainya."
+        ],
+        "late": [
+          "pada tindakan berikutnya."
+        ]
+      }
+    },
+    {
+      "scene": 6,
+      "heading": "PINDAH, LALU BERTINDAK",
+      "artLuminanceStd": 35.08,
+      "artColorStd": 35.01,
+      "watermarkStd": 49.83,
+      "captionBrightRatio": {
+        "early": 0.04131,
+        "middle": 0.04703,
+        "late": 0.02124
+      },
+      "artDiffEarlyMiddle": 9.17,
+      "artDiffMiddleLate": 14.502,
+      "captions": {
+        "early": [
+          "Beliau memerintahkan",
+          "agar tunggangan"
+        ],
+        "middle": [
+          "itu tanpa membeberkan",
+          "alasan psikologisnya."
+        ],
+        "late": [
+          "lalu mulai perbaikan."
+        ]
+      }
+    },
+    {
+      "scene": 7,
+      "heading": "WUDHU, IKAMAH, SHALAT",
+      "artLuminanceStd": 29.4,
+      "artColorStd": 29.02,
+      "watermarkStd": 50.19,
+      "captionBrightRatio": {
+        "early": 0.0226,
+        "middle": 0.04152,
+        "late": 0.04441
+      },
+      "artDiffEarlyMiddle": 24.167,
+      "artDiffMiddleLate": 23.252,
+      "captions": {
+        "early": [
+          "Di tempat berikutnya,"
+        ],
+        "middle": [
+          "lalu mengimami shalat",
+          "Subuh berjamaah."
+        ],
+        "late": [
+          "bukan berlama-lama",
+          "mencari kambing hitam."
+        ]
+      }
+    },
+    {
+      "scene": 8,
+      "heading": "KAIDAH: KETIKA TERINGAT",
+      "artLuminanceStd": 36.05,
+      "artColorStd": 34.93,
+      "watermarkStd": 51.03,
+      "captionBrightRatio": {
+        "early": 0.03433,
+        "middle": 0.0291,
+        "late": 0.03678
+      },
+      "artDiffEarlyMiddle": 10.93,
+      "artDiffMiddleLate": 11.438,
+      "captions": {
+        "early": [
+          "Seusai shalat,",
+          "beliau mengajarkan:"
+        ],
+        "middle": [
+          "Riwayat Bukhari dan Muslim"
+        ],
+        "late": [
+          "pada penundaan",
+          "saat sudah terjaga."
+        ]
+      }
+    },
+    {
+      "scene": 9,
+      "heading": "TUNAIKAN & PERBAIKI SISTEM",
+      "artLuminanceStd": 58.38,
+      "artColorStd": 55.38,
+      "watermarkStd": 49.75,
+      "captionBrightRatio": {
+        "early": 0.02616,
+        "middle": 0.0312,
+        "late": 0.03035
+      },
+      "artDiffEarlyMiddle": 1.591,
+      "artDiffMiddleLate": 30.115,
+      "captions": {
+        "early": [
+          "Maka bila Subuh terlewat"
+        ],
+        "middle": [
+          "Setelah itu perbaiki",
+          "sistemnya:"
+        ],
+        "late": [
+          "lalu rapikan pencegahannya."
+        ]
+      }
+    }
+  ],
+  "thumbnail": {
+    "size": [
+      1280,
+      720
+    ],
+    "bytes": 277525,
+    "luminanceStd": 55.3
+  }
+}
