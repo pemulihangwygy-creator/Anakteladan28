@@ -1,0 +1,101 @@
+{
+  "episode": "subuh-terlewat-khaibar-lapis",
+  "status": "approved",
+  "renderApproved": false,
+  "reviewGate": "Editorial claims approved; full render unlocks after GitHub-rendered contact sheet passes visual inspection.",
+  "primarySources": [
+    {
+      "id": "Sahih Muslim 680a",
+      "url": "https://sunnah.com/muslim:680a",
+      "supports": [
+        "y1",
+        "y2",
+        "y3",
+        "y5",
+        "y6",
+        "y7",
+        "y8"
+      ],
+      "notes": "Abu Hurairah: return from Khaibar, night rest, Bilal guards/prays/leans on mount facing dawn, all sleep until sun shines, Prophet wakes first and calls Bilal, mounts led some distance, wudu, iqamah, Fajr in congregation, pray when remembers and QS 20:14."
+    },
+    {
+      "id": "Sahih al-Bukhari 597",
+      "url": "https://sunnah.com/bukhari:597",
+      "supports": [
+        "y8"
+      ],
+      "notes": "Anas: whoever forgets a prayer prays it when remembering; no expiation except that; QS 20:14."
+    },
+    {
+      "id": "Sahih Muslim 684a",
+      "url": "https://sunnah.com/muslim:684",
+      "supports": [
+        "y8"
+      ],
+      "notes": "Parallel Anas report: no expiation except praying it."
+    },
+    {
+      "id": "Sahih Muslim 681",
+      "url": "https://sunnah.com/muslim:681",
+      "supports": [
+        "y8",
+        "y9"
+      ],
+      "notes": "Abu Qatadah report distinguishes omission in sleep from delaying prayer while awake until the next prayer time; pray upon becoming aware."
+    },
+    {
+      "id": "Jami at-Tirmidhi 177",
+      "url": "https://sunnah.com/tirmidhi:177",
+      "supports": [
+        "y8",
+        "y9"
+      ],
+      "notes": "Hasan sahih parallel: no negligence in sleep, negligence while awake; also records juristic difference at sunrise."
+    }
+  ],
+  "knowledgeSources": [
+    {
+      "id": "St Hilaire et al. / Wake Maintenance Zone study",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3601314/",
+      "supports": [
+        "y4"
+      ],
+      "notes": "Two-process model: Process S builds with time awake; circadian sleep propensity typically peaks around 03:00–06:00 in entrained adults."
+    },
+    {
+      "id": "Maire et al. 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6054682/",
+      "supports": [
+        "y4"
+      ],
+      "notes": "Homeostatic Process S and circadian Process C interact; performance declines in late biological night/early morning."
+    }
+  ],
+  "claimBoundaries": [
+    "Prophet Muhammad is never depicted figuratively; visual focus stays on Bilal, unnamed companions, mounts, empty spatial markers, objects, and text.",
+    "Sleep physiology is explicitly labeled general knowledge, not a retrospective diagnosis of Bilal or the companions.",
+    "Muslim 680a does not state a psychological reason for moving; the video separates what the report records from the practical leadership takeaway.",
+    "Hadith quotations are presented as Indonesian meaning renderings with exact source numbers, not mixed into one fabricated verbatim quote.",
+    "Deliberate neglect is distinct from unintended sleep. Sunrise-edge juristic differences are noted in the YouTube description with advice to follow a trusted teacher/madhhab."
+  ],
+  "referenceAnalysis": {
+    "driveId": "1gLqiRYPAl1_b7PPoeDqaQsGYkwBGvbBU",
+    "durationSeconds": 67.07,
+    "format": "720x1280 30fps",
+    "strengths": [
+      "Clear single-topic hook",
+      "Short bottom captions with yellow keyword emphasis",
+      "Simple story-to-ruling-to-modern-application arc",
+      "Progress indicator"
+    ],
+    "upgradedBeyondReference": [
+      "Anatomically articulated companions and camels instead of stick figures",
+      "Full-bleed varied shot scales instead of repeated flat sky backdrop",
+      "Primary hadith precision including Muslim 681 waking-delay distinction",
+      "Labeled two-process sleep diagram without diagnostic overclaim",
+      "Exact engine word-boundary caption sync with phrase-aware line breaks",
+      "Persistent top-right Anakteladan28 watermark",
+      "No decorative particle filler"
+    ]
+  }
+}

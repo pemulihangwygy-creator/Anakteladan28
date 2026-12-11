@@ -1,0 +1,12 @@
+node_modules/
+out/
+preview/
+dist/
+.cache/
+.remotion/
+.transfer/
+transfer/
+google_drive/
+*.wav
+*.log
+.DS_Store

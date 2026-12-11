@@ -1,0 +1,80 @@
+name: Voicebank and word-level sync
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Resynthesize all clips with the locked channel voice
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches:
+      - 'arena/64cfae3f-anakteladan28'
+    paths:
+      - 'scenes/y*.mjs'
+      - 'voicebank/voice-profile.json'
+      - 'scripts/synthesize_voice.py'
+      - '.github/workflows/voice.yml'
+permissions:
+  contents: write
+concurrency:
+  group: voicebank-arena-64cfae3f-anakteladan28
+  cancel-in-progress: false
+jobs:
+  synthesize:
+    if: "!contains(github.event.head_commit.message, '[voice-sync]') && !contains(github.event.head_commit.message, '[memory-sync]')"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install MP3 and synthesis toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check edge-tts==7.4.2
+      - name: Synthesize or verify locked narrator and align every word
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python scripts/synthesize_voice.py --force
+          else
+            python scripts/synthesize_voice.py
+          fi
+      - name: Verify MP3-only narration outputs
+        shell: python
+        run: |
+          import json, pathlib, subprocess
+          wavs = [str(p) for p in pathlib.Path('.').rglob('*.wav') if '.git' not in p.parts]
+          if wavs:
+              raise SystemExit(f'WAV files forbidden: {wavs}')
+          for i in range(1, 10):
+              p = pathlib.Path(f'public/audio/y{i}.mp3')
+              probe = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))
+              stream = probe['streams'][0]
+              assert stream['codec_name'] == 'mp3', stream
+              assert int(stream['sample_rate']) == 48000, stream
+              assert p.stat().st_size > 20000, p
+          print('All 9 narration clips are 48 kHz MP3; zero WAV files.')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anakteladan28-narration
+          path: |
+            public/audio/*.mp3
+            voicebank/*.mp3
+            memory/alignment.json
+            memory/voice-cache.json
+            memory/voice-registry.json
+          retention-days: 30
+      - name: Persist reusable voicebank and exact alignment on this branch
+        run: |
+          if [ -n "$(git status --porcelain -- public/audio voicebank memory/alignment.json memory/voice-cache.json memory/voice-registry.json)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add public/audio/*.mp3 voicebank/*.mp3 memory/alignment.json memory/voice-cache.json memory/voice-registry.json
+            git commit -m 'Voicebank: lock Ardi id-ID narration and word sync [voice-sync]'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo 'Voicebank cache already exact; no commit needed.'
+          fi
