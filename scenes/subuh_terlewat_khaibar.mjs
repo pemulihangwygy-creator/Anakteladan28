@@ -178,10 +178,36 @@ function CategoryPill({
   );
 }
 
-function plateProgress(scene, frame, inKey, outKey, inOffset = -0.08, outOffset = -0.18) {
-  const enter = after(scene, frame, inKey, 0.32, inOffset, easeOutCubic);
-  const leave = outKey ? after(scene, frame, outKey, 0.28, outOffset, smooth) : 0;
+function plateProgress(scene, frame, inKey, outKey, inOffset = -0.06, outOffset = -0.30) {
+  const enter = after(scene, frame, inKey, 0.22, inOffset, easeOutCubic);
+  const leave = outKey ? after(scene, frame, outKey, 0.22, outOffset, smooth) : 0;
   return clamp01(enter * (1 - leave));
+}
+
+function FloorPrayerMat({x, y, width = 190, height = 82, accent = PAL.turquoise}) {
+  const outer = [
+    [x - width * 0.42, y - height * 0.5],
+    [x + width * 0.42, y - height * 0.5],
+    [x + width * 0.5, y + height * 0.5],
+    [x - width * 0.5, y + height * 0.5],
+  ];
+  const inner = [
+    [x - width * 0.34, y - height * 0.36],
+    [x + width * 0.34, y - height * 0.36],
+    [x + width * 0.41, y + height * 0.35],
+    [x - width * 0.41, y + height * 0.35],
+  ];
+  return G(
+    null,
+    Poly(outer.map(([px, py]) => [px + 5, py + 6]), rgba(PAL.ink, 0.28)),
+    Poly(outer, PAL.indigo, {stroke: PAL.ink, strokeWidth: 2}),
+    Poly(inner, 'none', {stroke: accent, strokeWidth: 3}),
+    P(`M ${x - width * 0.18} ${y + height * 0.2} L ${x - width * 0.15} ${y - height * 0.12} Q ${x} ${y - height * 0.36} ${x + width * 0.15} ${y - height * 0.12} L ${x + width * 0.18} ${y + height * 0.2}`, 'none', {
+      stroke: PAL.marigold,
+      strokeWidth: 2.2,
+    }),
+    Tassels({x: x - width * 0.46, y: y + height * 0.5, width: width * 0.92, count: 11, length: 8, color: PAL.linen}),
+  );
 }
 
 function camelRein(camelX, camelY, camelScale, couched, leadX, leadY, leadScale) {
@@ -1279,26 +1305,26 @@ function SceneFive({scene, frame}) {
       flip: call > 0.75,
       phase: 4,
     }),
-    call > 0.05 && honest < 0.85 ? h(CalloutPlate, {
+    h(CalloutPlate, {
       x: 54,
       y: 285,
-      width: 470,
+      width: 972,
       kicker: 'TERBANGUN PERTAMA · MAKNA RIWAYAT',
       title: '“Wahai Bilal!”',
       body: 'Arah suara dari luar bingkai; Rasulullah tidak digambarkan.',
       accent: PAL.marigold,
-      progress: plateProgress(scene, frame, 'callBilal', 'honest', -0.05, -0.15),
-    }) : null,
-    honest > 0.02 ? h(CalloutPlate, {
-      x: 445,
+      progress: plateProgress(scene, frame, 'callBilal', 'honest', -0.06, -0.30),
+    }),
+    h(CalloutPlate, {
+      x: 54,
       y: 285,
-      width: 580,
+      width: 972,
       kicker: 'JAWABAN JUJUR BILAL · MAKNA RIWAYAT',
       title: '“Kantuk yang sama menguasai diriku.”',
-      body: 'Ia tidak mengarang dalih atas apa yang terjadi.',
+      body: 'Bilal menjawab jujur tanpa mengarang dalih.',
       accent: PAL.turquoise,
-      progress: after(scene, frame, 'honest', 0.35, -0.1, easeOutCubic),
-    }) : null,
+      progress: plateProgress(scene, frame, 'honest', null, -0.06),
+    }),
     CategoryPill({
       x: 58,
       y: 1248,
@@ -1427,7 +1453,7 @@ function SceneSix({scene, frame}) {
   const lead = between(scene, frame, 'lead', 'textLimit', -0.15, 1.6, easeInOutCubic);
   const textLimit = after(scene, frame, 'textLimit', 0.5, -0.2);
   const leadership = after(scene, frame, 'leadership', 0.5);
-  const dx = lead * 235;
+  const dx = lead * 145;
   const walking = lead > 0.02 && lead < 0.98 ? 1 : lead < 0.98 ? 0.4 : 0.1;
   return StageSvg(
     null,
@@ -1456,19 +1482,19 @@ function SceneSix({scene, frame}) {
       {transform: `translate(${dx.toFixed(1)} ${(-lead * 22).toFixed(1)})`},
       h(Dromedary, {
         id: ID,
-        x: 430,
-        y: 1165,
-        scale: 1.18,
+        x: 360,
+        y: 1150,
+        scale: 1.12,
         state: lead > 0.03 && lead < 0.98 ? 'walk' : 'stand',
         frame,
         walk: walking,
-        reinTo: camelRein(430, 1165, 1.18, false, 205, 1180, 1.08),
+        reinTo: camelRein(360, 1150, 1.12, false, 150, 1165, 1.04),
       }),
       h(Companion, {
         id: ID,
-        x: 205,
-        y: 1180,
-        scale: 1.08,
+        x: 150,
+        y: 1165,
+        scale: 1.04,
         variant: 'bilal',
         pose: 'lead',
         frame,
@@ -1476,9 +1502,9 @@ function SceneSix({scene, frame}) {
       }),
       h(Dromedary, {
         id: ID,
-        x: 590,
-        y: 1245,
-        scale: 1.05,
+        x: 650,
+        y: 1255,
+        scale: 1.04,
         state: lead > 0.03 && lead < 0.98 ? 'walk' : 'stand',
         frame,
         walk: walking,
@@ -1486,12 +1512,13 @@ function SceneSix({scene, frame}) {
         coatLight: '#B78B68',
         coatShade: '#684A3C',
         phase: 15,
+        reinTo: camelRein(650, 1255, 1.04, false, 455, 1270, 1.0),
       }),
       h(Companion, {
         id: ID,
-        x: 360,
-        y: 1260,
-        scale: 1.02,
+        x: 455,
+        y: 1270,
+        scale: 1.0,
         variant: 'cinnabar',
         pose: 'lead',
         frame,
@@ -1500,9 +1527,9 @@ function SceneSix({scene, frame}) {
       }),
       h(Companion, {
         id: ID,
-        x: 760,
-        y: 1215,
-        scale: 1.02,
+        x: 850,
+        y: 1220,
+        scale: 1.0,
         variant: 'palm',
         pose: 'walk',
         frame,
@@ -1628,8 +1655,8 @@ function WuduCloseup({scene, frame, opacity}) {
     }),
     h(PouringWater, {
       id: ID,
-      x1: lerp(520, 600, pour),
-      y1: lerp(728, 668, pour),
+      x1: lerp(522, 624, pour),
+      y1: lerp(683, 661, pour),
       x2: 505,
       y2: 910,
       amount: pour,
@@ -1726,9 +1753,20 @@ function CongregationWide({scene, frame, opacity}) {
   return G(
     {opacity: clamp01(opacity)},
     R(0, 0, 1080, 1500, '#17314D'),
-    R(0, 980, 1080, 520, '#8C6A55'),
-    R(0, 250, 1080, 745, '#10233F'),
-    R(0, 250, 1080, 745, paint(ID, 'lattice'), {opacity: 0.18}),
+    R(0, 980, 1080, 520, '#9A7056'),
+    Poly([[160, 995], [920, 995], [1040, 1450], [40, 1450]], '#6E3D35', {opacity: 0.55}),
+    Poly([[190, 1005], [890, 1005], [995, 1445], [85, 1445]], 'none', {
+      stroke: PAL.marigold,
+      strokeWidth: 4,
+      strokeOpacity: 0.7,
+    }),
+    R(0, 250, 1080, 745, '#24405F'),
+    R(0, 250, 1080, 745, paint(ID, 'lattice'), {opacity: 0.24}),
+    R(0, 850, 1080, 145, '#7B5342'),
+    KilimBand({x: 0, y: 866, width: 188, height: 30, step: 38}),
+    KilimBand({x: 892, y: 866, width: 188, height: 30, step: 38}),
+    Diamond({x: 120, y: 560, size: 44, outer: PAL.cinnabar, inner: PAL.marigold}),
+    Diamond({x: 960, y: 560, size: 44, outer: PAL.cinnabar, inner: PAL.marigold}),
     P(pointedArch(250, 265, 580, 700), paint(ID, 'sky-dawn'), {
       stroke: '#6B4A3B',
       strokeWidth: 18,
@@ -1817,8 +1855,8 @@ function CongregationWide({scene, frame, opacity}) {
 
 function SceneSeven({scene, frame}) {
   const t = seconds(frame);
-  const toIqamah = after(scene, frame, 'iqamah', 0.32, -0.12);
-  const toPrayer = after(scene, frame, 'prayer', 0.32, -0.12);
+  const toIqamah = after(scene, frame, 'iqamah', 0.20, -0.22);
+  const toPrayer = after(scene, frame, 'prayer', 0.20, -0.22);
   const wuduOpacity = 1 - toIqamah;
   const iqamahOpacity = toIqamah * (1 - toPrayer);
   const prayerOpacity = toPrayer;
@@ -2187,10 +2225,13 @@ function ActionDiptych({scene, frame, opacity}) {
     G(
       {opacity: wash},
       R(86, 770, 388, 290, paint(ID, 'floor-tile'), {opacity: 0.6}),
+      R(96, 900, 368, 165, '#35516C', {rx: 10}),
+      L(96, 955, 464, 955, rgba(PAL.ivory, 0.18), {strokeWidth: 2}),
+      L(96, 1010, 464, 1010, rgba(PAL.ivory, 0.18), {strokeWidth: 2}),
       h(ModernMan, {
         id: ID,
-        x: 205,
-        y: 1015,
+        x: 238,
+        y: 1045,
         scale: 1.42,
         pose: 'wash',
         frame,
@@ -2198,37 +2239,41 @@ function ActionDiptych({scene, frame, opacity}) {
       }),
       h(ModernSink, {
         id: ID,
-        x: 340,
-        y: 955,
-        scale: 1.18,
+        x: 325,
+        y: 975,
+        scale: 1.05,
         frame,
         water: wash,
       }),
-      T(280, 1038, 'Suci dulu', {
+      T(280, 1090, 'Suci dulu', {
         textAnchor: 'middle',
         fontSize: 21,
         fontWeight: 700,
-        fill: PAL.ivory,
+        fill: PAL.turquoise,
       }),
     ),
     G(
       {opacity: pray},
-      h(PrayerRug, {id: ID, x: 730, y: 740, width: 138, height: 260, tone: 'turquoise'}),
+      P(pointedArch(640, 565, 320, 420), 'none', {
+        stroke: rgba(PAL.marigold, 0.35),
+        strokeWidth: 2.5,
+      }),
+      h(FloorPrayerMat, {x: 800, y: 975, width: 230, height: 88, accent: PAL.turquoise}),
       h(ModernMan, {
         id: ID,
-        x: modernPose === 'prostrate' ? 775 : 800,
-        y: 960,
-        scale: 1.5,
+        x: modernPose === 'prostrate' ? 755 : 765,
+        y: 965,
+        scale: 1.48,
         pose: modernPose,
         frame,
         cap: true,
         shirt: PAL.ivory,
       }),
-      T(800, 1038, 'Saat teringat', {
+      T(800, 1090, 'Saat teringat', {
         textAnchor: 'middle',
         fontSize: 21,
         fontWeight: 700,
-        fill: PAL.ivory,
+        fill: PAL.marigold,
       }),
     ),
     Poly([[528, 740], [552, 728], [552, 752]], PAL.marigold, {opacity: pray}),

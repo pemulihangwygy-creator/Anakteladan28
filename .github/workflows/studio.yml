@@ -109,13 +109,28 @@ jobs:
         run: |
           set -o pipefail
           node scripts/render.mjs 2>&1 | tee /tmp/render.log || { echo "::error::$(tail -n 8 /tmp/render.log | tr '\n' ' ' | cut -c1-1800)"; exit 1; }
-      - name: Master H.264/AAC loudness and faststart
+      - name: Two-pass EBU R128 loudness master, H.264/AAC 48 kHz, faststart
         if: steps.gate.outputs.approved == 'true'
         run: |
+          ffmpeg -hide_banner -nostats -i out/raw.mp4 -vn \
+            -af 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json' \
+            -f null - 2> /tmp/loudnorm-pass1.log
+          python3 - <<'PY' > /tmp/loudnorm.env
+          import json, re
+          text = open('/tmp/loudnorm-pass1.log').read()
+          match = re.search(r'\{\s*"input_i".*?\}', text, re.S)
+          if not match:
+              raise SystemExit('Could not parse loudnorm pass-1 measurements')
+          m = json.loads(match.group(0))
+          for src, dst in [('input_i','MI'),('input_tp','MTP'),('input_lra','MLRA'),('input_thresh','MTH'),('target_offset','MOFF')]:
+              print(f'{dst}={m[src]}')
+          PY
+          cat /tmp/loudnorm.env
+          source /tmp/loudnorm.env
           ffmpeg -hide_banner -loglevel error -y -i out/raw.mp4 \
             -map 0:v:0 -map 0:a:0 -c:v copy \
-            -af 'loudnorm=I=-14:TP=-1.5:LRA=9' \
-            -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/final.mp4
+            -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${MI}:measured_TP=${MTP}:measured_LRA=${MLRA}:measured_thresh=${MTH}:offset=${MOFF}:linear=true:print_format=summary,aresample=48000" \
+            -ar 48000 -ac 2 -c:a aac -b:a 192k -movflags +faststart out/final.mp4
       - name: Generate SRT, VTT, VO MP3, YouTube metadata, QC and ZIP package
         if: steps.gate.outputs.approved == 'true'
         run: |

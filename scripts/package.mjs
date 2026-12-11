@@ -62,12 +62,7 @@ const chapterLines = scenes.map((scene) => {
   const clock = `${Math.floor(start / 60)}:${String(start % 60).padStart(2, '0')}`;
   const title = scene.heading
     .toLowerCase()
-    .replace(/(^|\s|: )\S/g, (letter) => letter.toUpperCase())
-    .replace(/\bDan\b/g, 'dan')
-    .replace(/\bYang\b/g, 'yang')
-    .replace(/\bDari\b/g, 'dari')
-    .replace(/\bLalu\b/g, 'lalu')
-    .replace(/\bKetika\b/g, 'ketika');
+    .replace(/(^|: )\S/g, (letter) => letter.toUpperCase());
   return `${clock} ${title}`;
 }).join('\n');
 const chapters = `BAGIAN VIDEO\n${chapterLines}`;
@@ -142,7 +137,7 @@ const metadata = {
   ...youtube,
   description,
   chapters: chapterLines.split('\n'),
-  tagString,
+  tagString: tagLine,
   tagCharacterCount: tagLine.length,
   durationSeconds: Number(actualDuration.toFixed(3)),
   video: {
