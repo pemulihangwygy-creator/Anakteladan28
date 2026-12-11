@@ -1,0 +1,1676 @@
+{
+  "version": 1,
+  "profileId": "anakteladan28-narator-pria-id-ardi-v1",
+  "clips": {
+    "y1": {
+      "key": "807bf1c07f87a5faeb5fda26c825560712167d542a10455019ef9aa4ca0f7557",
+      "path": "public/audio/y1.mp3",
+      "sha256": "dd4dc3b4b54abd1b9d6874a036d52d18aebde65986b56661fb17bfb4ac4707b7",
+      "duration": 20.16,
+      "rawDuration": 19.704,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Matahari",
+          "start": 0.1144,
+          "end": 0.5783
+        },
+        {
+          "text": "sudah",
+          "start": 0.5783,
+          "end": 0.8232
+        },
+        {
+          "text": "terbit",
+          "start": 0.8232,
+          "end": 1.3515
+        },
+        {
+          "text": "lalu",
+          "start": 1.635,
+          "end": 1.9057
+        },
+        {
+          "text": "kamu",
+          "start": 1.9057,
+          "end": 2.1118
+        },
+        {
+          "text": "sadar",
+          "start": 2.1119,
+          "end": 2.3825
+        },
+        {
+          "text": "shalat",
+          "start": 2.3825,
+          "end": 2.6531
+        },
+        {
+          "text": "Subuh",
+          "start": 2.6531,
+          "end": 3.0268
+        },
+        {
+          "text": "belum",
+          "start": 3.0268,
+          "end": 3.2459
+        },
+        {
+          "text": "dikerjakan",
+          "start": 3.2459,
+          "end": 4.0448
+        },
+        {
+          "text": "Apa",
+          "start": 4.9086,
+          "end": 5.1921
+        },
+        {
+          "text": "langkah",
+          "start": 5.1921,
+          "end": 5.4627
+        },
+        {
+          "text": "pertama",
+          "start": 5.4627,
+          "end": 5.7978
+        },
+        {
+          "text": "yang",
+          "start": 5.7978,
+          "end": 5.9395
+        },
+        {
+          "text": "benar",
+          "start": 5.9395,
+          "end": 6.4292
+        },
+        {
+          "text": "Sepulang",
+          "start": 7.3067,
+          "end": 7.732
+        },
+        {
+          "text": "dari",
+          "start": 7.732,
+          "end": 7.8866
+        },
+        {
+          "text": "Khaibar",
+          "start": 7.8866,
+          "end": 8.4794
+        },
+        {
+          "text": "Rasulullah",
+          "start": 8.75,
+          "end": 9.5361
+        },
+        {
+          "text": "Bilal",
+          "start": 9.7938,
+          "end": 10.3737
+        },
+        {
+          "text": "dan",
+          "start": 10.6315,
+          "end": 10.8634
+        },
+        {
+          "text": "para",
+          "start": 10.8634,
+          "end": 11.0438
+        },
+        {
+          "text": "sahabat",
+          "start": 11.0438,
+          "end": 11.482
+        },
+        {
+          "text": "mengalami",
+          "start": 11.482,
+          "end": 11.8685
+        },
+        {
+          "text": "hal",
+          "start": 11.8685,
+          "end": 12.0103
+        },
+        {
+          "text": "serupa",
+          "start": 12.0103,
+          "end": 12.6288
+        },
+        {
+          "text": "Respons",
+          "start": 13.4915,
+          "end": 13.9941
+        },
+        {
+          "text": "beliau",
+          "start": 13.9941,
+          "end": 14.2518
+        },
+        {
+          "text": "lugas",
+          "start": 14.2518,
+          "end": 14.8575
+        },
+        {
+          "text": "tenang",
+          "start": 15.1152,
+          "end": 15.6049
+        },
+        {
+          "text": "segera",
+          "start": 15.8755,
+          "end": 16.2105
+        },
+        {
+          "text": "perbaiki",
+          "start": 16.2106,
+          "end": 16.9451
+        },
+        {
+          "text": "lalu",
+          "start": 17.2157,
+          "end": 17.4605
+        },
+        {
+          "text": "cegah",
+          "start": 17.4606,
+          "end": 17.7827
+        },
+        {
+          "text": "agar",
+          "start": 17.7828,
+          "end": 18.0405
+        },
+        {
+          "text": "tidak",
+          "start": 18.0405,
+          "end": 18.2853
+        },
+        {
+          "text": "terulang",
+          "start": 18.2853,
+          "end": 18.8265
+        }
+      ]
+    },
+    "y2": {
+      "key": "f72c3685a630f0a733790efef8ae408ef6fb681c4b6d76d1b317100e657eb04b",
+      "path": "public/audio/y2.mp3",
+      "sha256": "4cb9b83a5f826236fdc0c581ac30a09c718af9985f4e6c1620ac1bbd716f8d6d",
+      "duration": 16.512,
+      "rawDuration": 16.056,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Riwayat",
+          "start": 0.1144,
+          "end": 0.5525
+        },
+        {
+          "text": "Abu",
+          "start": 0.5526,
+          "end": 0.7587
+        },
+        {
+          "text": "Hurairah",
+          "start": 0.7588,
+          "end": 1.2227
+        },
+        {
+          "text": "dalam",
+          "start": 1.2227,
+          "end": 1.4546
+        },
+        {
+          "text": "Shahih",
+          "start": 1.4546,
+          "end": 1.7381
+        },
+        {
+          "text": "Muslim",
+          "start": 1.7381,
+          "end": 2.099
+        },
+        {
+          "text": "nomor",
+          "start": 2.099,
+          "end": 2.3309
+        },
+        {
+          "text": "enam",
+          "start": 2.3309,
+          "end": 2.5371
+        },
+        {
+          "text": "ratus",
+          "start": 2.5371,
+          "end": 2.8335
+        },
+        {
+          "text": "delapan",
+          "start": 2.8335,
+          "end": 3.1299
+        },
+        {
+          "text": "puluh",
+          "start": 3.1299,
+          "end": 3.2974
+        },
+        {
+          "text": "mencatat",
+          "start": 3.2974,
+          "end": 3.9031
+        },
+        {
+          "text": "rombongan",
+          "start": 4.1866,
+          "end": 4.6118
+        },
+        {
+          "text": "berjalan",
+          "start": 4.6119,
+          "end": 5.0629
+        },
+        {
+          "text": "pada",
+          "start": 5.0629,
+          "end": 5.2562
+        },
+        {
+          "text": "malam",
+          "start": 5.2562,
+          "end": 5.4881
+        },
+        {
+          "text": "hari",
+          "start": 5.4881,
+          "end": 5.7072
+        },
+        {
+          "text": "sepulang",
+          "start": 5.7072,
+          "end": 6.1453
+        },
+        {
+          "text": "dari",
+          "start": 6.1454,
+          "end": 6.3129
+        },
+        {
+          "text": "Khaibar",
+          "start": 6.3129,
+          "end": 6.9057
+        },
+        {
+          "text": "Saat",
+          "start": 7.7698,
+          "end": 8.1049
+        },
+        {
+          "text": "kantuk",
+          "start": 8.1049,
+          "end": 8.3755
+        },
+        {
+          "text": "memberat",
+          "start": 8.3755,
+          "end": 9.007
+        },
+        {
+          "text": "mereka",
+          "start": 9.2776,
+          "end": 9.5869
+        },
+        {
+          "text": "berhenti",
+          "start": 9.5869,
+          "end": 9.9992
+        },
+        {
+          "text": "untuk",
+          "start": 9.9992,
+          "end": 10.2312
+        },
+        {
+          "text": "beristirahat",
+          "start": 10.2312,
+          "end": 11.043
+        },
+        {
+          "text": "Rasulullah",
+          "start": 11.906,
+          "end": 12.5504
+        },
+        {
+          "text": "meminta",
+          "start": 12.5504,
+          "end": 12.8725
+        },
+        {
+          "text": "Bilal",
+          "start": 12.8725,
+          "end": 13.1947
+        },
+        {
+          "text": "menjaga",
+          "start": 13.1947,
+          "end": 13.5813
+        },
+        {
+          "text": "rombongan",
+          "start": 13.5813,
+          "end": 13.9808
+        },
+        {
+          "text": "sepanjang",
+          "start": 13.9808,
+          "end": 14.4834
+        },
+        {
+          "text": "malam",
+          "start": 14.4834,
+          "end": 14.6895
+        },
+        {
+          "text": "itu",
+          "start": 14.6895,
+          "end": 15.1792
+        }
+      ]
+    },
+    "y3": {
+      "key": "3f5bcd6835bcb84b7506c47c27b79b579c77693a044176f6022de41333c7a28f",
+      "path": "public/audio/y3.mp3",
+      "sha256": "ad8150d9b1bebf977e42930cd00d1cf7556e0e253d0464312d2ea29b14fb5e16",
+      "duration": 15.816,
+      "rawDuration": 15.36,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Bilal",
+          "start": 0.1008,
+          "end": 0.423
+        },
+        {
+          "text": "shalat",
+          "start": 0.423,
+          "end": 0.7193
+        },
+        {
+          "text": "semampunya",
+          "start": 0.7193,
+          "end": 1.2477
+        },
+        {
+          "text": "sementara",
+          "start": 1.2477,
+          "end": 1.7245
+        },
+        {
+          "text": "rombongan",
+          "start": 1.7245,
+          "end": 2.1369
+        },
+        {
+          "text": "tidur",
+          "start": 2.1369,
+          "end": 2.6781
+        },
+        {
+          "text": "Menjelang",
+          "start": 3.543,
+          "end": 3.9425
+        },
+        {
+          "text": "fajar",
+          "start": 3.9425,
+          "end": 4.5353
+        },
+        {
+          "text": "ia",
+          "start": 4.8188,
+          "end": 4.9992
+        },
+        {
+          "text": "bersandar",
+          "start": 4.9992,
+          "end": 5.5018
+        },
+        {
+          "text": "pada",
+          "start": 5.5018,
+          "end": 5.708
+        },
+        {
+          "text": "untanya",
+          "start": 5.708,
+          "end": 6.1204
+        },
+        {
+          "text": "menghadap",
+          "start": 6.1204,
+          "end": 6.5198
+        },
+        {
+          "text": "timur",
+          "start": 6.5198,
+          "end": 7.0224
+        },
+        {
+          "text": "Namun",
+          "start": 7.885,
+          "end": 8.2459
+        },
+        {
+          "text": "matanya",
+          "start": 8.2459,
+          "end": 8.6711
+        },
+        {
+          "text": "akhirnya",
+          "start": 8.6711,
+          "end": 9.0835
+        },
+        {
+          "text": "terlelap",
+          "start": 9.0835,
+          "end": 9.7536
+        },
+        {
+          "text": "Niat",
+          "start": 10.6178,
+          "end": 10.8884
+        },
+        {
+          "text": "berjaga",
+          "start": 10.8884,
+          "end": 11.3652
+        },
+        {
+          "text": "dan",
+          "start": 11.3652,
+          "end": 11.507
+        },
+        {
+          "text": "ibadah",
+          "start": 11.507,
+          "end": 11.9065
+        },
+        {
+          "text": "sebelumnya",
+          "start": 11.9065,
+          "end": 12.4477
+        },
+        {
+          "text": "tidak",
+          "start": 12.4477,
+          "end": 12.6796
+        },
+        {
+          "text": "membuat",
+          "start": 12.6796,
+          "end": 12.9631
+        },
+        {
+          "text": "tubuh",
+          "start": 12.9631,
+          "end": 13.1951
+        },
+        {
+          "text": "kebal",
+          "start": 13.1951,
+          "end": 13.5559
+        },
+        {
+          "text": "terhadap",
+          "start": 13.5559,
+          "end": 13.9683
+        },
+        {
+          "text": "kantuk",
+          "start": 13.9683,
+          "end": 14.4837
+        }
+      ]
+    },
+    "y4": {
+      "key": "3906e61c10427f5b715611d606de767e6ddb6b245fa91cc90b6435b7070d2e83",
+      "path": "public/audio/y4.mp3",
+      "sha256": "4dedf189f038e2e4b56d331aa7b87899ddf673bb019987abd84aa1de91a0ba66",
+      "duration": 20.064,
+      "rawDuration": 19.608,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Dalam",
+          "start": 0.1008,
+          "end": 0.41
+        },
+        {
+          "text": "ilmu",
+          "start": 0.41,
+          "end": 0.6162
+        },
+        {
+          "text": "tidur",
+          "start": 0.6162,
+          "end": 1.1188
+        },
+        {
+          "text": "tekanan",
+          "start": 1.3894,
+          "end": 1.7116
+        },
+        {
+          "text": "homeostatik",
+          "start": 1.7116,
+          "end": 2.3044
+        },
+        {
+          "text": "bertambah",
+          "start": 2.3044,
+          "end": 2.7941
+        },
+        {
+          "text": "selama",
+          "start": 2.7941,
+          "end": 3.1033
+        },
+        {
+          "text": "kita",
+          "start": 3.1033,
+          "end": 3.3224
+        },
+        {
+          "text": "terjaga",
+          "start": 3.3224,
+          "end": 4.057
+        },
+        {
+          "text": "Ritme",
+          "start": 4.9219,
+          "end": 5.257
+        },
+        {
+          "text": "sirkadian",
+          "start": 5.257,
+          "end": 5.8369
+        },
+        {
+          "text": "juga",
+          "start": 5.8369,
+          "end": 6.0817
+        },
+        {
+          "text": "memengaruhi",
+          "start": 6.0817,
+          "end": 6.5456
+        },
+        {
+          "text": "kantuk",
+          "start": 6.5456,
+          "end": 7.0998
+        },
+        {
+          "text": "dengan",
+          "start": 7.3704,
+          "end": 7.641
+        },
+        {
+          "text": "dorongan",
+          "start": 7.641,
+          "end": 7.9631
+        },
+        {
+          "text": "tidur",
+          "start": 7.9631,
+          "end": 8.208
+        },
+        {
+          "text": "umumnya",
+          "start": 8.208,
+          "end": 8.6848
+        },
+        {
+          "text": "kuat",
+          "start": 8.6848,
+          "end": 8.9296
+        },
+        {
+          "text": "menjelang",
+          "start": 8.9296,
+          "end": 9.2905
+        },
+        {
+          "text": "akhir",
+          "start": 9.2905,
+          "end": 9.5353
+        },
+        {
+          "text": "malam",
+          "start": 9.5353,
+          "end": 10.0636
+        },
+        {
+          "text": "Ini",
+          "start": 10.927,
+          "end": 11.1977
+        },
+        {
+          "text": "ilmu",
+          "start": 11.1977,
+          "end": 11.4425
+        },
+        {
+          "text": "umum",
+          "start": 11.4425,
+          "end": 11.9322
+        },
+        {
+          "text": "bukan",
+          "start": 12.2028,
+          "end": 12.5121
+        },
+        {
+          "text": "diagnosis",
+          "start": 12.5121,
+          "end": 13.0791
+        },
+        {
+          "text": "atas",
+          "start": 13.0791,
+          "end": 13.3498
+        },
+        {
+          "text": "Bilal",
+          "start": 13.3498,
+          "end": 13.9039
+        },
+        {
+          "text": "Pelajaran",
+          "start": 14.7809,
+          "end": 15.1804
+        },
+        {
+          "text": "praktisnya",
+          "start": 15.1804,
+          "end": 15.9278
+        },
+        {
+          "text": "niat",
+          "start": 16.2242,
+          "end": 16.482
+        },
+        {
+          "text": "baik",
+          "start": 16.482,
+          "end": 16.701
+        },
+        {
+          "text": "perlu",
+          "start": 16.701,
+          "end": 16.9459
+        },
+        {
+          "text": "ditopang",
+          "start": 16.9459,
+          "end": 17.3067
+        },
+        {
+          "text": "sistem",
+          "start": 17.3067,
+          "end": 17.6675
+        },
+        {
+          "text": "bangun",
+          "start": 17.6675,
+          "end": 17.9897
+        },
+        {
+          "text": "yang",
+          "start": 17.9897,
+          "end": 18.1443
+        },
+        {
+          "text": "andal",
+          "start": 18.1443,
+          "end": 18.7242
+        }
+      ]
+    },
+    "y5": {
+      "key": "c225c382d384e98190559670c020cc3864dbc0d54f1de2f2f5bbfe442d735a8d",
+      "path": "public/audio/y5.mp3",
+      "sha256": "cc649bd765cd7318890acf58010d56e13caf0d54305e7427f53bb5ea09da6364",
+      "duration": 17.088,
+      "rawDuration": 16.632,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Matahari",
+          "start": 0.1,
+          "end": 0.6541
+        },
+        {
+          "text": "lalu",
+          "start": 0.6541,
+          "end": 0.9247
+        },
+        {
+          "text": "menyinari",
+          "start": 0.9247,
+          "end": 1.35
+        },
+        {
+          "text": "rombongan",
+          "start": 1.35,
+          "end": 2.0587
+        },
+        {
+          "text": "Rasulullah",
+          "start": 2.9241,
+          "end": 3.5426
+        },
+        {
+          "text": "bangun",
+          "start": 3.5427,
+          "end": 3.8004
+        },
+        {
+          "text": "pertama",
+          "start": 3.8004,
+          "end": 4.187
+        },
+        {
+          "text": "dengan",
+          "start": 4.187,
+          "end": 4.3932
+        },
+        {
+          "text": "terkejut",
+          "start": 4.3932,
+          "end": 4.8829
+        },
+        {
+          "text": "dan",
+          "start": 4.8829,
+          "end": 5.0762
+        },
+        {
+          "text": "memanggil",
+          "start": 5.0762,
+          "end": 5.4627
+        },
+        {
+          "text": "Bilal",
+          "start": 5.4627,
+          "end": 6.004
+        },
+        {
+          "text": "Bilal",
+          "start": 6.8678,
+          "end": 7.19
+        },
+        {
+          "text": "menjawab",
+          "start": 7.19,
+          "end": 7.5765
+        },
+        {
+          "text": "jujur",
+          "start": 7.5765,
+          "end": 8.1435
+        },
+        {
+          "text": "kantuk",
+          "start": 8.427,
+          "end": 8.7363
+        },
+        {
+          "text": "yang",
+          "start": 8.7363,
+          "end": 8.8652
+        },
+        {
+          "text": "sama",
+          "start": 8.8652,
+          "end": 9.1745
+        },
+        {
+          "text": "menguasainya",
+          "start": 9.1745,
+          "end": 10.0508
+        },
+        {
+          "text": "Riwayat",
+          "start": 10.9142,
+          "end": 11.3523
+        },
+        {
+          "text": "tidak",
+          "start": 11.3523,
+          "end": 11.5456
+        },
+        {
+          "text": "merekam",
+          "start": 11.5456,
+          "end": 11.8163
+        },
+        {
+          "text": "makian",
+          "start": 11.8163,
+          "end": 12.1384
+        },
+        {
+          "text": "atau",
+          "start": 12.1384,
+          "end": 12.3317
+        },
+        {
+          "text": "hukuman",
+          "start": 12.3317,
+          "end": 12.9502
+        },
+        {
+          "text": "perhatian",
+          "start": 13.2853,
+          "end": 13.7492
+        },
+        {
+          "text": "langsung",
+          "start": 13.7492,
+          "end": 14.0842
+        },
+        {
+          "text": "beralih",
+          "start": 14.0843,
+          "end": 14.458
+        },
+        {
+          "text": "pada",
+          "start": 14.458,
+          "end": 14.6513
+        },
+        {
+          "text": "tindakan",
+          "start": 14.6513,
+          "end": 15.0765
+        },
+        {
+          "text": "berikutnya",
+          "start": 15.0765,
+          "end": 15.7595
+        }
+      ]
+    },
+    "y6": {
+      "key": "f5a3c2f4ba069777184f8dd94e6aacdf6c04968ea2d13d99d623ad3e020fb18a",
+      "path": "public/audio/y6.mp3",
+      "sha256": "d4d2219756838ecb9ede7f70069320d6f05ffae71dfb021c3c9f5ce8b567db77",
+      "duration": 16.752,
+      "rawDuration": 16.296,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Beliau",
+          "start": 0.1008,
+          "end": 0.4745
+        },
+        {
+          "text": "memerintahkan",
+          "start": 0.4745,
+          "end": 1.1188
+        },
+        {
+          "text": "agar",
+          "start": 1.1188,
+          "end": 1.3637
+        },
+        {
+          "text": "tunggangan",
+          "start": 1.3637,
+          "end": 1.8405
+        },
+        {
+          "text": "dituntun",
+          "start": 1.8405,
+          "end": 2.2915
+        },
+        {
+          "text": "agak",
+          "start": 2.2915,
+          "end": 2.5621
+        },
+        {
+          "text": "menjauh",
+          "start": 2.5621,
+          "end": 3.2065
+        },
+        {
+          "text": "Riwayat",
+          "start": 4.0714,
+          "end": 4.4966
+        },
+        {
+          "text": "ini",
+          "start": 4.4967,
+          "end": 4.7672
+        },
+        {
+          "text": "mencatat",
+          "start": 4.7672,
+          "end": 5.141
+        },
+        {
+          "text": "perpindahan",
+          "start": 5.141,
+          "end": 5.5662
+        },
+        {
+          "text": "itu",
+          "start": 5.5663,
+          "end": 5.8884
+        },
+        {
+          "text": "tanpa",
+          "start": 5.8884,
+          "end": 6.2235
+        },
+        {
+          "text": "membeberkan",
+          "start": 6.2235,
+          "end": 6.7776
+        },
+        {
+          "text": "alasan",
+          "start": 6.7776,
+          "end": 7.1513
+        },
+        {
+          "text": "psikologisnya",
+          "start": 7.1513,
+          "end": 8.1049
+        },
+        {
+          "text": "Yang",
+          "start": 8.982,
+          "end": 9.1881
+        },
+        {
+          "text": "tampak",
+          "start": 9.1881,
+          "end": 9.4716
+        },
+        {
+          "text": "jelas",
+          "start": 9.4717,
+          "end": 9.8196
+        },
+        {
+          "text": "adalah",
+          "start": 9.8196,
+          "end": 10.1031
+        },
+        {
+          "text": "arah",
+          "start": 10.1031,
+          "end": 10.3092
+        },
+        {
+          "text": "kepemimpinannya",
+          "start": 10.3093,
+          "end": 11.2371
+        },
+        {
+          "text": "hentikan",
+          "start": 11.4948,
+          "end": 11.9201
+        },
+        {
+          "text": "kejutan",
+          "start": 11.9201,
+          "end": 12.5386
+        },
+        {
+          "text": "gerakkan",
+          "start": 12.8222,
+          "end": 13.2474
+        },
+        {
+          "text": "rombongan",
+          "start": 13.2474,
+          "end": 13.8917
+        },
+        {
+          "text": "lalu",
+          "start": 14.1366,
+          "end": 14.4201
+        },
+        {
+          "text": "mulai",
+          "start": 14.4201,
+          "end": 14.6778
+        },
+        {
+          "text": "perbaikan",
+          "start": 14.6778,
+          "end": 15.4252
+        }
+      ]
+    },
+    "y7": {
+      "key": "5fe08590f5a9af5099bcee3bec42809ab943b6bbe3daf8fd54cf0157d4d5ad87",
+      "path": "public/audio/y7.mp3",
+      "sha256": "ca4e52f85bd7c2b3f01522266ca49a680b98666eba2ecdbe16f5072655884c1c",
+      "duration": 16.368,
+      "rawDuration": 15.912,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Di",
+          "start": 0.1144,
+          "end": 0.2433
+        },
+        {
+          "text": "tempat",
+          "start": 0.2433,
+          "end": 0.501
+        },
+        {
+          "text": "berikutnya",
+          "start": 0.501,
+          "end": 1.2227
+        },
+        {
+          "text": "Rasulullah",
+          "start": 1.5191,
+          "end": 2.0087
+        },
+        {
+          "text": "berwudhu",
+          "start": 2.0088,
+          "end": 2.6531
+        },
+        {
+          "text": "meminta",
+          "start": 2.9366,
+          "end": 3.3232
+        },
+        {
+          "text": "Bilal",
+          "start": 3.3232,
+          "end": 3.6196
+        },
+        {
+          "text": "mengumandangkan",
+          "start": 3.6196,
+          "end": 4.1995
+        },
+        {
+          "text": "ikamah",
+          "start": 4.1995,
+          "end": 4.818
+        },
+        {
+          "text": "lalu",
+          "start": 5.0887,
+          "end": 5.3464
+        },
+        {
+          "text": "mengimami",
+          "start": 5.3464,
+          "end": 5.7974
+        },
+        {
+          "text": "shalat",
+          "start": 5.7974,
+          "end": 6.0809
+        },
+        {
+          "text": "Subuh",
+          "start": 6.0809,
+          "end": 6.3644
+        },
+        {
+          "text": "berjamaah",
+          "start": 6.3644,
+          "end": 7.1763
+        },
+        {
+          "text": "Urutannya",
+          "start": 8.0541,
+          "end": 8.4794
+        },
+        {
+          "text": "jelas",
+          "start": 8.4794,
+          "end": 9.0206
+        },
+        {
+          "text": "kembali",
+          "start": 9.2783,
+          "end": 9.5876
+        },
+        {
+          "text": "suci",
+          "start": 9.5876,
+          "end": 10.1289
+        },
+        {
+          "text": "berbaris",
+          "start": 10.3866,
+          "end": 11.1082
+        },
+        {
+          "text": "dan",
+          "start": 11.3402,
+          "end": 11.585
+        },
+        {
+          "text": "tunaikan",
+          "start": 11.585,
+          "end": 12.0103
+        },
+        {
+          "text": "kewajiban",
+          "start": 12.0103,
+          "end": 12.7448
+        },
+        {
+          "text": "bukan",
+          "start": 13.0026,
+          "end": 13.3119
+        },
+        {
+          "text": "berlama-lama",
+          "start": 13.3119,
+          "end": 13.866
+        },
+        {
+          "text": "mencari",
+          "start": 13.866,
+          "end": 14.2139
+        },
+        {
+          "text": "kambing",
+          "start": 14.2139,
+          "end": 14.5103
+        },
+        {
+          "text": "hitam",
+          "start": 14.5103,
+          "end": 15.0386
+        }
+      ]
+    },
+    "y8": {
+      "key": "ea8d919f9f9331a69dde2a0cbedd665e86f5723aae5a7970bea068dd42dd30d5",
+      "path": "public/audio/y8.mp3",
+      "sha256": "7b51f4573804517283f9229cb441da28a065580b0fed9df84a12d316c352e827",
+      "duration": 21.504,
+      "rawDuration": 21.048,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Seusai",
+          "start": 0.1144,
+          "end": 0.4881
+        },
+        {
+          "text": "shalat",
+          "start": 0.4881,
+          "end": 1.0422
+        },
+        {
+          "text": "beliau",
+          "start": 1.2485,
+          "end": 1.5835
+        },
+        {
+          "text": "mengajarkan",
+          "start": 1.5835,
+          "end": 2.3825
+        },
+        {
+          "text": "siapa",
+          "start": 2.6789,
+          "end": 3.0526
+        },
+        {
+          "text": "yang",
+          "start": 3.0526,
+          "end": 3.1815
+        },
+        {
+          "text": "lupa",
+          "start": 3.1815,
+          "end": 3.3747
+        },
+        {
+          "text": "suatu",
+          "start": 3.3748,
+          "end": 3.6325
+        },
+        {
+          "text": "shalat",
+          "start": 3.6325,
+          "end": 3.9031
+        },
+        {
+          "text": "hendaklah",
+          "start": 3.9031,
+          "end": 4.2639
+        },
+        {
+          "text": "shalat",
+          "start": 4.2639,
+          "end": 4.5732
+        },
+        {
+          "text": "ketika",
+          "start": 4.5732,
+          "end": 4.8309
+        },
+        {
+          "text": "teringat",
+          "start": 4.8309,
+          "end": 5.385
+        },
+        {
+          "text": "seraya",
+          "start": 5.6557,
+          "end": 6.0294
+        },
+        {
+          "text": "menyebut",
+          "start": 6.0294,
+          "end": 6.3773
+        },
+        {
+          "text": "firman",
+          "start": 6.3773,
+          "end": 6.6608
+        },
+        {
+          "text": "Allah",
+          "start": 6.6608,
+          "end": 7.1376
+        },
+        {
+          "text": "Dirikanlah",
+          "start": 7.3438,
+          "end": 7.8077
+        },
+        {
+          "text": "shalat",
+          "start": 7.8078,
+          "end": 8.1299
+        },
+        {
+          "text": "untuk",
+          "start": 8.1299,
+          "end": 8.3876
+        },
+        {
+          "text": "mengingat-Ku",
+          "start": 8.3876,
+          "end": 9.0835
+        },
+        {
+          "text": "Riwayat",
+          "start": 9.9477,
+          "end": 10.3858
+        },
+        {
+          "text": "Bukhari",
+          "start": 10.3858,
+          "end": 10.7724
+        },
+        {
+          "text": "dan",
+          "start": 10.7724,
+          "end": 10.927
+        },
+        {
+          "text": "Muslim",
+          "start": 10.927,
+          "end": 11.2105
+        },
+        {
+          "text": "lain",
+          "start": 11.2106,
+          "end": 11.4296
+        },
+        {
+          "text": "menegaskan",
+          "start": 11.4296,
+          "end": 12.177
+        },
+        {
+          "text": "tidak",
+          "start": 12.4606,
+          "end": 12.6925
+        },
+        {
+          "text": "ada",
+          "start": 12.6925,
+          "end": 12.86
+        },
+        {
+          "text": "kafarat",
+          "start": 12.86,
+          "end": 13.2337
+        },
+        {
+          "text": "baginya",
+          "start": 13.2338,
+          "end": 13.659
+        },
+        {
+          "text": "kecuali",
+          "start": 13.659,
+          "end": 14.007
+        },
+        {
+          "text": "itu",
+          "start": 14.007,
+          "end": 14.458
+        },
+        {
+          "text": "Dalam",
+          "start": 15.335,
+          "end": 15.6185
+        },
+        {
+          "text": "riwayat",
+          "start": 15.6185,
+          "end": 15.9665
+        },
+        {
+          "text": "Abu",
+          "start": 15.9665,
+          "end": 16.1598
+        },
+        {
+          "text": "Qatadah",
+          "start": 16.1598,
+          "end": 16.817
+        },
+        {
+          "text": "kelalaian",
+          "start": 17.1134,
+          "end": 17.5515
+        },
+        {
+          "text": "justru",
+          "start": 17.5515,
+          "end": 17.8737
+        },
+        {
+          "text": "terletak",
+          "start": 17.8737,
+          "end": 18.2861
+        },
+        {
+          "text": "pada",
+          "start": 18.2861,
+          "end": 18.4536
+        },
+        {
+          "text": "penundaan",
+          "start": 18.4536,
+          "end": 18.982
+        },
+        {
+          "text": "saat",
+          "start": 18.982,
+          "end": 19.2268
+        },
+        {
+          "text": "sudah",
+          "start": 19.2268,
+          "end": 19.4587
+        },
+        {
+          "text": "terjaga",
+          "start": 19.4587,
+          "end": 20.1675
+        }
+      ]
+    },
+    "y9": {
+      "key": "2435cf35f63cafe38915feabd8a2ccd49261b18fad5e16eb325f9bdd1e1f5557",
+      "path": "public/audio/y9.mp3",
+      "sha256": "4c3eeb5cbbaeccfebc95e16a0493a6a4963821fce6847f9556e53778b8114e03",
+      "duration": 21.168,
+      "rawDuration": 20.712,
+      "alignmentMatch": 1.0,
+      "timeScale": 1.0,
+      "boundaries": [
+        {
+          "text": "Maka",
+          "start": 0.1144,
+          "end": 0.385
+        },
+        {
+          "text": "bila",
+          "start": 0.385,
+          "end": 0.5655
+        },
+        {
+          "text": "Subuh",
+          "start": 0.5655,
+          "end": 0.8232
+        },
+        {
+          "text": "terlewat",
+          "start": 0.8232,
+          "end": 1.2485
+        },
+        {
+          "text": "karena",
+          "start": 1.2485,
+          "end": 1.4804
+        },
+        {
+          "text": "tertidur",
+          "start": 1.4804,
+          "end": 2.1505
+        },
+        {
+          "text": "jangan",
+          "start": 2.4082,
+          "end": 2.782
+        },
+        {
+          "text": "menunggu",
+          "start": 2.782,
+          "end": 3.0783
+        },
+        {
+          "text": "esok",
+          "start": 3.0783,
+          "end": 3.5809
+        },
+        {
+          "text": "Berwudhu",
+          "start": 4.4451,
+          "end": 4.9477
+        },
+        {
+          "text": "dan",
+          "start": 4.9477,
+          "end": 5.1023
+        },
+        {
+          "text": "tunaikan",
+          "start": 5.1023,
+          "end": 5.5662
+        },
+        {
+          "text": "dua",
+          "start": 5.5663,
+          "end": 5.6951
+        },
+        {
+          "text": "rakaat",
+          "start": 5.6951,
+          "end": 6.0044
+        },
+        {
+          "text": "fardu",
+          "start": 6.0044,
+          "end": 6.3007
+        },
+        {
+          "text": "Subuh",
+          "start": 6.3008,
+          "end": 6.6874
+        },
+        {
+          "text": "saat",
+          "start": 6.6874,
+          "end": 6.9065
+        },
+        {
+          "text": "teringat",
+          "start": 6.9065,
+          "end": 7.4477
+        },
+        {
+          "text": "Setelah",
+          "start": 8.3247,
+          "end": 8.634
+        },
+        {
+          "text": "itu",
+          "start": 8.634,
+          "end": 8.8273
+        },
+        {
+          "text": "perbaiki",
+          "start": 8.8273,
+          "end": 9.201
+        },
+        {
+          "text": "sistemnya",
+          "start": 9.201,
+          "end": 9.8969
+        },
+        {
+          "text": "cukupi",
+          "start": 10.1675,
+          "end": 10.5283
+        },
+        {
+          "text": "tidur",
+          "start": 10.5283,
+          "end": 11.0696
+        },
+        {
+          "text": "letakkan",
+          "start": 11.3402,
+          "end": 11.7655
+        },
+        {
+          "text": "alarm",
+          "start": 11.7655,
+          "end": 12.0103
+        },
+        {
+          "text": "berlapis",
+          "start": 12.0103,
+          "end": 12.3969
+        },
+        {
+          "text": "jauh",
+          "start": 12.3969,
+          "end": 12.6804
+        },
+        {
+          "text": "dari",
+          "start": 12.6804,
+          "end": 12.835
+        },
+        {
+          "text": "kasur",
+          "start": 12.835,
+          "end": 13.3247
+        },
+        {
+          "text": "dan",
+          "start": 13.5954,
+          "end": 13.8273
+        },
+        {
+          "text": "biasakan",
+          "start": 13.8273,
+          "end": 14.317
+        },
+        {
+          "text": "saling",
+          "start": 14.317,
+          "end": 14.5876
+        },
+        {
+          "text": "membangunkan",
+          "start": 14.5876,
+          "end": 15.3608
+        },
+        {
+          "text": "Bayar",
+          "start": 16.2371,
+          "end": 16.5722
+        },
+        {
+          "text": "kewajiban",
+          "start": 16.5722,
+          "end": 17.1263
+        },
+        {
+          "text": "tanpa",
+          "start": 17.1263,
+          "end": 17.384
+        },
+        {
+          "text": "menunda",
+          "start": 17.384,
+          "end": 18.0155
+        },
+        {
+          "text": "lalu",
+          "start": 18.3118,
+          "end": 18.5953
+        },
+        {
+          "text": "rapikan",
+          "start": 18.5954,
+          "end": 18.982
+        },
+        {
+          "text": "pencegahannya",
+          "start": 18.982,
+          "end": 19.8454
+        }
+      ]
+    }
+  },
+  "sample": {
+    "key": "cb700ede2e1dbb5e07aec378564924014ebd9c6560a1dbdceb989fc7f3de749d",
+    "path": "voicebank/Anakteladan28-Narator-Pria-ID-Ardi-Master.mp3",
+    "sha256": "56261a806fd46f916dc27819408db205d5553c34004011cc8b5a2efa20fe4a6d",
+    "duration": 24.84
+  }
+}
