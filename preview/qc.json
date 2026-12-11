@@ -161,16 +161,16 @@
     {
       "scene": 7,
       "heading": "WUDHU, IKAMAH, SHALAT",
-      "artLuminanceStd": 39.29,
-      "artColorStd": 40.0,
+      "artLuminanceStd": 39.61,
+      "artColorStd": 40.32,
       "watermarkStd": 49.74,
       "captionBrightRatio": {
         "early": 0.0226,
         "middle": 0.04146,
         "late": 0.04441
       },
-      "artDiffEarlyMiddle": 28.584,
-      "artDiffMiddleLate": 4.727,
+      "artDiffEarlyMiddle": 28.753,
+      "artDiffMiddleLate": 5.236,
       "captions": {
         "early": [
           "Di tempat berikutnya,"
