@@ -1,10 +1,8 @@
 {
-  "status": "failed",
+  "status": "pass",
   "sceneCount": 9,
   "stillCount": 27,
-  "failures": [
-    "Scene 7 color variation too low (23.22)"
-  ],
+  "failures": [],
   "scenes": [
     {
       "scene": 1,
@@ -35,7 +33,7 @@
     {
       "scene": 2,
       "heading": "PERJALANAN DARI KHAIBAR",
-      "artLuminanceStd": 26.79,
+      "artLuminanceStd": 26.78,
       "artColorStd": 26.66,
       "watermarkStd": 50.99,
       "captionBrightRatio": {
@@ -43,8 +41,8 @@
         "middle": 0.02738,
         "late": 0.03337
       },
-      "artDiffEarlyMiddle": 9.796,
-      "artDiffMiddleLate": 10.593,
+      "artDiffEarlyMiddle": 9.815,
+      "artDiffMiddleLate": 10.608,
       "captions": {
         "early": [
           "Riwayat Abu Hurairah"
@@ -110,15 +108,15 @@
     {
       "scene": 5,
       "heading": "TERBANGUN TANPA MENYALAHKAN",
-      "artLuminanceStd": 36.57,
-      "artColorStd": 37.13,
+      "artLuminanceStd": 38.75,
+      "artColorStd": 38.9,
       "watermarkStd": 49.41,
       "captionBrightRatio": {
         "early": 0.03568,
         "middle": 0.03427,
         "late": 0.02763
       },
-      "artDiffEarlyMiddle": 9.191,
+      "artDiffEarlyMiddle": 10.956,
       "artDiffMiddleLate": 5.039,
       "captions": {
         "early": [
@@ -136,16 +134,16 @@
     {
       "scene": 6,
       "heading": "PINDAH, LALU BERTINDAK",
-      "artLuminanceStd": 33.77,
-      "artColorStd": 33.75,
+      "artLuminanceStd": 33.75,
+      "artColorStd": 33.72,
       "watermarkStd": 49.83,
       "captionBrightRatio": {
         "early": 0.04131,
         "middle": 0.04703,
         "late": 0.02124
       },
-      "artDiffEarlyMiddle": 9.567,
-      "artDiffMiddleLate": 14.16,
+      "artDiffEarlyMiddle": 9.298,
+      "artDiffMiddleLate": 14.077,
       "captions": {
         "early": [
           "Beliau memerintahkan",
@@ -163,16 +161,16 @@
     {
       "scene": 7,
       "heading": "WUDHU, IKAMAH, SHALAT",
-      "artLuminanceStd": 23.78,
-      "artColorStd": 23.22,
-      "watermarkStd": 50.32,
+      "artLuminanceStd": 39.29,
+      "artColorStd": 40.0,
+      "watermarkStd": 49.74,
       "captionBrightRatio": {
         "early": 0.0226,
-        "middle": 0.04153,
+        "middle": 0.04146,
         "late": 0.04441
       },
-      "artDiffEarlyMiddle": 19.997,
-      "artDiffMiddleLate": 21.98,
+      "artDiffEarlyMiddle": 28.584,
+      "artDiffMiddleLate": 4.727,
       "captions": {
         "early": [
           "Di tempat berikutnya,"
