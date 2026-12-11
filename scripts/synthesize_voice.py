@@ -369,7 +369,7 @@ async def main_async(force: bool = False) -> None:
             )
     finally:
         connector.close()
-        await connector.wait_closed()
+        await asyncio.sleep(0)
 
     cache["version"] = 1
     cache["profileId"] = profile["profileId"]
