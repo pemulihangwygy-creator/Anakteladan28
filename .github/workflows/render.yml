@@ -184,6 +184,12 @@ jobs:
             ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4
             ls -lh out/Anakteladan28_1080p60.mp4
           } >> out/assemble.log 2>&1
+          {
+            echo "--- audio ---"
+            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,bit_rate,sample_rate,channels -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
+            echo "--- loudness ---"
+            ffmpeg -hide_banner -nostats -i out/Anakteladan28_1080p60.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | tail -12
+          } >> out/assemble.log 2>&1
           tail -40 out/assemble.log
       - name: Publish diagnostics
         if: always()
@@ -208,13 +214,6 @@ jobs:
           ls -lh out/Anakteladan28_1080p60.mp4
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4)
           echo "final duration: $DUR"
-          {
-            echo "--- audio ---"
-            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,bit_rate,sample_rate,channels -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
-            echo "--- loudness ---"
-            ffmpeg -hide_banner -nostats -i out/Anakteladan28_1080p60.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | tail -12
-          } >> out/assemble.log 2>&1
-          tail -24 out/assemble.log
       - name: Publish master to branch
         run: |
           mkdir -p delivery
