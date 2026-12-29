@@ -1,6 +1,8 @@
 # Episode 001 — YouTube package (@Anakteladan28)
 
-**File:** `Anakteladan28_1080p60.mp4` — 1080×1920, 60 fps, 2:57, AAC 192 kbps, −14 LUFS
+**File:** `Anakteladan28_1080p60.mp4` — 1080×1920, 60 fps, H.264 High, AAC 48 kHz 256 kbps, faststart, −14 LUFS / ≤ −1.0 dBTP, 2:58
+
+**Visual method:** every frame is drawn in code (SVG geometry, gradients, procedural noise, masks, particles) — no generated or stock imagery anywhere in the build. `node tools/qa.mjs` fails the publish if any raster art appears.
 
 ---
 
@@ -64,3 +66,19 @@ Enam tanda, enam bidang ilmu. Mana yang paling membuatmu berhenti sejenak? Tulis
 - [ ] Comments: On (pin komentar di atas)
 - [ ] End screen: none (short, loop-friendly)
 - [ ] Watermark @Anakteladan28 sudah terbakar di safe zone atas
+
+---
+
+## Narration and mix
+
+Five stems: narration (high-pass 80 Hz, 7 kHz de-ess, 3:1 compression), ambience,
+foley, score, master. Ambience and score are carved −2.5 dB around 300 Hz–3.5 kHz
+and sidechained to the voice (6:1, 120 ms attack, 450 ms release), so the voice
+never fights the bed. Master: −14 LUFS integrated, ≤ −1.0 dBTP true peak.
+
+**Sound effects:** the cue sheet (`src/audio/sfx_manifest.json`) lists 9 ambience
+beds and 22 foley hits with exact frames and descriptions. No effect is
+synthesised — a slot with no recording is silent, and the build writes the list
+of empty slots to `out/sfx-missing.json`. Drop cleared 48 kHz/24-bit WAVs into
+`assets/sfx/` under the names in that file and the next render fills them in.
+Licences go in `assets/sfx/LICENSES.md`.
