@@ -84,67 +84,102 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Pines count={7} seed={3} y={SURFACE + 4} scale={0.9} color="#0C1512" spread={1080} />
       </Layer>
 
-      {/* ---- underground: crust, root, mantle ---------------------------- */}
+      {/* ---- underground: crust, mantle, and the root ---------------------- */}
       <Layer p={1}>
-        <div style={{ position: 'absolute', left: 0, right: 0, top: SURFACE, height: 90, background: '#3A2A1E' }} />
-        <Strata top={SURFACE + 6} height={230} color="#2E2118" tint="#FFE0B8" seed={4} lines={14} />
+        <div style={{ position: 'absolute', left: 0, right: 0, top: SURFACE, height: 96, background: '#3A2A1E' }} />
+        <Strata top={SURFACE + 6} height={250} color="#2E2118" tint="#FFE0B8" seed={4} lines={15} />
         <div
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
-            top: SURFACE + 230,
-            height: 1500,
-            background: 'linear-gradient(180deg, #4A2A18 0%, #5E3218 26%, #7A3E1C 52%, #5A2C15 78%, #3A1C0E 100%)',
+            top: SURFACE + 250,
+            height: 1700,
+            background: 'linear-gradient(180deg, #4A2A18 0%, #5C3117 24%, #6E3A1A 48%, #52290F 74%, #2A1408 100%)',
           }}
         />
-        <svg width={1080} height={2600} style={{ position: 'absolute', left: 0, top: SURFACE }} viewBox={`0 0 1080 2600`}>
+        {/* mottled mantle texture */}
+        <svg width={1080} height={2100} style={{ position: 'absolute', left: 0, top: SURFACE + 240 }} viewBox="0 0 1080 2100">
+          {Array.from({ length: 60 }, (_, i) => {
+            const x = (i * 173) % 1080;
+            const y = 40 + ((i * 211) % 1900);
+            const r = 40 + ((i * 37) % 130);
+            return (
+              <ellipse
+                key={`t-${i}`}
+                cx={x}
+                cy={y}
+                rx={r}
+                ry={r * (0.4 + ((i % 5) * 0.1))}
+                fill={i % 3 === 0 ? '#FFB070' : i % 3 === 1 ? '#2A1408' : '#8A4518'}
+                opacity={0.05 + (i % 4) * 0.012}
+                style={{ filter: 'blur(18px)' }}
+              />
+            );
+          })}
+          {/* deep cracks */}
+          {Array.from({ length: 14 }, (_, i) => {
+            const x0 = (i * 149) % 1080;
+            const wob = Math.sin(frame / 200 + i) * 8;
+            return (
+              <path
+                key={`c-${i}`}
+                d={`M ${x0} 0 Q ${x0 + 40 + wob} ${260 + i * 12} ${x0 - 20 + wob} ${520 + i * 16} Q ${x0 + 30} ${760 + i * 20} ${x0 + 10} ${1000}`}
+                stroke="#1A0C05"
+                strokeOpacity={0.22}
+                strokeWidth={2 + (i % 3)}
+                fill="none"
+              />
+            );
+          })}
+        </svg>
+
+        <svg width={1080} height={2100} style={{ position: 'absolute', left: 0, top: SURFACE }} viewBox="0 0 1080 2100">
           <defs>
-            <linearGradient id="rootGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2A1E16" />
-              <stop offset="55%" stopColor="#3A2417" />
-              <stop offset="100%" stopColor="#20130C" />
+            <linearGradient id="rootGrad" x1="0.2" y1="0" x2="0.85" y2="1">
+              <stop offset="0%" stopColor="#3C2A1E" />
+              <stop offset="40%" stopColor="#2E2018" />
+              <stop offset="100%" stopColor="#160D08" />
             </linearGradient>
             <clipPath id="rootClip">
-              <path d="M 214 0 Q 240 420 360 760 Q 470 1060 540 1160 Q 616 1050 726 750 Q 842 410 866 0 Z" />
+              <path d="M 208 0 Q 226 430 330 782 Q 430 1090 534 1214 Q 618 1078 726 764 Q 838 420 872 0 Z" />
             </clipPath>
           </defs>
-          {/* the root mass — a mirror of the peak above */}
-          <path
-            d="M 214 0 Q 240 420 360 760 Q 470 1060 540 1160 Q 616 1050 726 750 Q 842 410 866 0 Z"
-            fill="url(#rootGrad)"
-          />
+          {/* the root mass: mirror of the peak, with a rough edge */}
+          <path d="M 208 0 Q 226 430 330 782 Q 430 1090 534 1214 Q 618 1078 726 764 Q 838 420 872 0 Z" fill="url(#rootGrad)" />
           <g clipPath="url(#rootClip)">
-            {Array.from({ length: 13 }, (_, i) => (
+            {Array.from({ length: 17 }, (_, i) => (
               <path
                 key={i}
-                d={`M 180 ${60 + i * 88} Q 540 ${100 + i * 88} 900 ${40 + i * 84}`}
+                d={`M 160 ${40 + i * 76} Q 540 ${96 + i * 76} 920 ${20 + i * 74}`}
                 stroke="#FFE0B8"
-                strokeOpacity={0.05 + (i % 3) * 0.015}
+                strokeOpacity={0.04 + (i % 3) * 0.016}
                 strokeWidth={2 + (i % 4)}
                 fill="none"
               />
             ))}
+            {Array.from({ length: 24 }, (_, i) => (
+              <ellipse
+                key={`rt-${i}`}
+                cx={230 + ((i * 97) % 620)}
+                cy={80 + ((i * 151) % 1050)}
+                rx={30 + (i % 4) * 22}
+                ry={18 + (i % 3) * 14}
+                fill={i % 2 ? '#000000' : '#FFB070'}
+                opacity={0.06}
+                style={{ filter: 'blur(10px)' }}
+              />
+            ))}
           </g>
           {/* rim light down the flanks */}
-          <path d="M 214 0 Q 240 420 360 760 Q 470 1060 540 1160" stroke="#FFB870" strokeOpacity={0.4} strokeWidth={4} fill="none" />
-          <path d="M 866 0 Q 842 410 726 750 Q 616 1050 540 1160" stroke="#FFD2A0" strokeOpacity={0.22} strokeWidth={3} fill="none" />
-          {/* heat glow at depth */}
-          <ellipse cx={540} cy={1240} rx={420} ry={120} fill="#FF8A3C" opacity={0.1 + heat * 0.05} style={{ filter: 'blur(28px)' }} />
-          {/* mantle texture */}
-          {Array.from({ length: 10 }, (_, i) => (
-            <ellipse
-              key={`m-${i}`}
-              cx={120 + i * 106}
-              cy={1400 + (i % 4) * 210}
-              rx={120}
-              ry={40}
-              fill="#FFB070"
-              opacity={0.03}
-              style={{ filter: 'blur(14px)' }}
-            />
-          ))}
+          <path d="M 208 0 Q 226 430 330 782 Q 430 1090 534 1214" stroke="#FFB870" strokeOpacity={0.42} strokeWidth={5} fill="none" />
+          <path d="M 872 0 Q 838 420 726 764 Q 618 1078 534 1214" stroke="#FFD2A0" strokeOpacity={0.2} strokeWidth={3} fill="none" />
+          {/* contact shadow where the root meets the crust */}
+          <ellipse cx={540} cy={40} rx={340} ry={34} fill="#000" opacity={0.28} />
+          {/* heat at depth */}
+          <ellipse cx={540} cy={1290} rx={430} ry={130} fill="#FF8A3C" opacity={0.1 + heat * 0.05} style={{ filter: 'blur(30px)' }} />
         </svg>
+        <Dust count={26} seed={52} width={1080} height={1200} size={2.2} tint="#FFC98A" speed={0.3} opacity={0.4} />
       </Layer>
 
       {/* ---- foreground --------------------------------------------------- */}

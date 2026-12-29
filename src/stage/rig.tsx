@@ -58,7 +58,8 @@ export const Layer: React.FC<{
   style?: React.CSSProperties;
 }> = ({ p = 1, dof = 0, opacity = 1, blend, children, style }) => {
   const cam = useCam();
-  const scale = 1 + (cam.zoom - 1) * (0.55 + 0.45 * p);
+  // 1.14 overscan keeps the frame covered even when the camera pulls back
+  const scale = (1 + (cam.zoom - 1) * (0.55 + 0.45 * p)) * 1.14;
   const tx = -cam.px * p;
   const ty = -cam.py * p;
   return (

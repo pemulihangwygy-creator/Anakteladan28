@@ -2,7 +2,7 @@ import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { Stage, Layer, Plane, camPath, drift } from '../stage/rig';
 import { Dust, Shaft } from '../stage/atmosphere';
-import { HandMacro } from '../stage/scenery';
+import { HandMacro } from '../stage/figures';
 import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { clamp01, fbm, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
@@ -14,26 +14,23 @@ import type { SceneProps } from './types';
 export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
   const base = camPath(frame, [
-    { at: 0, px: -90, py: 40, zoom: 1.06, rot: 0.9 },
-    { at: D * 0.4, px: -20, py: -10, zoom: 1.14, rot: 0.2 },
-    { at: D * 0.75, px: 30, py: -30, zoom: 1.24, rot: -0.3 },
-    { at: D, px: 60, py: -70, zoom: 1.42, rot: -0.6 },
+    { at: 0, px: -70, py: 30, zoom: 0.98, rot: 0.8 },
+    { at: D * 0.4, px: -10, py: -10, zoom: 1.04, rot: 0.2 },
+    { at: D * 0.75, px: 26, py: -26, zoom: 1.1, rot: -0.3 },
+    { at: D, px: 44, py: -52, zoom: 1.18, rot: -0.5 },
   ]);
   const cam = drift(base, frame, 4.1, 3.5);
 
   // bokeh from the lamp behind the subject
   const bokeh = [
-    { x: 210, y: 300, r: 88, o: 0.22 },
-    { x: 760, y: 210, r: 130, o: 0.16 },
-    { x: 930, y: 520, r: 74, o: 0.13 },
-    { x: 120, y: 700, r: 110, o: 0.1 },
-    { x: 610, y: 430, r: 46, o: 0.18 },
+    { x: 190, y: 250, r: 56, o: 0.16 },
+    { x: 900, y: 300, r: 74, o: 0.12 },
+    { x: 972, y: 610, r: 44, o: 0.1 },
   ];
 
-  // a single bead of sweat sliding down the ridge crest
-  const beadP = clamp01((frame - D * 0.3) / (D * 0.6));
-  const beadY = 1180 + smooth(beadP) * 300;
-  const beadX = 512 + Math.sin(beadP * 5) * 16;
+  // a single bead of moisture swells on the pad, then lets go
+  const beadP = clamp01((frame - D * 0.34) / (D * 0.5));
+  const bead = smooth(beadP);
   const wet = 0.55 + 0.45 * Math.sin((frame / 70) * Math.PI * 2) * 0.4;
 
   return (
@@ -59,21 +56,8 @@ export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
       {/* ---- hero: the fingertip --------------------------------------- */}
       <Layer p={1}>
-        <HandMacro ridged={0.9} />
-        <Plane>
-          {/* wet sheen along the crest */}
-          <path
-            d="M 470 800 Q 520 764 582 800 Q 600 900 560 1010 Q 500 1080 452 1010 Q 432 890 470 800 Z"
-            fill="#FFD9B0"
-            opacity={0.05 * wet}
-          />
-          {/* the sliding bead */}
-          <g opacity={beadP > 0 ? 0.95 : 0}>
-            <ellipse cx={beadX} cy={beadY} rx={17} ry={21} fill="#E8C9A8" opacity={0.4} />
-            <ellipse cx={beadX} cy={beadY} rx={13} ry={16} fill="#FBE6CE" opacity={0.55} />
-            <ellipse cx={beadX - 4} cy={beadY - 6} rx={4.5} ry={5.5} fill="#FFF6E6" opacity={0.9} />
-          </g>
-        </Plane>
+        <HandMacro ridged={1} bead={bead > 0 ? Math.min(1, bead * 2.2) : 0} />
+
       </Layer>
 
       {/* ---- atmosphere between skin and lens -------------------------- */}

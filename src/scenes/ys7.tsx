@@ -2,126 +2,143 @@ import React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { Stage, Layer, Plane, camPath, drift } from '../stage/rig';
 import { Dust, Mist, Rain, SeaShimmer, Shaft } from '../stage/atmosphere';
-import { CloudBank, GrassTufts, Leaf, Ridge, WaterBody } from '../stage/scenery';
+import { CloudBank, GrassTufts, Leaf, Pines, Ridge } from '../stage/scenery';
+import { Waterfall } from '../stage/figures';
 import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { clamp01, noise, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
 /**
- * Shot 07 — the water cycle as weather: rain over the range, water gathering
- * into a river, the river meeting the sea, the sea lifting back into cloud.
- * The camera cranes up from the waterline to the storm.
+ * Shot 07 — the cycle, seen as weather on one hillside: rain on the ridge, a
+ * cascade over the rock lip, the pool widening into the sea, and the same water
+ * lifting back into the storm behind the sun.
  */
 export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
   const base = camPath(frame, [
-    { at: 0, px: 0, py: 300, zoom: 1.14, rot: 0.3 },
-    { at: D * 0.42, px: 0, py: 60, zoom: 1.05, rot: 0 },
-    { at: D * 0.78, px: -20, py: -150, zoom: 0.98, rot: -0.3 },
-    { at: D, px: -30, py: -260, zoom: 0.94, rot: -0.5 },
+    { at: 0, px: 0, py: 260, zoom: 1.1, rot: 0.2 },
+    { at: D * 0.45, px: 0, py: 40, zoom: 1.04, rot: 0 },
+    { at: D * 0.8, px: -16, py: -170, zoom: 0.99, rot: -0.25 },
+    { at: D, px: -24, py: -290, zoom: 0.96, rot: -0.4 },
   ]);
-  const cam = drift(base, frame, 7.1, 4);
+  const cam = drift(base, frame, 7.1, 3);
 
-  const rainOn = smooth(clamp01((frame - D * 0.08) / (D * 0.3)));
-  const sunBreak = smooth(clamp01((frame - D * 0.45) / (D * 0.4)));
-  const mist = 0.4 + 0.15 * Math.sin((frame / 140) * Math.PI * 2);
+  const rainOn = smooth(clamp01((frame - D * 0.06) / (D * 0.26)));
+  const sunBreak = smooth(clamp01((frame - D * 0.42) / (D * 0.4)));
+  const rise = 0.35 + 0.4 * smooth(clamp01((frame - D * 0.5) / (D * 0.5)));
 
   return (
     <Stage cam={cam} background="#0A1218">
-      {/* ---- sky and weather -------------------------------------------- */}
-      <Layer p={0.16} dof={2}>
+      {/* ---- sky --------------------------------------------------------- */}
+      <Layer p={0.14} dof={2.5} style={{ inset: -60 }}>
         <div
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(180deg, #1A2530 0%, #2C3B46 30%, #56646C 54%, #8C8578 70%, #B79C7C 82%, #0F1A20 92%, #0A1218 100%)',
+              'linear-gradient(180deg, #14202B 0%, #24333F 26%, #4A5A64 48%, #7E7E78 62%, #A98F72 74%, #26242A 88%, #0C141A 100%)',
           }}
         />
-        <CloudBank y={330} seed={4} tint="#6E7C86" scale={1.5} opacity={0.85} speed={0.7} count={9} />
-        <CloudBank y={210} seed={9} tint="#8A949C" scale={1.1} opacity={0.6} speed={1.1} count={7} />
-        {/* sun breaking through the back of the storm */}
+        <CloudBank y={300} seed={4} tint="#697981" scale={1.6} opacity={0.9} speed={0.6} count={9} />
+        <CloudBank y={180} seed={9} tint="#87929A" scale={1.2} opacity={0.55} speed={1} count={7} />
         <div
           style={{
             position: 'absolute',
-            left: 620,
-            top: 190,
-            width: 420,
-            height: 420,
+            left: 600,
+            top: 170,
+            width: 460,
+            height: 460,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, #FFE9C0 0%, #FFC987 26%, transparent 68%)',
-            opacity: 0.2 + sunBreak * 0.5,
-            filter: 'blur(18px)',
+            background: 'radial-gradient(circle, #FFEFCC 0%, #FFC987 24%, rgba(255,180,110,0.2) 52%, transparent 72%)',
+            opacity: 0.18 + sunBreak * 0.55,
+            filter: 'blur(16px)',
           }}
         />
-        <Shaft x={480} y={240} width={420} height={1300} angle={16} strength={0.1 + sunBreak * 0.12} seed={2} color="#FFE0B0" />
-        <Rain count={110} seed={13} speed={1.1} intensity={rainOn} area={[0, 120, 1200, 1250]} tilt={9} />
+        <Shaft x={470} y={200} width={400} height={1400} angle={15} strength={0.1 + sunBreak * 0.14} seed={2} color="#FFE0B0" />
+        <Rain count={120} seed={13} speed={1.1} intensity={rainOn} area={[0, 120, 1200, 1300]} tilt={8} />
       </Layer>
 
-      {/* ---- the range --------------------------------------------------- */}
-      <Layer p={0.44} dof={1.8}>
-        <Ridge seed={23} y={1000} amp={330} color="#2C3A42" peaks={2} jagged={0.8} opacity={0.92} />
-        <Ridge seed={11} y={1080} amp={250} color="#202C33" peaks={3} jagged={1.1} />
-        <Mist y={950} height={300} opacity={mist} tint="#D6DEE2" />
-        <Rain count={70} seed={27} speed={0.9} intensity={rainOn * 0.8} area={[0, 420, 1100, 700]} tilt={7} />
+      {/* ---- the ridge --------------------------------------------------- */}
+      <Layer p={0.42} dof={1.8}>
+        <Ridge seed={23} y={1010} amp={340} color="#2A3A42" peaks={2} jagged={0.8} opacity={0.95} />
+        <Ridge seed={11} y={1090} amp={260} color="#1E2B32" peaks={3} jagged={1.1} />
+        <Mist y={940} height={300} opacity={0.5} tint="#D2DCE0" />
+        <Rain count={70} seed={27} speed={0.9} intensity={rainOn * 0.85} area={[0, 420, 1100, 720]} tilt={6} />
       </Layer>
 
-      {/* ---- hero: river, falls, sea ------------------------------------- */}
+      {/* ---- hillside, lip, cascade, pool -------------------------------- */}
       <Layer p={1}>
-        {/* sea in the foreground valley */}
-        <WaterBody top={1440} height={480} from="#1E4A52" to="#0B2A32" />
-        <SeaShimmer top={1450} height={300} rows={12} opacity={0.35} />
-        {/* river snaking down from the ridge */}
+        {/* the slope the water runs down */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           <defs>
-            <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8FB6BE" />
-              <stop offset="60%" stopColor="#4E8590" />
-              <stop offset="100%" stopColor="#2A5C68" />
+            <linearGradient id="slope7" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2C3A38" />
+              <stop offset="34%" stopColor="#1E2C2C" />
+              <stop offset="72%" stopColor="#142020" />
+              <stop offset="100%" stopColor="#0A1416" />
+            </linearGradient>
+            <linearGradient id="sea7" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2A6570" />
+              <stop offset="45%" stopColor="#164049" />
+              <stop offset="100%" stopColor="#08222A" />
             </linearGradient>
           </defs>
-          <path d="M 470 1080 Q 380 1180 300 1260 Q 210 1350 300 1440 Q 420 1520 620 1440 L 700 1470 Q 480 1600 260 1470 Q 150 1370 250 1250 Q 360 1160 420 1070 Z" fill="url(#river)" opacity={0.9} />
-          {/* fall lip */}
-          <path d="M 470 1078 Q 520 1064 560 1080" stroke="#D8EEF2" strokeWidth={4} opacity={0.6} fill="none" />
-        </svg>
-        {/* spray where the fall lands */}
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }} opacity={0.7}>
+          {/* hillside mass */}
+          <path d="M -60 1160 Q 120 1080 300 1110 Q 470 1140 560 1196 L 560 1560 L -60 1560 Z" fill="url(#slope7)" />
+          {/* the rock lip the water pours over */}
+          <path d="M 520 1192 Q 566 1180 606 1204 L 622 1246 Q 566 1268 512 1248 Z" fill="#0D1618" />
+          <path d="M 520 1192 Q 566 1180 606 1204" stroke="#BFD8DC" strokeOpacity={0.28} strokeWidth={3} fill="none" />
+          {/* pool */}
+          <path d="M 300 1560 Q 470 1508 660 1544 Q 830 1576 900 1604 L 900 1720 L 300 1720 Z" fill="#1B4A52" />
+          {/* sea beyond */}
+          <path d="M -60 1660 Q 300 1620 700 1650 Q 940 1668 1120 1640 L 1120 1920 L -60 1920 Z" fill="url(#sea7)" />
+          {/* wet grass on the slope */}
           {Array.from({ length: 26 }, (_, i) => {
-            const seed = i * 1.77;
-            const p = ((frame / 46 + seed) % 1);
-            const x = 300 + Math.sin(seed * 5) * 90 + p * 40;
-            const y = 1440 - p * 90 - Math.abs(Math.sin(seed)) * 20;
-            return <circle key={i} cx={x} cy={y} r={1.6 + (i % 3)} fill="#E6F6F8" opacity={(1 - p) * 0.5} />;
+            const x = 40 + i * 20 + ((i * 37) % 14);
+            const y = 1150 + Math.sin(i) * 30 + (i % 5) * 12;
+            return <path key={i} d={`M ${x} ${y} q 3 -18 8 -26`} stroke="#1B302A" strokeWidth={2.4} fill="none" opacity={0.8} />;
           })}
         </svg>
-        {/* wet rocks at the waterline */}
+        <Waterfall x={566} lipY={1212} floorY={1570} width={130} spray={1.1} tint="#D9EEF2" />
+        {/* the stream draining the pool into the sea */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-          <path d="M 60 1470 Q 160 1420 240 1470 L 250 1520 L 40 1520 Z" fill="#16242A" />
-          <path d="M 760 1480 Q 860 1430 950 1486 L 980 1540 L 740 1540 Z" fill="#132026" />
+          <path d="M 620 1580 Q 700 1620 760 1700 L 800 1920 L 640 1920 Q 620 1760 600 1650 Z" fill="#2A6A74" opacity={0.75} />
+          <path d="M 618 1584 Q 692 1624 752 1704" stroke="#CFEFF4" strokeOpacity={0.3} strokeWidth={3} fill="none" />
+        </svg>
+        <SeaShimmer top={1660} height={240} rows={10} opacity={0.4} />
+        <Pines count={5} seed={3} y={1156} scale={0.7} color="#0B1614" spread={620} />
+      </Layer>
+
+      {/* ---- everything lifting back into cloud -------------------------- */}
+      <Layer p={1.25} dof={3}>
+        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }} opacity={0.55}>
+          {Array.from({ length: 22 }, (_, i) => {
+            const p = ((frame / 260 + i * 0.14) % 1);
+            const x = 120 + i * 42 + Math.sin(frame / 90 + i) * 26;
+            const y = 1600 - p * 1180;
+            const o = Math.sin(p * Math.PI) * (0.12 + 0.1 * Math.abs(noise(i + frame / 70, i)));
+            return <ellipse key={i} cx={x} cy={y} rx={16 + (i % 4) * 7} ry={9 + (i % 3) * 5} fill="#E8F6F8" opacity={o} style={{ filter: 'blur(6px)' }} />;
+          })}
         </svg>
       </Layer>
 
       {/* ---- foreground --------------------------------------------------- */}
-      <Layer p={1.55} dof={7}>
-        <Leaf x={90} y={1560} size={150} rot={-24} tint="#0E1F1A" droop={0.2} />
-        <Leaf x={980} y={1500} size={170} rot={200} tint="#0C1B17" droop={0.1} />
+      <Layer p={1.5} dof={7}>
+        <Leaf x={70} y={1500} size={150} rot={-28} tint="#0D1E19" droop={0.25} />
+        <Leaf x={1010} y={1440} size={170} rot={198} tint="#0B1A16" droop={0.12} />
         <GrassTufts y={1830} count={20} seed={12} color="#07110E" scale={1} sway={1.6} />
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           {Array.from({ length: 5 }, (_, i) => {
-            const y = 1620 + i * 22 + Math.sin(frame / 30 + i) * 3;
-            return (
-              <g key={i} opacity={0.7}>
-                <ellipse cx={140 + i * 8} cy={y} rx={6} ry={9} fill="#CFE8EE" opacity={0.5} />
-              </g>
-            );
+            const y = 1600 + i * 26 + Math.sin(frame / 34 + i) * 4;
+            return <ellipse key={i} cx={132 + i * 9} cy={y} rx={5} ry={8} fill="#CFE8EE" opacity={0.45} />;
           })}
         </svg>
-        <Dust count={24} seed={81} width={1080} height={800} size={2.4} tint="#E8F2F4" speed={0.5} top={500} opacity={0.6} />
-        <Rain count={40} seed={55} speed={1.5} intensity={rainOn * 0.5} area={[0, 1200, 1100, 700]} tilt={4} />
+        <Dust count={24} seed={81} width={1080} height={800} size={2.4} tint="#E8F2F4" speed={0.5} top={500} opacity={0.55} />
+        <Rain count={40} seed={55} speed={1.5} intensity={rainOn * 0.55} area={[0, 1200, 1100, 700]} tilt={4} />
       </Layer>
 
       <CaptionScrim />
-      <Vignette strength={0.62} />
+      <Vignette strength={0.6} />
       <Captions narration="y7" lead={lead} voFrames={vo} />
     </Stage>
   );

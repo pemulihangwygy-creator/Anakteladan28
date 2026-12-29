@@ -124,15 +124,20 @@ export const Captions: React.FC<{
   const timed = schedule(words, lead, lead + voFrames);
   const lines = groupLines(timed);
 
+  // one line at a time, so two lines never overlap during a hand-off
+  const activeIndex = lines.findIndex(
+    (line) => frame >= line[0].from - 3 && frame <= line[line.length - 1].to + 3,
+  );
+
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom, height: size * 2.8, pointerEvents: 'none' }}>
       {lines.map((line, i) => {
+        if (i !== activeIndex && !(activeIndex === -1 && i === lines.length - 1)) return null;
         const from = line[0].from;
         const to = line[line.length - 1].to;
-        if (frame < from - 6 || frame > to + 10) return null;
-        const enter = smooth(clamp01((frame - from + 4) / 8));
-        const exit = 1 - smooth(clamp01((frame - (to - 2)) / 8));
-        const opacity = Math.min(enter, exit === 0 ? enter : Math.max(exit, 0.0)) * (frame > to ? 1 : 1);
+        const enter = smooth(clamp01((frame - from + 3) / 6));
+        const exit = 1 - smooth(clamp01((frame - to + 1) / 5));
+        const opacity = Math.min(enter, Math.max(exit, 0));
         return (
           <div
             key={i}
@@ -143,8 +148,8 @@ export const Captions: React.FC<{
               display: 'flex',
               justifyContent: 'center',
               gap: size * 0.28,
-              opacity: frame > to + 4 ? 0 : Math.min(1, enter) * Math.min(1, Math.max(exit, 0) + (frame > to - 2 ? 0 : 1)),
-              transform: `translateY(${(1 - enter) * 14}px)`,
+              opacity,
+              transform: `translateY(${(1 - enter) * 10}px)`,
               fontFamily: SANS,
               fontSize: size,
               fontWeight: 800,
@@ -154,18 +159,16 @@ export const Captions: React.FC<{
             }}
           >
             {line.map((w, j) => {
-              const active = frame >= w.from && frame <= w.to + 1;
               const spoken = frame > w.to;
-              const pop = active ? 1 : 0;
+              const active = frame >= w.from && frame <= w.to + 1;
               return (
                 <span
                   key={j}
                   style={{
-                    color: active ? '#FFFFFF' : `rgba(255,255,255,${spoken ? 0.62 : 0.86})`,
-                    transform: `translateY(${-pop * 3}px) scale(${1 + pop * 0.035})`,
+                    color: active ? '#FFFFFF' : `rgba(255,255,255,${spoken ? 0.6 : 0.88})`,
+                    transform: `translateY(${active ? -2.5 : 0}px)`,
                     textShadow:
-                      '0 2px 10px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.85), 0 0 26px rgba(0,0,0,0.55)',
-                    transition: 'none',
+                      '0 2px 10px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9), 0 0 26px rgba(0,0,0,0.6)',
                   }}
                 >
                   {w.text}
