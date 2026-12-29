@@ -127,9 +127,24 @@ jobs:
             sudo apt-get install -y -qq ffmpeg
           fi
           ffmpeg -version | head -1
-      - run: npm run audio
-      - run: npm run mix
+      - name: Build and mix
+        run: |
+          set -eu
+          mkdir -p out
+          if ! (npm run audio && npm run mix) 2>&1 | tee out/audio.log; then
+            echo "audio build failed"
+            exit 1
+          fi
+      - name: Publish audio log
+        if: always()
+        run: |
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f out/audio.log || true
+          git commit -m "audio log ${{ github.run_id }}" || echo "no log"
+          git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: master-audio
           path: out/mix.m4a

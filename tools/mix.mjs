@@ -4,7 +4,12 @@
  * Mirrors the Studio playback exactly.
  */
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+
+const run = (bin, argv) => {
+  const r = spawnSync(bin, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  return `${r.stdout || ''}${r.stderr || ''}`;
+};
 
 const cues = JSON.parse(fs.readFileSync('src/audio/cues.json', 'utf8'));
 if (!cues.length) {
@@ -33,22 +38,17 @@ execFileSync(
 );
 
 // ---- measure ----------------------------------------------------------------
-const measured = execFileSync(
-  'ffmpeg',
-  ['-hide_banner', '-nostats', '-i', 'out/premix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-);
-let report = measured;
-try {
-  const probe = execFileSync(
-    'ffmpeg',
-    ['-hide_banner', '-nostats', '-i', 'out/premix.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-  );
-  report = probe;
-} catch (err) {
-  report = `${err.stdout || ''}${err.stderr || ''}`;
-}
+const report = run('ffmpeg', [
+  '-hide_banner',
+  '-nostats',
+  '-i',
+  'out/premix.wav',
+  '-af',
+  'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
+  '-f',
+  'null',
+  '-',
+]);
 const json = JSON.parse(report.slice(report.indexOf('{'), report.lastIndexOf('}') + 1));
 console.log('measured:', json.input_i, 'LUFS /', json.input_tp, 'dBTP');
 
@@ -67,19 +67,17 @@ execFileSync(
 );
 
 // ---- verify -----------------------------------------------------------------
-let check = '';
-try {
-  check = execFileSync(
-    'ffmpeg',
-    ['-hide_banner', '-nostats', '-i', 'out/mix.m4a', '-af', 'loudnorm=print_format=summary', '-f', 'null', '-'],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-  );
-} catch (err) {
-  check = `${err.stdout || ''}${err.stderr || ''}`;
-}
-console.log(
-  (check.match(/Input Integrated:[^\n]*/) || ['Input Integrated: ?'])[0],
-  '|',
-  (check.match(/Input True Peak:[^\n]*/) || ['Input True Peak: ?'])[0],
-);
+const check = run('ffmpeg', [
+  '-hide_banner',
+  '-nostats',
+  '-i',
+  'out/mix.m4a',
+  '-af',
+  'loudnorm=print_format=summary',
+  '-f',
+  'null',
+  '-',
+]);
+console.log((check.match(/Input Integrated:[^\n]*/) || ['Input Integrated: ?'])[0]);
+console.log((check.match(/Input True Peak:[^\n]*/) || ['Input True Peak: ?'])[0]);
 console.log('master audio ready: out/mix.m4a');
