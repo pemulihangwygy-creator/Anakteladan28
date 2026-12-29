@@ -129,7 +129,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
   const breath = Math.sin(frame / 42) * 2.6;
   const gesture = 0.35 + 0.65 * smooth(clamp01((frame - D * 0.18) / (D * 0.34)));
-  const pose = professorPose({ crown: [520, 806], height: 300, breath: breath * 0.4, gesture, facing: 1 });
+  const pose = professorPose({ crown: [566, 800], height: 306, breath: breath * 0.4, gesture, facing: 1 });
 
   return (
     <Stage cam={cam} background="#0A0705">
@@ -212,7 +212,10 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           {Array.from({ length: 7 }, (_, i) => (
             <path key={i} d={`M ${-60 + i * 170} 1490 L ${-220 + i * 220} 1980`} stroke="#0A0604" strokeWidth={2.4} opacity={0.6} />
           ))}
-          <ellipse cx={430} cy={1620} rx={330} ry={120} fill="#FFB877" opacity={0.09} filter="url(#bloomSoft)" />
+          <path d={curve([[300, 1470], [780, 1470], [980, 1980], [90, 1980]], true)} fill="#1E150C" opacity={0.85} />
+          <path d={curve([[300, 1470], [780, 1470], [980, 1980], [90, 1980]], true)} fill="none" stroke="#6A4A28" strokeWidth={3} opacity={0.35} />
+          <ellipse cx={520} cy={1600} rx={360} ry={140} fill="#FFB877" opacity={0.12} filter="url(#bloomSoft)" />
+          <ellipse cx={520} cy={1560} rx={190} ry={60} fill="#FFD9A8" opacity={0.08} filter="url(#soft)" />
         </svg>
       </Layer>
 
@@ -264,12 +267,17 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
       {/* --- the row we are standing behind -------------------------------- */}
       <Layer p={1.55} dof={7}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-          <Audience
-            rows={[
-              { y: 1500, scale: 1.15, count: 5, seed: 71, haze: 0.02 },
-              { y: 1740, scale: 1.5, count: 4, seed: 83, haze: 0 },
-            ]}
-          />
+          <g opacity={0.92}>
+            <Audience
+              rows={[
+                { y: 1500, scale: 1.15, count: 5, seed: 71, haze: 0.02 },
+                { y: 1740, scale: 1.5, count: 4, seed: 83, haze: 0 },
+              ]}
+              tint="#080604"
+            />
+            <rect width={1080} height={1920} fill="#0A0705" opacity={0.62} />
+            <rect x={0} y={0} width={1080} height={900} fill="#FFB877" opacity={0.05} />
+          </g>
         </svg>
       </Layer>
 
