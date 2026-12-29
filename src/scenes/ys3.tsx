@@ -67,7 +67,10 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
     const a: [number, number] = [520 + Math.sin(seed * 3.7) * 340, 380 + Math.cos(seed * 2.9) * 210];
     const b: [number, number] = [120 + ((i * 197) % 900), 1980 + (i % 5) * 26];
     const lift = 300 + (i % 6) * 80;
-    return { pos: arc(p, a, b, lift), tail: arc(Math.max(0, p - 0.055), a, b, lift), p, r: 1.4 + ((i * 7) % 5) * 0.8, hot: i % 4 === 0 };
+    const trailPts = Array.from({ length: 5 }, (_, k) => arc(Math.max(0, p - 0.012 * (5 - k)), a, b, lift))
+      .map((pt2) => `${pt2.x.toFixed(1)},${pt2.y.toFixed(1)}`)
+      .join(' ');
+    return { pos: arc(p, a, b, lift), trailPts, p, r: 1.4 + ((i * 7) % 5) * 0.8, hot: i % 4 === 0 };
   });
 
   return (
@@ -135,18 +138,19 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="100%" stopColor="#200802" stopOpacity="0.34" />
             </radialGradient>
             <clipPath id="disc3">
-              <ellipse cx={540} cy={CY} rx={236} ry={200} />
+              <ellipse cx={540} cy={CY} rx={210} ry={178} />
             </clipPath>
           </defs>
 
-          {/* photosphere */}
-          <ellipse cx={540} cy={CY} rx={262} ry={224} fill="url(#photosphere)" opacity={0.92} />
+          {/* photosphere: three nested soft gradients, no visible edge */}
+          <ellipse cx={540} cy={CY} rx={330} ry={286} fill="#FFB86A" opacity={0.16} style={{ filter: 'blur(26px)' }} />
+          <ellipse cx={540} cy={CY} rx={268} ry={230} fill="#FFD79A" opacity={0.3} style={{ filter: 'blur(18px)' }} />
+          <ellipse cx={540} cy={CY} rx={224} ry={192} fill="url(#photosphere)" opacity={0.9} />
           <g clipPath="url(#disc3)">
             {cells.map((c, i) => (
-              <ellipse key={i} cx={c.x} cy={c.y} rx={c.rx} ry={c.ry} fill={i % 3 === 0 ? '#FFF4D8' : '#FFC172'} opacity={c.o * 2.4} style={{ filter: 'blur(5px)' }} />
+              <ellipse key={i} cx={c.x} cy={c.y} rx={c.rx} ry={c.ry} fill={i % 3 === 0 ? '#FFF4D8' : '#FFBE6E'} opacity={c.o * 2.6} style={{ filter: 'blur(7px)' }} />
             ))}
-            {/* limb darkening */}
-            <ellipse cx={540} cy={CY} rx={236} ry={200} fill="url(#limbdark)" />
+            <ellipse cx={540} cy={CY} rx={214} ry={182} fill="url(#limbdark)" opacity={0.5} />
           </g>
 
           {/* prominence loops */}
@@ -197,7 +201,15 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }}>
           {embers.map((e, i) => (
             <g key={i} opacity={e.p > 0 ? 0.4 + 0.6 * (1 - e.p) : 0}>
-              <line x1={e.tail.x} y1={e.tail.y} x2={e.pos.x} y2={e.pos.y} stroke={e.hot ? '#FFEAC8' : '#FF9C4E'} strokeWidth={e.r * 1.2} strokeOpacity={0.55} strokeLinecap="round" />
+              <polyline
+                points={e.trailPts}
+                stroke={e.hot ? '#FFEAC8' : '#FF9C4E'}
+                strokeWidth={e.r * 1.1}
+                strokeOpacity={0.5}
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
               <circle cx={e.pos.x} cy={e.pos.y} r={e.r * 5} fill="#FFB05C" opacity={0.12} />
               <circle cx={e.pos.x} cy={e.pos.y} r={e.r} fill={e.hot ? '#FFF6E4' : '#FFC178'} />
             </g>
