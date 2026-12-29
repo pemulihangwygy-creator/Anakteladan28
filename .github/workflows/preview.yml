@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   stills:
-    if: ${{ !contains(inputs.frames, 'mixdebug') }}
+    if: ${{ !contains(inputs.frames, 'mixdebug') && !contains(inputs.frames, 'assemble') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -81,3 +81,74 @@ jobs:
           git commit -m "qc: mix debug ${GITHUB_RUN_ID}" || echo "nothing to commit"
           git pull --rebase -q origin ${GITHUB_REF_NAME} || true
           git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
+
+  assemble:
+    if: ${{ contains(inputs.frames, 'assemble') }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - run: npm ci --no-audit --no-fund
+      - run: npm run vo
+      - run: npm run audio
+      - name: Master audio
+        run: |
+          npm run mix
+          ls -lh out/mix.m4a
+      - name: Fetch rendered chunks
+        run: |
+          gh run download "${{ inputs.scale }}" -R "$GITHUB_REPOSITORY" -D artifacts || gh run download "${{ inputs.scale }}"
+          find artifacts -name '*.mp4' | sort
+      - name: Concatenate and mux
+        run: |
+          set -euo pipefail
+          rm -f filelist.txt
+          i=0
+          while [ $i -lt 40 ]; do
+            f="artifacts/chunk-$i/chunk-$i.mp4"
+            if [ -f "$f" ]; then echo "file '$(pwd)/$f'" >> filelist.txt; fi
+            i=$((i+1))
+          done
+          cat filelist.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4
+          ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i out/mix.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart \
+            out/Anakteladan28_1080p60.mp4
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
+      - name: Size guard
+        run: |
+          set -euo pipefail
+          BYTES=$(stat -c%s out/Anakteladan28_1080p60.mp4)
+          echo "master bytes: $BYTES"
+          if [ "$BYTES" -gt 96000000 ]; then
+            ffmpeg -y -hide_banner -loglevel error -i out/Anakteladan28_1080p60.mp4 \
+              -c:v libx264 -crf 24 -preset veryfast -pix_fmt yuv420p -c:a copy \
+              -movflags +faststart out/small.mp4
+            mv out/small.mp4 out/Anakteladan28_1080p60.mp4
+          fi
+          ls -lh out/Anakteladan28_1080p60.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4
+      - name: Publish master to branch
+        run: |
+          mkdir -p delivery
+          cp out/Anakteladan28_1080p60.mp4 delivery/
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f delivery
+          git commit -m "delivery: master render ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          git pull --rebase -q origin ${GITHUB_REF_NAME} || true
+          git push origin HEAD:${GITHUB_REF_NAME}
