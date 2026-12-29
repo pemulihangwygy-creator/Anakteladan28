@@ -1,0 +1,36 @@
+
+> anakteladan28-studio@1.0.0 audio
+> node tools/score.mjs && node tools/audio.mjs
+
+
+  out/score.mjs  2.3kb
+
+⚡ Done in 2ms
+music bed: 179.17s, 50 bars @ 66bpm
+plan: 9 ambience beds, 22 foley hits
+recordings present: 8/31 slots
+missing recordings:
+  assets/sfx/amb_hall.wav
+  assets/sfx/fx_room-shift.wav
+  assets/sfx/fx_paper-turn.wav
+  assets/sfx/fx_focus-motor.wav
+  assets/sfx/fx_badge-click.wav
+  assets/sfx/fx_ember-hiss.wav
+  assets/sfx/fx_sub-thud.wav
+  assets/sfx/fx_stone-rumble.wav
+  assets/sfx/fx_water-muffle.wav
+  assets/sfx/fx_bubble-run.wav
+  assets/sfx/fx_cloth-move.wav
+  assets/sfx/fx_rain-surge.wav
+  assets/sfx/fx_stream.wav
+  assets/sfx/fx_card-slide.wav
+  …
+
+> anakteladan28-studio@1.0.0 mix
+> node tools/mix.mjs
+
+measured: -27.48 LUFS / -5.63 dBTP
+Input Integrated:    -14.4 LUFS
+Input True Peak:      -1.0 dBTP
+slots left silent (no recording in assets/sfx): 31
+master audio ready: out/mix.m4a
