@@ -120,23 +120,25 @@ export const Figure: React.FC<{
   const shoulderMid = lerp(p.shoulderL, p.shoulderR, 0.5);
   const hipMid = lerp(p.hipL, p.hipR, 0.5);
   const torsoH = Math.hypot(shoulderMid[0] - hipMid[0], shoulderMid[1] - hipMid[1]);
-  const headR = torsoH * 0.26;
-  const shoulderW = Math.hypot(p.shoulderR[0] - p.shoulderL[0], p.shoulderR[1] - p.shoulderL[1]) / 2;
+  // the shoulder span is the ruler for every other proportion
+  const span = Math.hypot(p.shoulderR[0] - p.shoulderL[0], p.shoulderR[1] - p.shoulderL[1]);
+  const headR = span * 0.37;
+  const shoulderW = span / 2;
 
   const torso = curve(
     [
-      [p.shoulderL[0] - shoulderW * 0.16, p.shoulderL[1] + torsoH * 0.02],
-      [shoulderMid[0] - shoulderW * 0.9, shoulderMid[1] + torsoH * 0.28],
-      [p.waist[0] - torsoH * 0.18, p.waist[1] - torsoH * 0.04],
-      [hipMid[0] - torsoH * 0.2, hipMid[1] + torsoH * 0.12],
-      [hipMid[0] - torsoH * 0.16, hipMid[1] + torsoH * 0.3],
-      [hipMid[0] + torsoH * 0.16, hipMid[1] + torsoH * 0.3],
-      [hipMid[0] + torsoH * 0.2, hipMid[1] + torsoH * 0.1],
-      [p.waist[0] + torsoH * 0.19, p.waist[1] - torsoH * 0.06],
-      [shoulderMid[0] + shoulderW * 0.92, shoulderMid[1] + torsoH * 0.26],
-      [p.shoulderR[0] + shoulderW * 0.16, p.shoulderR[1] + torsoH * 0.02],
-      [p.neck[0] + headR * 0.42, p.neck[1] - headR * 0.1],
-      [p.neck[0] - headR * 0.42, p.neck[1] - headR * 0.1],
+      [p.shoulderL[0] - span * 0.1, p.shoulderL[1] + torsoH * 0.04],
+      [shoulderMid[0] - span * 0.46, shoulderMid[1] + torsoH * 0.26],
+      [p.waist[0] - span * 0.37, p.waist[1] - torsoH * 0.02],
+      [hipMid[0] - span * 0.43, hipMid[1] + torsoH * 0.14],
+      [hipMid[0] - span * 0.4, hipMid[1] + torsoH * 0.36],
+      [hipMid[0] + span * 0.4, hipMid[1] + torsoH * 0.36],
+      [hipMid[0] + span * 0.43, hipMid[1] + torsoH * 0.12],
+      [p.waist[0] + span * 0.38, p.waist[1] - torsoH * 0.04],
+      [shoulderMid[0] + span * 0.48, shoulderMid[1] + torsoH * 0.24],
+      [p.shoulderR[0] + span * 0.1, p.shoulderR[1] + torsoH * 0.04],
+      [p.neck[0] + headR * 0.5, p.neck[1] - headR * 0.06],
+      [p.neck[0] - headR * 0.5, p.neck[1] - headR * 0.06],
     ],
     true,
   );
@@ -167,19 +169,23 @@ export const Figure: React.FC<{
 
   const folds = useMemo(() => {
     const out: { d: string; dark: boolean }[] = [];
-    for (let i = 0; i < 6; i += 1) {
-      const t = 0.2 + i * 0.13;
-      const a = lerp([p.shoulderL[0] + 6, p.shoulderL[1] + torsoH * 0.1], [p.hipL[0] + 8, p.hipL[1]], t);
-      const dir = rimSide;
+    for (let i = 0; i < 3; i += 1) {
+      const t = 0.52 + i * 0.16;
+      const a = lerp([p.waist[0] - span * 0.3, p.waist[1]], [p.hipL[0] - span * 0.05, p.hipL[1]], t - 0.4);
       out.push({
-        d: `M ${a[0]} ${a[1]} C ${a[0] + dir * torsoH * 0.09} ${a[1] + torsoH * 0.07}, ${a[0] + dir * torsoH * 0.2} ${a[1] + torsoH * 0.05}, ${a[0] + dir * torsoH * 0.34} ${a[1] - torsoH * 0.02}`,
+        d: `M ${a[0]} ${a[1]} C ${a[0] + span * 0.16} ${a[1] + torsoH * 0.1}, ${a[0] + span * 0.34} ${a[1] + torsoH * 0.12}, ${a[0] + span * 0.5} ${a[1] + torsoH * 0.04}`,
         dark: i % 2 === 0,
       });
     }
+    // a shoulder crease where the sleeve meets the body
+    out.push({
+      d: `M ${p.shoulderR[0] - span * 0.04} ${p.shoulderR[1] + span * 0.06} C ${p.shoulderR[0] + span * 0.1} ${p.shoulderR[1] + span * 0.14}, ${p.shoulderR[0] + span * 0.18} ${p.shoulderR[1] + span * 0.24}, ${p.shoulderR[0] + span * 0.2} ${p.shoulderR[1] + span * 0.36}`,
+      dark: true,
+    });
     return out;
-  }, [p, torsoH, rimSide]);
+  }, [p, torsoH, span, rimSide]);
 
-  const handSize = torsoH * 0.15;
+  const handSize = span * 0.62;
 
   return (
     <g>
@@ -217,26 +223,26 @@ export const Figure: React.FC<{
         </clipPath>
       </defs>
 
-      {groundY ? <ellipse cx={hipMid[0]} cy={groundY} rx={torsoH * 0.52} ry={torsoH * 0.09} fill="#05060A" opacity={0.55} filter="url(#soft)" /> : null}
+      {groundY ? <ellipse cx={hipMid[0]} cy={groundY} rx={span * 0.9} ry={span * 0.16} fill="#05060A" opacity={0.55} filter="url(#soft)" /> : null}
 
       {/* far arm */}
-      <path d={limb(p.shoulderL, p.elbowL, torsoH * 0.125, torsoH * 0.096, -torsoH * 0.02)} fill={shade(suit, -0.5)} />
-      <path d={limb(p.elbowL, p.wristL, torsoH * 0.096, torsoH * 0.072)} fill={shade(suit, -0.44)} />
+      <path d={limb(p.shoulderL, p.elbowL, span * 0.21, span * 0.16, -span * 0.03)} fill={shade(suit, -0.5)} />
+      <path d={limb(p.elbowL, p.wristL, span * 0.16, span * 0.125)} fill={shade(suit, -0.44)} />
       <path d={handShape(p.wristL, Math.PI * 0.55, handSize * 0.9, 'rest')} fill={shade(skin, -0.35)} />
 
       {/* legs */}
-      <path d={limb(p.hipL, p.kneeL, torsoH * 0.145, torsoH * 0.1)} fill={shade(suit, -0.52)} />
-      <path d={limb(p.kneeL, p.ankleL, torsoH * 0.1, torsoH * 0.07)} fill={shade(suit, -0.5)} />
-      <path d={limb(p.hipR, p.kneeR, torsoH * 0.155, torsoH * 0.108)} fill={`url(#trouser${uid})`} />
-      <path d={limb(p.kneeR, p.ankleR, torsoH * 0.108, torsoH * 0.074)} fill={`url(#trouser${uid})`} />
-      <path d={shoeShape(p.ankleL, 1, torsoH * 0.13)} fill={shade(suit, -0.66)} />
-      <path d={shoeShape(p.ankleR, 1, torsoH * 0.14)} fill={shade(suit, -0.56)} />
+      <path d={limb(p.hipL, p.kneeL, span * 0.24, span * 0.17)} fill={shade(suit, -0.52)} />
+      <path d={limb(p.kneeL, p.ankleL, span * 0.17, span * 0.12)} fill={shade(suit, -0.5)} />
+      <path d={limb(p.hipR, p.kneeR, span * 0.25, span * 0.18)} fill={`url(#trouser${uid})`} />
+      <path d={limb(p.kneeR, p.ankleR, span * 0.18, span * 0.125)} fill={`url(#trouser${uid})`} />
+      <path d={shoeShape(p.ankleL, 1, span * 0.19)} fill={shade(suit, -0.66)} />
+      <path d={shoeShape(p.ankleR, 1, span * 0.2)} fill={shade(suit, -0.56)} />
 
       {/* torso */}
       <path d={torso} fill={`url(#coat${uid})`} />
       <g clipPath={`url(#coatClip${uid})`}>
         {folds.map((f, i) => (
-          <path key={i} d={f.d} stroke={f.dark ? 'rgba(0,0,0,0.3)' : 'rgba(255,244,224,0.1)'} strokeWidth={torsoH * (f.dark ? 0.018 : 0.012)} fill="none" strokeLinecap="round" />
+          <path key={i} d={f.d} stroke={f.dark ? 'rgba(0,0,0,0.3)' : 'rgba(255,244,224,0.1)'} strokeWidth={span * (f.dark ? 0.03 : 0.02)} fill="none" strokeLinecap="round" />
         ))}
         {/* shirt and collar */}
         <path
@@ -258,7 +264,7 @@ export const Figure: React.FC<{
               [p.neck[0] + 2, p.neck[1] + torsoH * 0.18],
               [p.neck[0] + 1, p.neck[1] + torsoH * 0.34],
             ],
-            [torsoH * 0.022, torsoH * 0.028, torsoH * 0.018],
+            [span * 0.035, span * 0.045, span * 0.028],
           )}
           fill={shade(suit, 0.46)}
           opacity={0.9}
@@ -267,21 +273,21 @@ export const Figure: React.FC<{
         <path
           d={`M ${p.neck[0] - headR * 0.36} ${p.neck[1] + 2} C ${p.neck[0] - headR * 0.62} ${p.neck[1] + torsoH * 0.2}, ${p.neck[0] - headR * 0.36} ${p.neck[1] + torsoH * 0.34}, ${p.neck[0] - headR * 0.1} ${p.neck[1] + torsoH * 0.46}`}
           stroke="rgba(0,0,0,0.34)"
-          strokeWidth={torsoH * 0.017}
+          strokeWidth={span * 0.028}
           fill="none"
         />
         <path
           d={`M ${p.neck[0] + headR * 0.36} ${p.neck[1] + 2} C ${p.neck[0] + headR * 0.64} ${p.neck[1] + torsoH * 0.2}, ${p.neck[0] + headR * 0.4} ${p.neck[1] + torsoH * 0.34}, ${p.neck[0] + headR * 0.12} ${p.neck[1] + torsoH * 0.46}`}
           stroke="rgba(255,246,226,0.2)"
-          strokeWidth={torsoH * 0.013}
+          strokeWidth={span * 0.022}
           fill="none"
         />
         {/* core shadow along the unlit flank */}
         <rect
-          x={rimSide > 0 ? p.waist[0] - torsoH * 0.34 : p.waist[0] + torsoH * 0.06}
+          x={rimSide > 0 ? p.waist[0] - span * 0.66 : p.waist[0] + span * 0.1}
           y={p.shoulderL[1]}
-          width={torsoH * 0.3}
-          height={torsoH * 1.1}
+          width={span * 0.5}
+          height={torsoH * 1.15}
           fill="#000"
           opacity={0.24}
           filter="url(#soft)"
@@ -360,9 +366,9 @@ export const Figure: React.FC<{
       ) : null}
 
       {/* near arm */}
-      <path d={limb(p.shoulderR, p.elbowR, torsoH * 0.13, torsoH * 0.1, torsoH * 0.024)} fill={`url(#sleeve${uid})`} />
-      <path d={limb(p.elbowR, p.wristR, torsoH * 0.1, torsoH * 0.076, -torsoH * 0.016)} fill={`url(#sleeve${uid})`} />
-      <path d={ribbon([p.wristR, lerp(p.wristR, p.elbowR, 0.14)], [torsoH * 0.055, torsoH * 0.066])} fill={shirt} opacity={0.95} />
+      <path d={limb(p.shoulderR, p.elbowR, span * 0.22, span * 0.17, span * 0.04)} fill={`url(#sleeve${uid})`} />
+      <path d={limb(p.elbowR, p.wristR, span * 0.17, span * 0.126, -torsoH * 0.016)} fill={`url(#sleeve${uid})`} />
+      <path d={ribbon([p.wristR, lerp(p.wristR, p.elbowR, 0.14)], [span * 0.1, span * 0.115])} fill={shirt} opacity={0.95} />
       <path
         d={handShape(
           p.wristR,
@@ -374,12 +380,12 @@ export const Figure: React.FC<{
       />
 
       {/* rim light */}
-      <g fill="none" stroke={`url(#rimG${uid})`} strokeWidth={Math.max(1.8, torsoH * 0.016)} strokeLinejoin="round">
+      <g fill="none" stroke={`url(#rimG${uid})`} strokeWidth={Math.max(1.8, span * 0.022)} strokeLinejoin="round">
         <path d={torso} />
         <path d={skull} />
         <path d={limb(p.shoulderR, p.elbowR, torsoH * 0.13, torsoH * 0.1, torsoH * 0.024)} />
-        <path d={limb(p.elbowR, p.wristR, torsoH * 0.1, torsoH * 0.076, -torsoH * 0.016)} />
-        <path d={limb(p.hipR, p.kneeR, torsoH * 0.155, torsoH * 0.108)} />
+        <path d={limb(p.elbowR, p.wristR, span * 0.17, span * 0.126, -torsoH * 0.016)} />
+        <path d={limb(p.hipR, p.kneeR, span * 0.25, span * 0.18)} />
       </g>
     </g>
   );
