@@ -16,6 +16,9 @@ env:
   REMOTION_TELEMETRY_DISABLED: '1'
   CI: '1'
 
+permissions:
+  contents: write
+
 jobs:
   stills:
     runs-on: ubuntu-latest
@@ -31,6 +34,7 @@ jobs:
       - run: npx remotion browser ensure
       - name: Render stills
         run: |
+          rm -rf out/review qc
           mkdir -p out/review
           IFS=',' read -ra LIST <<< "${{ inputs.frames }}"
           for f in "${LIST[@]}"; do
@@ -38,6 +42,15 @@ jobs:
             npx remotion still src/index.ts Anakteladan28 "out/review/frame-$f.png" --frame="$f" --scale=${{ inputs.scale }} --gl=swangle
           done
           ls -la out/review
+      - name: Publish frames to branch
+        run: |
+          mkdir -p qc
+          cp out/review/*.png qc/
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f qc
+          git commit -m "qc: review frames ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          git push origin HEAD:${GITHUB_REF_NAME}
       - uses: actions/upload-artifact@v4
         with:
           name: stills

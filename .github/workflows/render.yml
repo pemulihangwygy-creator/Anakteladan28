@@ -9,12 +9,15 @@ on:
         required: false
       crf:
         description: x264 quality (lower is better)
-        default: '17'
+        default: '21'
         required: false
 
 concurrency:
   group: render-${{ github.ref }}
   cancel-in-progress: false
+
+permissions:
+  contents: write
 
 env:
   REMOTION_TELEMETRY_DISABLED: '1'
@@ -135,10 +138,30 @@ jobs:
             -show_entries stream=nb_read_frames,width,height,r_frame_rate \
             -show_entries format=duration -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
           echo "expected frames: ${{ needs.prep.outputs.total }} (${{ needs.prep.outputs.seconds }} s)"
-      - run: |
+      - name: Size guard
+        run: |
+          set -euo pipefail
+          BYTES=$(stat -c%s out/Anakteladan28_1080p60.mp4)
+          echo "master bytes: $BYTES"
+          if [ "$BYTES" -gt 96000000 ]; then
+            echo "re-encoding for a safe in-repo handoff"
+            ffmpeg -y -hide_banner -loglevel error -i out/Anakteladan28_1080p60.mp4 \
+              -c:v libx264 -crf 24 -preset veryfast -pix_fmt yuv420p -c:a copy \
+              -movflags +faststart out/small.mp4
+            mv out/small.mp4 out/Anakteladan28_1080p60.mp4
+          fi
           ls -lh out/Anakteladan28_1080p60.mp4
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4)
           echo "final duration: $DUR"
+      - name: Publish master to branch
+        run: |
+          mkdir -p delivery
+          cp out/Anakteladan28_1080p60.mp4 delivery/
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f delivery
+          git commit -m "delivery: master render ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          git push origin HEAD:${GITHUB_REF_NAME}
       - uses: actions/upload-artifact@v4
         with:
           name: final-video
