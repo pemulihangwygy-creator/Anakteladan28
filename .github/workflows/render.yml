@@ -11,6 +11,10 @@ on:
         description: x264 quality (lower is better)
         default: '21'
         required: false
+      assemble_run_id:
+        description: Assemble only — reuse chunk artifacts from this render run
+        default: ''
+        required: false
 
 concurrency:
   group: render-${{ github.ref }}
@@ -25,6 +29,7 @@ env:
 
 jobs:
   prep:
+    if: inputs.assemble_run_id == ''
     runs-on: ubuntu-latest
     outputs:
       total: ${{ steps.plan.outputs.total }}
@@ -62,6 +67,7 @@ jobs:
 
   chunk:
     needs: prep
+    if: inputs.assemble_run_id == ''
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -96,6 +102,7 @@ jobs:
 
   audio:
     needs: prep
+    if: inputs.assemble_run_id == ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -122,6 +129,7 @@ jobs:
 
   assemble:
     needs: [prep, chunk, audio]
+    if: always() && (inputs.assemble_run_id != '' || needs.chunk.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -135,13 +143,24 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+          pattern: chunk-*
+          run-id: ${{ inputs.assemble_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: master-audio
+          path: artifacts/master-audio
+          run-id: ${{ inputs.assemble_run_id || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Concatenate and mux
         run: |
           set -eu
           ls -R artifacts | head -40 || true
           rm -f filelist.txt
-          for f in $(ls -d artifacts/chunk-* | sort -t- -k2 -n); do
-            echo "file '$(pwd)/$f/chunk-$(basename $f | sed 's/chunk-//').mp4'" >> filelist.txt
+          for i in $(seq 0 $(( ${{ inputs.chunks }} - 1 ))); do
+            f="artifacts/chunk-$i/chunk-$i.mp4"
+            if [ ! -f "$f" ]; then echo "missing $f"; exit 1; fi
+            echo "file '$PWD/$f'" >> filelist.txt
           done
           cat filelist.txt
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4
