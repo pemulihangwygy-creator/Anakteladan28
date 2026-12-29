@@ -90,7 +90,15 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
             </g>
           ) : null}
           {/* the flash that carries the cut */}
-          <circle cx={540} cy={880} r={140 + 900 * blast} fill="#FFF6E2" opacity={Math.max(0, 0.55 - blast * 1.6) * (frame > boom - 4 ? 1 : 0)} filter="url(#bloomSoft)" />
+          <defs>
+            <radialGradient id="flashG">
+              <stop offset="0%" stopColor="#FFFDF4" stopOpacity={1} />
+              <stop offset="38%" stopColor="#FFF0CE" stopOpacity={0.72} />
+              <stop offset="72%" stopColor="#FFD2A0" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="#FFB877" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <circle cx={540} cy={880} r={180 + 980 * blast} fill="url(#flashG)" opacity={Math.max(0, 0.92 - blast * 1.9) * (frame > boom - 4 ? 1 : 0)} />
         </svg>
       </Layer>
 
@@ -115,10 +123,9 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <path
             d={curve([[-120, 1840], [240, 1682], [700, 1662], [1200, 1760]], false)}
             stroke="#C6E4F2"
-            strokeWidth={14}
+            strokeWidth={20}
             fill="none"
-            opacity={0.12}
-            filter="url(#soft)"
+            opacity={0.07}
           />
           {meteors.map((m, i) => {
             const t = clamp01((frame - boom - m.delay * 3) / m.dur);

@@ -8,11 +8,30 @@ import { seeded } from '../motion';
 /* ------------------------------------------------------------------------- */
 
 /**
- * A star in cutaway: concentric fusion shells with the iron core exposed.
+ * A star in cutaway.
  *
- * Each shell is a full disc offset a little further toward the light, so the
- * silhouette opens like a geological cutaway rather than a pie chart slice.
+ * The sphere is cut along the vertical and the horizontal radius, so the upper
+ * left quadrant opens into a section: nested fusion shells, each with its own
+ * banding and a hot cut edge, around an iron core. Nothing here is filtered —
+ * the shells carry their light in gradients, which keeps the frame cheap enough
+ * to render at 60 fps.
  */
+const pol = (cx: number, cy: number, rad: number, ang: number): Pt => [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad];
+
+const annulus = (cx: number, cy: number, r0: number, r1: number, a0: number, a1: number): string => {
+  const o0 = pol(cx, cy, r1, a0);
+  const o1 = pol(cx, cy, r1, a1);
+  const i0 = pol(cx, cy, r0, a0);
+  const i1 = pol(cx, cy, r0, a1);
+  if (r0 <= 0.5) {
+    return `M ${o0[0].toFixed(2)} ${o0[1].toFixed(2)} A ${r1} ${r1} 0 0 1 ${o1[0].toFixed(2)} ${o1[1].toFixed(2)} L ${cx} ${cy} Z`;
+  }
+  return (
+    `M ${o0[0].toFixed(2)} ${o0[1].toFixed(2)} A ${r1} ${r1} 0 0 1 ${o1[0].toFixed(2)} ${o1[1].toFixed(2)} ` +
+    `L ${i1[0].toFixed(2)} ${i1[1].toFixed(2)} A ${r0} ${r0} 0 0 0 ${i0[0].toFixed(2)} ${i0[1].toFixed(2)} Z`
+  );
+};
+
 export const StarCutaway: React.FC<{
   cx: number;
   cy: number;
@@ -23,89 +42,170 @@ export const StarCutaway: React.FC<{
 }> = ({ cx, cy, r, frame, cool = 1, reveal = 1 }) => {
   const uid = useId().replace(/[:]/g, '');
   const shells = [
-    { k: 1, tint: ['#7FB6E8', '#2C5F9E', '#12335F'], label: 'H' },
-    { k: 0.79, tint: ['#F2D6A8', '#D89B58', '#8C5A2E'], label: 'He' },
-    { k: 0.6, tint: ['#FFC891', '#E88048', '#9E4423'], label: 'C' },
-    { k: 0.43, tint: ['#FFE1B0', '#F09A4C', '#A9522A'], label: 'O' },
-    { k: 0.3, tint: ['#FFF0D2', '#FFC073', '#C4703A'], label: 'Si' },
-    { k: 0.2, tint: ['#FFFFFF', '#FFE6B8', '#FF9C4A'], label: 'Fe' },
+    { k: 1, name: 'H', band: ['#BFD7F2', '#6E9ED6', '#2F5788'], edge: '#DCEBFF' },
+    { k: 0.8, name: 'He', band: ['#F6E2BE', '#D9A868', '#8E5C2E'], edge: '#FFEFCD' },
+    { k: 0.61, name: 'C', band: ['#FFD7A4', '#E98547', '#9B4423'], edge: '#FFD9A8' },
+    { k: 0.44, name: 'O', band: ['#FFE6BC', '#F2A055', '#A65428'], edge: '#FFE3B4' },
+    { k: 0.3, name: 'Si', band: ['#FFF2D8', '#FFC57A', '#C2733C'], edge: '#FFF0CE' },
+    { k: 0.19, name: 'Fe', band: ['#FFFFFF', '#FFE8BE', '#FF9E4E'], edge: '#FFFFFF' },
   ];
-  const lumps = useMemo(() => Array.from({ length: 3 }, (_, i) => seeded(i + 21)), []);
+  const grain = useMemo(() => {
+    const rnd = seeded(17);
+    return Array.from({ length: 220 }, () => ({
+      a: rnd() * Math.PI * 2,
+      d: Math.sqrt(rnd()) * 0.97,
+      s: 0.6 + rnd() * 2.2,
+      o: 0.05 + rnd() * 0.14,
+    }));
+  }, []);
+  const cells = useMemo(() => {
+    const rnd = seeded(29);
+    return Array.from({ length: 70 }, () => ({
+      a: rnd() * Math.PI * 2,
+      d: 0.36 + rnd() * 0.58,
+      len: 0.06 + rnd() * 0.1,
+      w: 0.008 + rnd() * 0.01,
+      o: 0.06 + rnd() * 0.12,
+    }));
+  }, []);
+  const A0 = Math.PI;
+  const A1 = Math.PI * 1.5;
   return (
     <g>
       <defs>
-        {shells.map((s, i) => (
-          <radialGradient key={i} id={`sh${uid}${i}`} cx="62%" cy="38%" r="72%">
-            <stop offset="0%" stopColor={shade(s.tint[0], cool * 0.1)} />
-            <stop offset="46%" stopColor={s.tint[1]} />
-            <stop offset="100%" stopColor={s.tint[2]} />
-          </radialGradient>
-        ))}
+        <radialGradient id={`sf${uid}`} cx="42%" cy="34%" r="72%">
+          <stop offset="0%" stopColor="#FFF6DE" />
+          <stop offset="24%" stopColor="#FFD79A" />
+          <stop offset="52%" stopColor="#F09A54" />
+          <stop offset="78%" stopColor="#B4562C" />
+          <stop offset="100%" stopColor="#5E2414" />
+        </radialGradient>
+        <radialGradient id={`limb${uid}`} cx="50%" cy="50%" r="50%">
+          <stop offset="72%" stopColor="#3A1206" stopOpacity={0} />
+          <stop offset="93%" stopColor="#2A0C04" stopOpacity={0.55} />
+          <stop offset="100%" stopColor="#1A0702" stopOpacity={0.8} />
+        </radialGradient>
         <radialGradient id={`cor${uid}`} cx="50%" cy="50%" r="50%">
-          <stop offset="55%" stopColor="#BFD9FF" stopOpacity={0.5 * cool} />
-          <stop offset="80%" stopColor="#7FA6EA" stopOpacity={0.16 * cool} />
+          <stop offset="62%" stopColor="#BFD9FF" stopOpacity={0.34 * cool} />
+          <stop offset="82%" stopColor="#7FA6EA" stopOpacity={0.12 * cool} />
           <stop offset="100%" stopColor="#5C7FC4" stopOpacity={0} />
         </radialGradient>
-        <filter id={`conv${uid}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={4} seed={9}>
-            <animate attributeName="seed" values="9;13;8;15;9" dur="18s" repeatCount="indefinite" />
-          </feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale={16} xChannelSelector="R" yChannelSelector="G" />
-        </filter>
+        <linearGradient id={`cut${uid}`} x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FFD9A0" stopOpacity={0} />
+          <stop offset="45%" stopColor="#FFE8C4" stopOpacity={0.55} />
+          <stop offset="100%" stopColor="#FFF6E0" stopOpacity={0.9} />
+        </linearGradient>
+        <clipPath id={`sph${uid}`}>
+          <circle cx={cx} cy={cy} r={r} />
+        </clipPath>
+        {shells.map((sh, i) => (
+          <linearGradient key={i} id={`bd${uid}${i}`} x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={sh.band[2]} />
+            <stop offset="46%" stopColor={sh.band[1]} />
+            <stop offset="100%" stopColor={sh.band[0]} />
+          </linearGradient>
+        ))}
       </defs>
 
-      {/* corona */}
+      {/* corona and prominences */}
       <circle cx={cx} cy={cy} r={r * 1.5} fill={`url(#cor${uid})`} />
-      {/* wispy prominences, not noodle lines: tapered ribbons leaving the limb */}
-      <g opacity={0.5}>
-        {Array.from({ length: 9 }, (_, i) => {
-          const a = (i / 9) * Math.PI * 2 + Math.sin(frame / 90 + i) * 0.1;
-          const start: Pt = [cx + Math.cos(a) * r * 0.98, cy + Math.sin(a) * r * 0.98];
-          const out: Pt = [cx + Math.cos(a) * r * 1.22, cy + Math.sin(a) * r * 1.22];
-          const mid: Pt = [
-            cx + Math.cos(a + 0.16) * r * 1.1,
-            cy + Math.sin(a + 0.16) * r * 1.1,
-          ];
-          return <path key={i} d={ribbon([start, mid, out], [r * 0.035, r * 0.02, r * 0.004])} fill="#A9C8F2" opacity={0.5} filter="url(#soft)" />;
+      <g opacity={0.42}>
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = (i / 10) * Math.PI * 2 + Math.sin(frame / 110 + i) * 0.08;
+          const start = pol(cx, cy, r * 0.99, a);
+          const mid = pol(cx, cy, r * 1.12, a + 0.14);
+          const out = pol(cx, cy, r * (1.2 + 0.06 * Math.sin(i * 2.1 + frame / 70)), a + 0.05);
+          return <path key={i} d={ribbon([start, mid, out], [r * 0.03, r * 0.018, r * 0.003])} fill="#B7D2F4" opacity={0.5} />;
         })}
       </g>
 
-      {shells.map((s, i) => {
+      {/* photosphere */}
+      <circle cx={cx} cy={cy} r={r} fill={`url(#sf${uid})`} />
+      <g clipPath={`url(#sph${uid})`}>
+        <circle cx={cx} cy={cy} r={r} fill={`url(#limb${uid})`} />
+        {grain.map((g, i) => {
+          const p = pol(cx, cy, r * g.d, g.a);
+          return <circle key={i} cx={p[0]} cy={p[1]} r={g.s * (r / 430)} fill="#FFF0D0" opacity={g.o} />;
+        })}
+        {cells.map((c, i) => {
+          const a = c.a + Math.sin(frame / 140 + i) * 0.02;
+          const p0 = pol(cx, cy, r * c.d, a);
+          const p1 = pol(cx, cy, r * (c.d + c.len), a + 0.05);
+          return (
+            <path
+              key={i}
+              d={ribbon([p0, pol(cx, cy, r * (c.d + c.len * 0.5), a + 0.03), p1], [c.w * r, c.w * r * 0.7, c.w * r * 0.4])}
+              fill="#FFE1B0"
+              opacity={c.o}
+            />
+          );
+        })}
+      </g>
+
+      {/* the section: nested shells in the upper-left quadrant */}
+      {shells.map((sh, i) => {
         const t = i / shells.length;
-        const vis = Math.min(1, Math.max(0, (reveal - t * 0.55) / 0.45));
+        const vis = Math.min(1, Math.max(0, (reveal - t * 0.6) / 0.4));
         if (vis <= 0) return null;
-        const off = r * 0.1 * i;
-        const rr = r * s.k;
+        const r1 = r * sh.k;
+        const r0 = i + 1 < shells.length ? r * shells[i + 1].k : 0;
         return (
           <g key={i} opacity={vis}>
+            <path d={annulus(cx, cy, r0, r1, A0, A1)} fill={`url(#bd${uid}${i})`} />
+            {/* banding inside the section */}
+            {[0.32, 0.58, 0.8].map((b, k) => {
+              const rr = r0 + (r1 - r0) * b;
+              const p0 = pol(cx, cy, rr, A0);
+              const p1 = pol(cx, cy, rr, A1);
+              return (
+                <path
+                  key={k}
+                  d={`M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A ${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`}
+                  stroke={k % 2 ? shade(sh.band[2], -0.25) : shade(sh.band[0], 0.1)}
+                  strokeWidth={1.6}
+                  fill="none"
+                  opacity={0.22}
+                />
+              );
+            })}
+            {/* cut edges: the section face catches the light */}
+            <path d={`M ${cx - r1} ${cy} L ${cx} ${cy} L ${cx} ${cy - r1}`} stroke={`url(#cut${uid})`} strokeWidth={2.4} fill="none" opacity={0.75} />
             <path
-              d={blob(cx + off * 0.5, cy + off * 0.4, rr, rr * 0.97, i + 5, 0.016, 30)}
-              fill={`url(#sh${uid}${i})`}
-              filter={`url(#conv${uid})`}
-            />
-            {/* shell edge: a thin hot rim where the layer meets the one above */}
-            <path
-              d={blob(cx + off * 0.5, cy + off * 0.4, rr, rr * 0.97, i + 5, 0.016, 30)}
-              fill="none"
-              stroke={shade(s.tint[0], 0.2)}
-              strokeWidth={2.2}
-              opacity={0.4}
+              d={annulus(cx, cy, r1 - 2, r1, A0, A1)}
+              fill={sh.edge}
+              opacity={0.5}
             />
           </g>
         );
       })}
-      {/* core granulation */}
-      <g opacity={0.7}>
-        {lumps.map((rnd, i) => {
-          const cells = Array.from({ length: 26 }, () => [rnd(), rnd(), rnd()] as [number, number, number]);
-          return cells.map(([a, b, c], k) => (
+
+      {/* the iron core, faceted rather than lumpy */}
+      <g opacity={Math.max(0, Math.min(1, (reveal - 0.55) / 0.4))}>
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="#FFF8E6" />
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFC98A" strokeWidth={3} opacity={0.7} />
+        {Array.from({ length: 9 }, (_, i) => {
+          const a = (i / 9) * Math.PI * 2 + 0.3;
+          const d = r * 0.115;
+          const q: Pt = [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
+          const s2 = r * 0.045;
+          return (
             <path
-              key={`${i}-${k}`}
-              d={blob(cx + (a - 0.5) * r * 0.34, cy + (b - 0.5) * r * 0.34, r * 0.02 * (1 + c), r * 0.03 * (1 + c), k + i * 7, 0.3, 8)}
-              fill={c > 0.5 ? '#FFF6DC' : '#FFC078'}
-              opacity={0.5 + 0.4 * Math.sin(frame / 26 + k)}
+              key={i}
+              d={curve(
+                [
+                  [q[0] - s2, q[1] - s2 * 0.6],
+                  [q[0] + s2 * 0.8, q[1] - s2 * 0.8],
+                  [q[0] + s2 * 1.1, q[1] + s2 * 0.5],
+                  [q[0] - s2 * 0.5, q[1] + s2 * 0.9],
+                ],
+                true,
+              )}
+              fill={i % 3 === 0 ? '#C8B79A' : i % 3 === 1 ? '#9E9384' : '#E4D6B8'}
+              opacity={0.85}
+              stroke="#5A4632"
+              strokeWidth={1}
             />
-          ));
+          );
         })}
       </g>
     </g>
@@ -116,69 +216,106 @@ export const StarCutaway: React.FC<{
 /* Supernova                                                                  */
 /* ------------------------------------------------------------------------- */
 
-/** The explosion: shockwave shells, radial filaments, expanding debris. */
+/** The explosion: an ejecta shell, radial filaments, shock fronts, falling heat. */
 export const Supernova: React.FC<{ cx: number; cy: number; r: number; t: number }> = ({ cx, cy, r, t }) => {
   const uid = useId().replace(/[:]/g, '');
   const filaments = useMemo(() => {
     const rnd = seeded(31);
-    const out: { d: string; w: number; hot: boolean }[] = [];
-    for (let i = 0; i < 74; i += 1) {
+    const out: { d: string; tone: string; phase: number; hot: boolean }[] = [];
+    for (let i = 0; i < 78; i += 1) {
       const a = rnd() * Math.PI * 2;
-      const len = r * (0.32 + rnd() * 0.7);
+      const len = r * (0.3 + rnd() * 0.72);
       const spine: Pt[] = [];
-      let x = cx + Math.cos(a) * r * 0.06;
-      let y = cy + Math.sin(a) * r * 0.06;
+      let x = cx + Math.cos(a) * r * 0.05;
+      let y = cy + Math.sin(a) * r * 0.05;
       let ang = a;
-      for (let k = 0; k < 8; k += 1) {
+      for (let k = 0; k < 9; k += 1) {
         spine.push([x, y]);
-        ang += (rnd() - 0.5) * 0.34;
-        x += Math.cos(ang) * (len / 8);
-        y += Math.sin(ang) * (len / 8);
+        ang += (rnd() - 0.5) * 0.3;
+        x += Math.cos(ang) * (len / 9);
+        y += Math.sin(ang) * (len / 9);
       }
       out.push({
-        d: ribbon(spine, spine.map((_, k) => r * (0.011 + 0.006 * Math.sin(k)))),
-        w: 1,
-        hot: len > r * 0.62,
+        d: ribbon(spine, spine.map((_, k) => r * (0.012 + 0.008 * Math.sin(k * 1.3) - k * 0.0006))),
+        tone: len > r * 0.66 ? '#FFDDB2' : i % 3 === 0 ? '#8E3B2A' : '#C4663A',
+        phase: rnd() * 6.28,
+        hot: len > r * 0.6,
       });
     }
     return out;
   }, [cx, cy, r]);
+  const stre = useMemo(() => {
+    const rnd = seeded(47);
+    return Array.from({ length: 64 }, () => ({
+      a: rnd() * Math.PI * 2,
+      from: 0.18 + rnd() * 0.2,
+      to: 0.7 + rnd() * 0.5,
+      w: 0.004 + rnd() * 0.008,
+      tone: rnd() > 0.5 ? '#FFD2A0' : '#9FD0E6',
+    }));
+  }, []);
   return (
     <g>
       <defs>
         <radialGradient id={`core${uid}`}>
           <stop offset="0%" stopColor="#FFFDF4" stopOpacity={1} />
-          <stop offset="22%" stopColor="#FFE0A8" stopOpacity={0.95} />
-          <stop offset="55%" stopColor="#F09A5A" stopOpacity={0.4} />
+          <stop offset="20%" stopColor="#FFE6B4" stopOpacity={0.96} />
+          <stop offset="48%" stopColor="#F09A5A" stopOpacity={0.44} />
           <stop offset="100%" stopColor="#8A3B2A" stopOpacity={0} />
         </radialGradient>
-        <radialGradient id={`shell${uid}`}>
-          <stop offset="0%" stopColor="#FFD9AE" stopOpacity={0} />
-          <stop offset="72%" stopColor="#FFB98A" stopOpacity={0.16} />
-          <stop offset="92%" stopColor="#9FD4E8" stopOpacity={0.3} />
+        <radialGradient id={`eject${uid}`}>
+          <stop offset="52%" stopColor="#FFB98A" stopOpacity={0} />
+          <stop offset="74%" stopColor="#FFC79A" stopOpacity={0.18} />
+          <stop offset="88%" stopColor="#9FD4E8" stopOpacity={0.26} />
           <stop offset="100%" stopColor="#7FB6D6" stopOpacity={0} />
         </radialGradient>
+        <radialGradient id={`flash${uid}`}>
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.95} />
+          <stop offset="34%" stopColor="#FFE9C6" stopOpacity={0.6} />
+          <stop offset="100%" stopColor="#FFC98A" stopOpacity={0} />
+        </radialGradient>
       </defs>
-      <circle cx={cx} cy={cy} r={r * 1.15} fill={`url(#core${uid})`} opacity={0.95} />
-      <circle cx={cx} cy={cy} r={r * 0.36} fill="#FFFDF2" opacity={0.9} filter="url(#bloomTight)" />
-      <g filter="url(#paintFine)" opacity={0.95}>
+
+      <circle cx={cx} cy={cy} r={r * 1.12} fill={`url(#core${uid})`} opacity={0.95} />
+      <circle cx={cx} cy={cy} r={r * 0.42} fill={`url(#flash${uid})`} />
+      {/* ejecta shell */}
+      <circle cx={cx} cy={cy} r={r * (0.42 + 0.72 * Math.min(1, t * 1.15))} fill={`url(#eject${uid})`} opacity={Math.max(0, 0.9 - t * 0.4)} />
+      {/* filaments */}
+      <g opacity={0.95}>
         {filaments.map((f, i) => (
-          <path key={i} d={f.d} fill={f.hot ? '#FFD9AE' : i % 3 === 0 ? '#8E3B2A' : '#C4663A'} opacity={0.28 + 0.5 * Math.abs(Math.sin(i * 1.7 + t * 2))} />
+          <path key={i} d={f.d} fill={f.tone} opacity={(0.2 + 0.55 * Math.abs(Math.sin(i * 1.7 + t * 2.2))) * (1 - 0.35 * t)} />
         ))}
       </g>
-      {[0.5, 0.78, 1.02].map((k, i) => (
+      {/* debris streaks */}
+      <g opacity={0.75}>
+        {stre.map((s, i) => {
+          const grow = Math.min(1, Math.max(0, t * 1.4 - (i % 5) * 0.06));
+          if (grow <= 0) return null;
+          const a0 = s.from * r;
+          const a1 = (s.to * grow) * r;
+          const p0 = pol(cx, cy, a0, s.a);
+          const p1 = pol(cx, cy, a1, s.a + 0.01);
+          return <path key={i} d={ribbon([p0, p1], [s.w * r, s.w * r * 0.25])} fill={s.tone} opacity={0.32 * (1 - grow * 0.5)} />;
+        })}
+      </g>
+      {/* shock fronts */}
+      {[0.52, 0.78, 1.04].map((k, i) => (
         <circle
           key={i}
           cx={cx}
           cy={cy}
-          r={r * k * (0.6 + 0.4 * Math.min(1, t * 1.4))}
+          r={r * k * (0.58 + 0.42 * Math.min(1, t * 1.4))}
           fill="none"
-          stroke={i === 2 ? '#B6E4F2' : '#FFC79A'}
-          strokeWidth={i === 2 ? 2 : 12}
-          opacity={(0.34 - i * 0.08) * Math.max(0, 1 - t * 0.7)}
-          filter={i === 2 ? undefined : 'url(#soft)'}
+          stroke={i === 2 ? '#CFEAF6' : '#FFC79A'}
+          strokeWidth={i === 2 ? 1.6 : 6 - i * 1.6}
+          opacity={(0.4 - i * 0.09) * Math.max(0, 1 - t * 0.7)}
         />
       ))}
+      {/* the glare across the core */}
+      <g opacity={0.55 * Math.max(0, 1 - t)}>
+        <path d={ribbon([[cx - r * 0.9, cy], [cx, cy - r * 0.02], [cx + r * 0.9, cy]], [2, 10, 2])} fill="#FFF6E2" />
+        <path d={ribbon([[cx, cy - r * 0.9], [cx + r * 0.01, cy], [cx, cy + r * 0.9]], [2, 10, 2])} fill="#FFF6E2" />
+      </g>
     </g>
   );
 };
