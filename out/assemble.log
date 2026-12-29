@@ -1,61 +1,61 @@
 --- artifacts ---
 artifacts:
 total 44
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-0
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-1
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-2
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-3
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-4
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-5
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-6
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-7
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-8
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 chunk-9
-drwxr-xr-x 2 runner runner 4096 Dec 29 10:05 master-audio
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-0
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-1
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-2
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-3
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-4
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-5
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-6
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-7
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-8
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 chunk-9
+drwxr-xr-x 2 runner runner 4096 Dec 29 10:07 master-audio
 
 artifacts/chunk-0:
 total 3968
--rw-r--r-- 1 runner runner 4060111 Dec 29 10:05 chunk-0.mp4
+-rw-r--r-- 1 runner runner 4060111 Dec 29 10:07 chunk-0.mp4
 
 artifacts/chunk-1:
 total 3780
--rw-r--r-- 1 runner runner 3868436 Dec 29 10:05 chunk-1.mp4
+-rw-r--r-- 1 runner runner 3868436 Dec 29 10:07 chunk-1.mp4
 
 artifacts/chunk-2:
 total 3700
--rw-r--r-- 1 runner runner 3788098 Dec 29 10:05 chunk-2.mp4
+-rw-r--r-- 1 runner runner 3788098 Dec 29 10:07 chunk-2.mp4
 
 artifacts/chunk-3:
 total 3504
--rw-r--r-- 1 runner runner 3584062 Dec 29 10:05 chunk-3.mp4
+-rw-r--r-- 1 runner runner 3584062 Dec 29 10:07 chunk-3.mp4
 
 artifacts/chunk-4:
 total 4328
--rw-r--r-- 1 runner runner 4429188 Dec 29 10:05 chunk-4.mp4
+-rw-r--r-- 1 runner runner 4429188 Dec 29 10:07 chunk-4.mp4
 
 artifacts/chunk-5:
 total 2960
--rw-r--r-- 1 runner runner 3028370 Dec 29 10:05 chunk-5.mp4
+-rw-r--r-- 1 runner runner 3028370 Dec 29 10:07 chunk-5.mp4
 
 artifacts/chunk-6:
 total 2696
--rw-r--r-- 1 runner runner 2758953 Dec 29 10:05 chunk-6.mp4
+-rw-r--r-- 1 runner runner 2758953 Dec 29 10:07 chunk-6.mp4
 
 artifacts/chunk-7:
 total 5920
--rw-r--r-- 1 runner runner 6061214 Dec 29 10:05 chunk-7.mp4
+-rw-r--r-- 1 runner runner 6061214 Dec 29 10:07 chunk-7.mp4
 
 artifacts/chunk-8:
 total 2312
--rw-r--r-- 1 runner runner 2367002 Dec 29 10:05 chunk-8.mp4
+-rw-r--r-- 1 runner runner 2367002 Dec 29 10:07 chunk-8.mp4
 
 artifacts/chunk-9:
 total 2820
--rw-r--r-- 1 runner runner 2885889 Dec 29 10:05 chunk-9.mp4
+-rw-r--r-- 1 runner runner 2885889 Dec 29 10:07 chunk-9.mp4
 
 artifacts/master-audio:
 total 4368
--rw-r--r-- 1 runner runner 4470816 Dec 29 10:05 mix.m4a
+-rw-r--r-- 1 runner runner 4470816 Dec 29 10:07 mix.m4a
 --- filelist ---
 file '/home/runner/work/Anakteladan28/Anakteladan28/artifacts/chunk-0/chunk-0.mp4'
 file '/home/runner/work/Anakteladan28/Anakteladan28/artifacts/chunk-1/chunk-1.mp4'
@@ -73,4 +73,22 @@ height=1920
 r_frame_rate=60/1
 nb_read_frames=10666
 177.766667
--rw-r--r-- 1 runner runner 40M Dec 29 10:05 out/Anakteladan28_1080p60.mp4
+-rw-r--r-- 1 runner runner 40M Dec 29 10:07 out/Anakteladan28_1080p60.mp4
+--- audio ---
+codec_name=aac
+sample_rate=48000
+channels=2
+bit_rate=198082
+--- loudness ---
+Input LRA:             3.6 LU
+Input Threshold:     -24.5 LUFS
+
+Output Integrated:   -24.0 LUFS
+Output True Peak:    -10.9 dBTP
+Output LRA:            3.4 LU
+Output Threshold:    -34.2 LUFS
+
+Normalization Type:   Dynamic
+Target Offset:        -0.0 LU
+[out#0/null @ 0x55ab74498700] video:4333KiB audio:133312KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=10666 fps=699 q=-0.0 Lsize=N/A time=00:02:57.76 bitrate=N/A speed=11.7x elapsed=0:00:15.25    
