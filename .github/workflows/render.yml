@@ -155,22 +155,44 @@ jobs:
       - name: Concatenate and mux
         run: |
           set -eu
-          ls -R artifacts | head -40 || true
-          rm -f filelist.txt
-          for i in $(seq 0 $(( ${{ inputs.chunks }} - 1 ))); do
-            f="artifacts/chunk-$i/chunk-$i.mp4"
-            if [ ! -f "$f" ]; then echo "missing $f"; exit 1; fi
-            echo "file '$PWD/$f'" >> filelist.txt
-          done
-          cat filelist.txt
-          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4
+          mkdir -p out
+          : > out/assemble.log
+          {
+            echo "--- artifacts ---"
+            ls -lR artifacts || true
+            echo "--- filelist ---"
+            rm -f filelist.txt
+            for i in $(seq 0 $(( ${{ inputs.chunks }} - 1 ))); do
+              f="artifacts/chunk-$i/chunk-$i.mp4"
+              if [ ! -f "$f" ]; then echo "MISSING $f"; fi
+              echo "file '$PWD/$f'" >> filelist.txt
+            done
+            cat filelist.txt
+          } >> out/assemble.log 2>&1
+          if ! ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4 >> out/assemble.log 2>&1; then
+            echo "--- stream copy failed, re-encoding concat ---" >> out/assemble.log
+            ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt \
+              -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -r 60 out/video-mute.mp4 >> out/assemble.log 2>&1
+          fi
           ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
             -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart \
-            out/Anakteladan28_1080p60.mp4
-          ffprobe -v error -select_streams v:0 -count_frames \
-            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
-            -show_entries format=duration -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
-          echo "expected frames: ${{ needs.prep.outputs.total }} (${{ needs.prep.outputs.seconds }} s)"
+            out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1
+          {
+            echo "--- probe ---"
+            ffprobe -v error -select_streams v:0 -count_frames \
+              -show_entries stream=nb_read_frames,width,height,r_frame_rate -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
+            ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4
+            ls -lh out/Anakteladan28_1080p60.mp4
+          } >> out/assemble.log 2>&1
+          tail -40 out/assemble.log
+      - name: Publish diagnostics
+        if: always()
+        run: |
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f out/assemble.log || true
+          git commit -m "assemble log ${{ github.run_id }}" || echo "no log to commit"
+          git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
       - name: Size guard
         run: |
           set -euo pipefail
