@@ -175,10 +175,13 @@ export const Captions: React.FC<{
                 <span
                   key={j}
                   style={{
-                    color: active ? '#FFFFFF' : `rgba(255,255,255,${spoken ? 0.6 : 0.88})`,
-                    transform: `translateY(${active ? -2.5 : 0}px)`,
-                    textShadow:
-                      '0 2px 10px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9), 0 0 26px rgba(0,0,0,0.6)',
+                    // off-white stays readable at 76%: no dim grey text on a moving plate
+                    color: active ? '#FFE6BE' : `rgba(255,250,242,${spoken ? 0.76 : 0.9})`,
+                    transform: `translateY(${active ? -3 : 0}px) scale(${active ? 1.02 : 1})`,
+                    transition: 'none',
+                    textShadow: active
+                      ? '0 2px 12px rgba(0,0,0,0.86), 0 1px 3px rgba(0,0,0,0.95), 0 0 34px rgba(255,196,120,0.35)'
+                      : '0 2px 10px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9), 0 0 26px rgba(0,0,0,0.6)',
                   }}
                 >
                   {w.text}
@@ -200,7 +203,7 @@ export const CaptionScrim: React.FC = () => (
   <AbsoluteFill
     style={{
       background:
-        'linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.34) 12%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0) 30%)',
+        'linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.42) 10%, rgba(0,0,0,0.16) 20%, rgba(0,0,0,0.04) 27%, rgba(0,0,0,0) 34%)',
       pointerEvents: 'none',
     }}
   />

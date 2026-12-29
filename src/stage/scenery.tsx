@@ -1,18 +1,10 @@
 import React, { useId } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { clamp01, cloth, fbm, mix, noise } from './motion';
+import { clamp01, cloth, fbm, mix, noise, seeded } from './motion';
 
 /* ------------------------------------------------------------------------- */
 /* Small helpers                                                              */
 /* ------------------------------------------------------------------------- */
-
-const seeded = (seed: number) => {
-  let s = seed * 7919 + 104729;
-  return () => {
-    s = (s * 9301 + 49297) % 233280;
-    return s / 233280;
-  };
-};
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 

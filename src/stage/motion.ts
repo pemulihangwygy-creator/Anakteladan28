@@ -126,3 +126,12 @@ export const tween = (frame: number, from: number, to: number, a: number, b: num
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
+/** Small deterministic RNG, shared by every procedural detail that must repeat. */
+export const seeded = (seed: number) => {
+  let a = seed * 1664525 + 1013904223;
+  return () => {
+    a = (a * 1664525 + 1013904223) % 4294967296;
+    return a / 4294967296;
+  };
+};

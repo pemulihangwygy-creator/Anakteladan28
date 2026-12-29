@@ -1,0 +1,18 @@
+{
+  "scene": "y5",
+  "name": "fish_b",
+  "trim": [
+    85,
+    106,
+    1446,
+    890
+  ],
+  "source": [
+    1536,
+    1024
+  ],
+  "kind": "subject",
+  "w": 1361,
+  "h": 784,
+  "file": "plates/y5/fish_b.webp"
+}

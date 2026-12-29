@@ -1,5 +1,6 @@
 node_modules
 out
-.render
-.DS_Store
-*.log
+.vercel
+
+# generated plate sources stay out of git; the render-ready webp set is committed
+assets/plates/**/*.png
