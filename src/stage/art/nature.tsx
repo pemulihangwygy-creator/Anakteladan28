@@ -154,7 +154,7 @@ export const MountainWall: React.FC<{
           <path key={i} d={c} fill="#EEF4FA" opacity={0.92} filter="url(#paintFine)" />
         ))}
         {gullies.map((g, i) => (
-          <path key={i} d={g.d} fill="rgba(12,14,18,0.34)" />
+          <path key={i} d={g.d} fill="rgba(12,14,18,0.2)" />
         ))}
         <rect x={from} y={0} width={to - from} height={base + 200} fill={`url(#hz${uid})`} />
       </g>
@@ -190,6 +190,23 @@ export const Pines: React.FC<{ count: number; seed: number; y: number; spread?: 
         return (
           <g key={i}>
             <path d={`M ${t.x} ${y} C ${t.x + t.lean * t.h * 0.3} ${y - t.h * 0.4}, ${top[0] - 2} ${y - t.h * 0.7}, ${top[0]} ${top[1]}`} stroke={shade(color, 0.16)} strokeWidth={Math.max(1, t.h * 0.02)} fill="none" />
+            {/* the mass of needles in shadow, so the tree is a shape before it is a texture */}
+            <path
+              d={curve(
+                [
+                  [top[0], top[1] - t.h * 0.04],
+                  [t.x + t.w * 0.9, y - t.h * 0.34],
+                  [t.x + t.w * 1.15, y - t.h * 0.06],
+                  [t.x + t.w * 0.5, y],
+                  [t.x - t.w * 0.5, y],
+                  [t.x - t.w * 1.15, y - t.h * 0.06],
+                  [t.x - t.w * 0.9, y - t.h * 0.34],
+                ],
+                true,
+              )}
+              fill={color}
+              opacity={0.92}
+            />
             {Array.from({ length: t.fronds }, (_, k) => {
               const f = k / (t.fronds - 1);
               const yy = top[1] + t.h * (0.18 + f * 0.76);
@@ -203,8 +220,8 @@ export const Pines: React.FC<{ count: number; seed: number; y: number; spread?: 
               ];
               return (
                 <g key={k}>
-                  <path d={ribbon(spine, [t.h * 0.05, t.h * 0.036, t.h * 0.006])} fill={t.tone > 0.5 ? color : shade(color, 0.12)} />
-                  <path d={ribbon(spine, [t.h * 0.02, t.h * 0.014, t.h * 0.003])} fill={shade(color, 0.24)} opacity={0.5} />
+                  <path d={ribbon(spine, [t.h * 0.07, t.h * 0.05, t.h * 0.012])} fill={t.tone > 0.5 ? shade(color, 0.06) : shade(color, 0.16)} />
+                  <path d={ribbon(spine, [t.h * 0.028, t.h * 0.02, t.h * 0.005])} fill={shade(color, 0.3)} opacity={0.45} />
                 </g>
               );
             })}

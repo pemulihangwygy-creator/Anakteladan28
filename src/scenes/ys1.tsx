@@ -246,16 +246,15 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <ellipse cx={500} cy={1080} rx={300} ry={360} fill="#FFC078" opacity={0.13} filter="url(#bloomSoft)" />
           <Figure
             pose={pose}
-            skin="#C08E68"
-            suit="#333A44"
-            shirt="#DDD8CC"
-            hair="#B9B6AF"
-            rim="#FFD8A2"
+            skin="#7A5741"
+            suit="#1E2229"
+            shirt="#8E8778"
+            hair="#2A2B2E"
+            rim="#FFE4BC"
             rimSide={1}
             handPose="open"
-            hairStyle="swept"
-            glasses
-            keyLight={1.35}
+            hairStyle="short"
+            keyLight={1.9}
             groundY={1442}
           />
         </svg>
