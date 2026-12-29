@@ -165,6 +165,16 @@ def main():
     log(f"vocab: {vocab}")
 
     import torch
+    import torchaudio
+
+    # F5-TTS only reads the reference WAV through torchaudio.load; route that through
+    # soundfile so the CPU runner does not need torchcodec (CUDA-linked on PyPI).
+    def _sf_load(path, *a, **k):
+        x, rate = sf.read(str(path), dtype="float32", always_2d=True)
+        return torch.from_numpy(x.T.copy()), rate
+
+    torchaudio.load = _sf_load
+
     from f5_tts.api import F5TTS
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
