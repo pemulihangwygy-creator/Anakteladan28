@@ -30,7 +30,8 @@ missing recordings:
 > node tools/mix.mjs
 
 measured: -27.48 LUFS / -5.63 dBTP
-Input Integrated:    -14.4 LUFS
-Input True Peak:      -1.0 dBTP
-slots left silent (no recording in assets/sfx): 31
+Input Integrated:    -14.5 LUFS
+Input True Peak:      -1.5 dBTP
+missing recordings: 31 slots left silent
+report: out/sfx-missing.json
 master audio ready: out/mix.m4a
