@@ -170,15 +170,72 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
             ))}
           </g>
 
-          {/* 04 · the strait */}
+          {/* 04 · the strait: two seas held apart by a narrow neck of land */}
           <g>
-            <path d="M 3180 1344 Q 3360 1330 3520 1346 L 3580 1920 L 3120 1920 Z" fill="url(#water8)" />
-            <path d="M 3520 1346 Q 3680 1330 3840 1344 L 3900 1920 L 3580 1920 Z" fill="#1B3B44" />
-            <path d="M 3520 1346 L 3580 1920" stroke="#CFEFF6" strokeOpacity={0.16 + near(3550) * 0.55} strokeWidth={3} />
+            <defs>
+              <linearGradient id="seaA8" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#26505C" />
+                <stop offset="45%" stopColor="#15333D" />
+                <stop offset="100%" stopColor="#0B1D24" />
+              </linearGradient>
+              <linearGradient id="seaB8" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1B3944" />
+                <stop offset="55%" stopColor="#10262E" />
+                <stop offset="100%" stopColor="#081418" />
+              </linearGradient>
+              <radialGradient id="wetA8" cx="0.5" cy="0" r="0.9">
+                <stop offset="0%" stopColor="#7FA0A8" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="#7FA0A8" stopOpacity={0} />
+              </radialGradient>
+            </defs>
+
+            {/* far headland the sea wraps around */}
+            <path d="M 3096 1352 Q 3220 1298 3350 1316 Q 3320 1360 3300 1396 L 3080 1396 Z" fill="#1C242C" />
+            <path d="M 3096 1352 Q 3220 1298 3350 1316" stroke="#FFD9AE" strokeOpacity={0.16} strokeWidth={2.6} fill="none" />
+
+            {/* the two water bodies — irregular shoreline, feathered edge */}
+            <path
+              d="M 3106 1388 Q 3248 1362 3404 1382 Q 3494 1394 3546 1420 Q 3572 1560 3580 1720 Q 3596 1840 3600 1960 L 3090 1960 Q 3088 1700 3098 1560 Q 3102 1450 3106 1388 Z"
+              fill="url(#seaA8)"
+            />
+            <path
+              d="M 3612 1406 Q 3706 1380 3830 1394 Q 3866 1400 3880 1420 Q 3900 1620 3892 1960 L 3618 1960 Q 3606 1760 3606 1620 Q 3606 1480 3612 1406 Z"
+              fill="url(#seaB8)"
+            />
+            {/* the neck of land between them */}
+            <path d="M 3546 1420 Q 3580 1520 3580 1720 Q 3596 1840 3600 1960 L 3618 1960 Q 3606 1760 3606 1620 Q 3606 1480 3612 1406 Q 3576 1400 3546 1420 Z" fill="#141B15" />
+
+            {/* shoreline fringes + the seam where the two seas refuse to mix */}
+            <path d="M 3106 1388 Q 3248 1362 3404 1382 Q 3494 1394 3546 1420" stroke="#CFEFF6" strokeOpacity={0.1 + near(3550) * 0.2} strokeWidth={3} fill="none" style={{ filter: 'blur(2px)' }} />
+            <path d="M 3612 1406 Q 3706 1380 3830 1394" stroke="#BFE6EE" strokeOpacity={0.08} strokeWidth={2.4} fill="none" style={{ filter: 'blur(2px)' }} />
+            <ellipse cx={3578} cy={1500} rx={26} ry={210} fill="url(#wetA8)" opacity={0.6} />
+            <ellipse cx={3578} cy={1520} rx={9} ry={230} fill="#CFEFF6" opacity={0.1 + near(3550) * 0.4} style={{ filter: 'blur(6px)' }} />
+
+            {/* long swells, brighter toward the light */}
             {[0, 1, 2, 3, 4].map((i) => (
-              <path key={i} d={`M 3160 ${1396 + i * 108} Q 3360 ${1372 + i * 108} 3540 ${1406 + i * 108}`} stroke="#BFE6EE" strokeOpacity={0.075} strokeWidth={2} fill="none" />
+              <path
+                key={`a-${i}`}
+                d={`M 3120 ${1432 + i * 104} Q 3300 ${1408 + i * 104} 3510 ${1440 + i * 104} Q 3560 ${1444 + i * 104} 3586 ${1434 + i * 104}`}
+                stroke="#BFE6EE"
+                strokeOpacity={0.07 - i * 0.008}
+                strokeWidth={2 + (i % 2)}
+                fill="none"
+                style={{ filter: 'blur(1.5px)' }}
+              />
             ))}
-            <path d="M 3540 1406 Q 3700 1386 3880 1408" stroke="#BFE6EE" strokeOpacity={0.045} strokeWidth={2} fill="none" />
+            {[0, 1, 2, 3].map((i) => (
+              <path
+                key={`b-${i}`}
+                d={`M 3626 ${1450 + i * 118} Q 3740 ${1430 + i * 118} 3884 ${1456 + i * 118}`}
+                stroke="#9FC9D6"
+                strokeOpacity={0.05}
+                strokeWidth={2}
+                fill="none"
+                style={{ filter: 'blur(2px)' }}
+              />
+            ))}
+            {/* wet sand the sea is sitting in, so the water is not a pasted panel */}
+            <path d="M 3060 1960 Q 3100 1850 3200 1820 Q 3420 1770 3600 1830 Q 3760 1880 3900 1840 L 3910 1960 Z" fill="#2A2418" opacity={0.55} />
           </g>
 
           {/* 05 · the pool holding the sky */}

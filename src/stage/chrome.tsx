@@ -90,7 +90,9 @@ const schedule = (words: string[], start: number, end: number): Timed[] => {
 };
 
 /** Groups words into caption lines of at most `maxChars` characters. */
-const groupLines = (timed: Timed[], maxChars = 20): Timed[][] => {
+const lineLength = (line: Timed[]) => line.reduce((n, w) => n + w.text.length + 1, 0);
+
+const groupLines = (timed: Timed[], maxChars = 30): Timed[][] => {
   const lines: Timed[][] = [];
   let line: Timed[] = [];
   let len = 0;
@@ -105,6 +107,14 @@ const groupLines = (timed: Timed[], maxChars = 20): Timed[][] => {
     len += add;
   });
   if (line.length) lines.push(line);
+
+  // never leave a single orphan word dangling on its own line
+  for (let i = lines.length - 1; i > 0; i -= 1) {
+    if (lines[i].length === 1 && lineLength(lines[i - 1]) + lines[i][0].text.length + 1 <= maxChars + 8) {
+      lines[i - 1] = lines[i - 1].concat(lines[i]);
+      lines.splice(i, 1);
+    }
+  }
   return lines;
 };
 
