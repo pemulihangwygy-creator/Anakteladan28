@@ -1,61 +1,61 @@
 --- artifacts ---
 artifacts:
 total 44
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-0
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-1
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-2
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-3
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-4
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-5
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-6
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-7
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-8
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 chunk-9
-drwxr-xr-x 2 runner runner 4096 Dec 29 19:46 master-audio
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-0
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-1
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-2
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-3
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-4
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-5
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-6
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-7
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-8
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 chunk-9
+drwxr-xr-x 2 runner runner 4096 Dec 29 19:53 master-audio
 
 artifacts/chunk-0:
 total 4804
--rw-r--r-- 1 runner runner 4918407 Dec 29 19:46 chunk-0.mp4
+-rw-r--r-- 1 runner runner 4918407 Dec 29 19:53 chunk-0.mp4
 
 artifacts/chunk-1:
 total 6940
--rw-r--r-- 1 runner runner 7102619 Dec 29 19:46 chunk-1.mp4
+-rw-r--r-- 1 runner runner 7102619 Dec 29 19:53 chunk-1.mp4
 
 artifacts/chunk-2:
 total 7572
--rw-r--r-- 1 runner runner 7751640 Dec 29 19:46 chunk-2.mp4
+-rw-r--r-- 1 runner runner 7751640 Dec 29 19:53 chunk-2.mp4
 
 artifacts/chunk-3:
 total 5072
--rw-r--r-- 1 runner runner 5193674 Dec 29 19:46 chunk-3.mp4
+-rw-r--r-- 1 runner runner 5193674 Dec 29 19:53 chunk-3.mp4
 
 artifacts/chunk-4:
 total 4012
--rw-r--r-- 1 runner runner 4106376 Dec 29 19:46 chunk-4.mp4
+-rw-r--r-- 1 runner runner 4106376 Dec 29 19:53 chunk-4.mp4
 
 artifacts/chunk-5:
 total 4104
--rw-r--r-- 1 runner runner 4202023 Dec 29 19:46 chunk-5.mp4
+-rw-r--r-- 1 runner runner 4202023 Dec 29 19:53 chunk-5.mp4
 
 artifacts/chunk-6:
 total 3544
--rw-r--r-- 1 runner runner 3627840 Dec 29 19:46 chunk-6.mp4
+-rw-r--r-- 1 runner runner 3627840 Dec 29 19:53 chunk-6.mp4
 
 artifacts/chunk-7:
 total 4240
--rw-r--r-- 1 runner runner 4341566 Dec 29 19:46 chunk-7.mp4
+-rw-r--r-- 1 runner runner 4341566 Dec 29 19:53 chunk-7.mp4
 
 artifacts/chunk-8:
 total 4976
--rw-r--r-- 1 runner runner 5092119 Dec 29 19:46 chunk-8.mp4
+-rw-r--r-- 1 runner runner 5092119 Dec 29 19:53 chunk-8.mp4
 
 artifacts/chunk-9:
 total 2400
--rw-r--r-- 1 runner runner 2454710 Dec 29 19:46 chunk-9.mp4
+-rw-r--r-- 1 runner runner 2454710 Dec 29 19:53 chunk-9.mp4
 
 artifacts/master-audio:
 total 5540
--rw-r--r-- 1 runner runner 5672169 Dec 29 19:46 mix.m4a
+-rw-r--r-- 1 runner runner 5670309 Dec 29 19:53 mix.m4a
 --- chunk frame audit (chunk start end expected actual) ---
 0 0 1066 1067 1067
 1 1067 2133 1067 1067
@@ -79,6 +79,8 @@ file '/home/runner/work/Anakteladan28/Anakteladan28/artifacts/chunk-7/chunk-7.mp
 file '/home/runner/work/Anakteladan28/Anakteladan28/artifacts/chunk-8/chunk-8.mp4'
 file '/home/runner/work/Anakteladan28/Anakteladan28/artifacts/chunk-9/chunk-9.mp4'
 copy concat frames: 10666 / expected 10666
+audio 176.200000s vs picture
+muxed with both streams copied
 --- probe ---
 profile=High
 width=1080
@@ -86,27 +88,27 @@ height=1920
 r_frame_rate=60/1
 nb_read_frames=10666
 177.766667
--rw-r--r-- 1 runner runner 53M Dec 29 19:47 out/Anakteladan28_1080p60.mp4
+-rw-r--r-- 1 runner runner 53M Dec 29 19:54 out/Anakteladan28_1080p60.mp4
 --- audio ---
 codec_name=aac
 sample_rate=48000
 channels=2
-bit_rate=254522
+bit_rate=255877
 --- loudness ---
-Input Integrated:    -14.4 LUFS
-Input True Peak:      -0.9 dBTP
+Input Integrated:    -14.5 LUFS
+Input True Peak:      -1.5 dBTP
 --- measured with ebur128 ---
   Integrated loudness:
-    I:         -14.4 LUFS
-    Threshold: -24.8 LUFS
+    I:         -14.5 LUFS
+    Threshold: -24.9 LUFS
 
   Loudness range:
-    LRA:         7.6 LU
-    Threshold: -34.9 LUFS
-    LRA low:   -19.2 LUFS
-    LRA high:  -11.6 LUFS
+    LRA:         7.0 LU
+    Threshold: -35.0 LUFS
+    LRA low:   -19.0 LUFS
+    LRA high:  -12.0 LUFS
 
   True peak:
-    Peak:       -0.9 dBFS
-[out#0/null @ 0x56005cda4b00] video:4333KiB audio:33320KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=10666 fps=636 q=-0.0 Lsize=N/A time=00:02:57.76 bitrate=N/A speed=10.6x elapsed=0:00:16.76    
+    Peak:       -1.5 dBFS
+[out#0/null @ 0x557cfcf47b00] video:4333KiB audio:33028KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=10666 fps=596 q=-0.0 Lsize=N/A time=00:02:56.20 bitrate=N/A speed=9.85x elapsed=0:00:17.88    

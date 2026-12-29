@@ -2,7 +2,7 @@
 
 master: `out/Anakteladan28_1080p60.mp4`
 frames: 10666 @ 60 fps · 177.77 s
-loudness: -14.44 LUFS / -0.92 dBTP
+loudness: -14.54 LUFS / -1.46 dBTP
 
 | check | result | detail |
 | --- | --- | --- |
@@ -16,8 +16,8 @@ loudness: -14.44 LUFS / -0.92 dBTP
 | captions respect the side margin | pass |  |
 | every callout and recap tile sits inside its spoken word | pass |  |
 | the cue sheet carries one VO cue per shot, at the scored frame | pass |  |
-| master is 1080x1920 60 fps H.264 High with AAC 48 kHz 256k, faststart | FAIL | 1080x1920 High 60fps aac 255k faststart=true |
-| master loudness hits -14 LUFS and stays under -1.0 dBTP | FAIL | -14.44 LUFS / -0.92 dBTP |
+| master is 1080x1920 60 fps H.264 High with AAC 48 kHz 256k, faststart | pass | 1080x1920 High 60fps aac 256k faststart=true |
+| master loudness hits -14 LUFS and stays under -1.0 dBTP | pass | -14.54 LUFS / -1.46 dBTP |
 | frame count matches the score | pass | 10666 frames |
 | contact sheet written | pass | 62 frames |
 
