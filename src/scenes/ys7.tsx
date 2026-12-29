@@ -69,63 +69,116 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Rain count={70} seed={27} speed={0.9} intensity={rainOn * 0.8} area={[0, 420, 1100, 760]} tilt={6} />
       </Layer>
 
-      {/* ---- the valley: ridge shoulder, cascade, river, sea -------------- */}
+      {/* ---- the valley: one continuous landform, water cut into it -------- */}
       <Layer p={1}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           <defs>
-            <linearGradient id="shoulder7" x1="0.2" y1="0" x2="0.6" y2="1">
-              <stop offset="0%" stopColor="#2A3A36" />
-              <stop offset="42%" stopColor="#1B2724" />
-              <stop offset="100%" stopColor="#0B1413" />
+            <linearGradient id="land7" x1="0.15" y1="0" x2="0.55" y2="1">
+              <stop offset="0%" stopColor="#2E3E3A" />
+              <stop offset="34%" stopColor="#1F2C29" />
+              <stop offset="72%" stopColor="#131E1C" />
+              <stop offset="100%" stopColor="#0A1211" />
             </linearGradient>
-            <linearGradient id="river7" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3E7A84" />
-              <stop offset="60%" stopColor="#1D4C56" />
-              <stop offset="100%" stopColor="#0B2A32" />
+            <linearGradient id="pool7" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2F6E78" />
+              <stop offset="55%" stopColor="#1B4E58" />
+              <stop offset="100%" stopColor="#0E333B" />
             </linearGradient>
+            <linearGradient id="sea7" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#215860" />
+              <stop offset="38%" stopColor="#123842" />
+              <stop offset="100%" stopColor="#061A22" />
+            </linearGradient>
+            <clipPath id="land7clip">
+              <path d="M -80 1210 Q 120 1150 330 1172 Q 520 1192 690 1244 Q 812 1284 892 1364 Q 958 1432 1000 1502 L 1046 1712 L -80 1712 Z" />
+            </clipPath>
           </defs>
 
-          {/* shoulder the water leaves */}
-          <path d="M 300 1180 Q 470 1120 640 1168 Q 740 1196 780 1250 L 780 1420 L 300 1420 Z" fill="url(#shoulder7)" />
-          <path d="M 300 1180 Q 470 1120 640 1168 Q 740 1196 780 1250" stroke="#7A9490" strokeOpacity={0.18} strokeWidth={2.6} fill="none" />
-          {/* a few boulders on the shoulder */}
-          {[
-            { x: 400, y: 1270, r: 26 },
-            { x: 470, y: 1320, r: 19 },
-            { x: 690, y: 1240, r: 22 },
-          ].map((b, i) => (
-            <g key={i}>
-              <ellipse cx={b.x} cy={b.y} rx={b.r} ry={b.r * 0.6} fill="#0A1211" />
-              <path d={`M ${b.x - b.r} ${b.y} Q ${b.x - b.r * 0.4} ${b.y - b.r * 0.7} ${b.x + b.r * 0.6} ${b.y - b.r * 0.4}`} stroke="#8FA9A4" strokeOpacity={0.12} strokeWidth={2} fill="none" />
-            </g>
-          ))}
+          {/* the land, one mass */}
+          <path
+            d="M -80 1210 Q 120 1150 330 1172 Q 520 1192 690 1244 Q 812 1284 892 1364 Q 958 1432 1000 1502 L 1046 1712 L -80 1712 Z"
+            fill="url(#land7)"
+          />
+          <g clipPath="url(#land7clip)">
+            {/* ground grain following the slope */}
+            {Array.from({ length: 14 }, (_, i) => (
+              <path
+                key={i}
+                d={`M -60 ${1250 + i * 32} Q 300 ${1290 + i * 32} 700 ${1250 + i * 30} T 1060 ${1290 + i * 32}`}
+                stroke="#FFFFFF"
+                strokeOpacity={0.028}
+                strokeWidth={2 + (i % 3)}
+                fill="none"
+              />
+            ))}
+            {/* boulders: soft shading only, never holes */}
+            {[
+              { x: 210, y: 1330, r: 46 },
+              { x: 400, y: 1470, r: 58 },
+              { x: 120, y: 1560, r: 70 },
+              { x: 860, y: 1480, r: 40 },
+            ].map((b, i) => (
+              <g key={i}>
+                <ellipse cx={b.x} cy={b.y + b.r * 0.3} rx={b.r} ry={b.r * 0.34} fill="#050B0A" opacity={0.45} />
+                <ellipse cx={b.x} cy={b.y} rx={b.r} ry={b.r * 0.62} fill="#16211F" />
+                <path
+                  d={`M ${b.x - b.r * 0.9} ${b.y + b.r * 0.1} Q ${b.x - b.r * 0.3} ${b.y - b.r * 0.72} ${b.x + b.r * 0.7} ${b.y - b.r * 0.34}`}
+                  stroke="#93AEA8"
+                  strokeOpacity={0.14}
+                  strokeWidth={2.2}
+                  fill="none"
+                />
+              </g>
+            ))}
+            {/* the river channel cut into the land */}
+            <path
+              d="M 690 1392 Q 730 1470 706 1560 Q 682 1650 640 1712 L 872 1712 Q 900 1600 906 1500 Q 912 1428 872 1388 Z"
+              fill="#12333B"
+            />
+            <path d="M 690 1392 Q 730 1470 706 1560 Q 682 1650 640 1712" stroke="#CFEDF2" strokeOpacity={0.18} strokeWidth={2.4} fill="none" />
+            <path d="M 872 1388 Q 912 1428 906 1500 Q 900 1600 872 1712" stroke="#0A1A1E" strokeOpacity={0.5} strokeWidth={4} fill="none" />
+          </g>
 
-          {/* distant cascade */}
-          <path d="M 690 1252 Q 706 1240 724 1258 L 730 1276 Q 710 1284 686 1272 Z" fill="#101A18" />
-          <rect x={700} y={1258} width={18} height={4} fill="#CFE8EC" opacity={0.25 * (0.6 + 0.4 * Math.sin(frame / 40))} />
-
-          {/* river leaving the pool, widening to the sea */}
-          <path d="M 620 1400 Q 660 1470 640 1560 Q 618 1660 560 1740 Q 520 1800 470 1920 L 720 1920 Q 742 1790 760 1700 Q 780 1600 762 1500 Q 750 1430 720 1390 Z" fill="url(#river7)" opacity={0.9} />
-          <path d="M 620 1400 Q 660 1470 640 1560 Q 618 1660 560 1740" stroke="#CFEDF2" strokeOpacity={0.22} strokeWidth={2.6} fill="none" />
-
-          {/* the sea in the foreground */}
-          <path d="M -80 1700 Q 320 1668 700 1694 Q 940 1710 1160 1688 L 1160 1920 L -80 1920 Z" fill="#0D2B33" />
-          <path d="M -80 1700 Q 320 1668 700 1694 Q 940 1710 1160 1688" stroke="#BFE6EE" strokeOpacity={0.2} strokeWidth={2.4} fill="none" />
-        </svg>
-
-        <Waterfall x={709} lipY={1258} floorY={1398} width={86} spray={0.85} tint="#DDEEF2" />
-
-        {/* pool where it lands */}
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-          <ellipse cx={640} cy={1404} rx={116} ry={26} fill="#1E5761" />
-          <ellipse cx={640} cy={1400} rx={110} ry={20} fill="#276A74" opacity={0.9} />
+          {/* the pool basin the cascade lands in */}
+          <ellipse cx={762} cy={1400} rx={104} ry={26} fill="#0A1A1C" />
+          <ellipse cx={762} cy={1396} rx={96} ry={20} fill="url(#pool7)" />
+          <ellipse cx={762} cy={1394} rx={96} ry={20} fill="none" stroke="#BFE4EA" strokeOpacity={0.2} strokeWidth={2} />
           {Array.from({ length: 5 }, (_, i) => {
             const p = (frame / 80 + i * 0.34) % 1;
-            return <ellipse key={i} cx={640} cy={1402} rx={20 + p * 96} ry={5 + p * 18} fill="none" stroke="#DFF4F8" strokeOpacity={(1 - p) * 0.16} strokeWidth={1.8} />;
+            return (
+              <ellipse
+                key={i}
+                cx={762}
+                cy={1396}
+                rx={16 + p * 84}
+                ry={4 + p * 16}
+                fill="none"
+                stroke="#DFF4F8"
+                strokeOpacity={(1 - p) * 0.15}
+                strokeWidth={1.8}
+              />
+            );
           })}
+
+          {/* the sea, in front of the land */}
+          <path d="M -80 1712 Q 300 1690 660 1706 Q 920 1718 1160 1700 L 1160 1920 L -80 1920 Z" fill="url(#sea7)" />
+          <path d="M -80 1712 Q 300 1690 660 1706 Q 920 1718 1160 1700" stroke="#CFECF2" strokeOpacity={0.24} strokeWidth={2.6} fill="none" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={`se-${i}`}
+              d={`M ${-60 + i * 96 + Math.sin(frame / 60 + i) * 8} ${1736 + i * 20} Q ${80 + i * 96} ${1726 + i * 20} ${216 + i * 96} ${1738 + i * 20}`}
+              stroke="#BFE6EE"
+              strokeOpacity={0.06}
+              strokeWidth={2}
+              fill="none"
+            />
+          ))}
+          {/* foam at the waterline */}
+          <path d="M 560 1708 Q 660 1696 780 1706" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={4} fill="none" style={{ filter: 'blur(3px)' }} />
         </svg>
 
-        <Pines count={7} seed={3} y={1168} scale={0.62} color="#0A1412" spread={620} />
+        <Waterfall x={762} lipY={1256} floorY={1396} width={78} spray={0.8} tint="#DDEEF2" />
+        <Pines count={7} seed={3} y={1176} scale={0.62} color="#0A1412" spread={640} />
       </Layer>
 
       {/* ---- mist over the valley floor ------------------------------------ */}
