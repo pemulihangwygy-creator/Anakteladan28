@@ -44,7 +44,7 @@ export const Y4: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 566,
+            top: 660,
             left: 0,
             right: 0,
             display: 'flex',
@@ -53,28 +53,28 @@ export const Y4: React.FC = () => {
             transformOrigin: '50% 20%',
           }}
         >
-          <MountainPlate tone="light" delay={2} width={820} />
+          <MountainPlate tone="light" delay={2} width={790} />
         </div>
 
-        <svg viewBox="0 0 1080 760" width={1080} height={760} style={{ position: 'absolute', top: 566, left: 0 }}>
+        <svg viewBox="0 0 1080 640" width={1080} height={640} style={{ position: 'absolute', top: 660, left: 0 }}>
           <Callout
-            x={452}
-            y={150}
-            tx={196}
-            ty={54}
-            label="Permukaan"
-            sub="kerak benua"
+            x={520}
+            y={286}
+            tx={1002}
+            ty={150}
+            label="Beban"
+            sub="massa gunung"
             progress={Math.min(1, frame / (D * 0.44))}
-            align="left"
+            align="right"
             size={23}
           />
           <Callout
-            x={418}
-            y={600}
-            tx={846}
-            ty={648}
-            label="Akar"
-            sub="menjulang ke mantel"
+            x={470}
+            y={496}
+            tx={1002}
+            ty={596}
+            label="Daya apung"
+            sub="menahan akar"
             progress={Math.min(1, (frame - D * 0.2) / (D * 0.34))}
             align="right"
             size={23}
@@ -82,19 +82,7 @@ export const Y4: React.FC = () => {
         </svg>
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1248, left: M.side, right: M.side, display: 'flex', gap: 26, opacity: art }}>
-        <DiagramLabel delay={Math.round(D * 0.5)} color={C.inkMute}>
-          isostasi · 1855
-        </DiagramLabel>
-        <DiagramLabel delay={Math.round(D * 0.56)} color={C.inkMute}>
-          akar ≈ 10 × tinggi
-        </DiagramLabel>
-        <DiagramLabel delay={Math.round(D * 0.62)} color={C.inkMute}>
-          kerak stabil
-        </DiagramLabel>
-      </div>
-
-      <div style={{ position: 'absolute', top: 1310, left: M.side, opacity: stats }}>
+      <div style={{ position: 'absolute', top: 1300, left: M.side, opacity: stats }}>
         <StatStrip
           width={904}
           delay={0}
@@ -106,7 +94,7 @@ export const Y4: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1436, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1420, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. An-Naba · 78:6–7"
           quote="Bukankah Kami telah menjadikan bumi sebagai hamparan, dan gunung-gunung sebagai pasak?"

@@ -34,20 +34,20 @@ export const Y6: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 640,
+            top: 660,
             left: 0,
             right: 0,
             display: 'flex',
             justifyContent: 'center',
           }}
         >
-          <ExpandingUniverse tone="ink" delay={2} size={620} />
+          <ExpandingUniverse tone="ink" delay={2} size={600} />
         </div>
 
-        <svg viewBox="0 0 1080 620" width={1080} height={620} style={{ position: 'absolute', top: 640, left: 0 }}>
+        <svg viewBox="0 0 1080 600" width={1080} height={600} style={{ position: 'absolute', top: 660, left: 0 }}>
           <Callout
             x={540}
-            y={330}
+            y={320}
             tx={126}
             ty={100}
             label="Observer"
@@ -72,7 +72,7 @@ export const Y6: React.FC = () => {
         </svg>
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1268, left: M.side, opacity: ruler }}>
+      <div style={{ position: 'absolute', top: 1290, left: M.side, opacity: ruler }}>
         <EraRuler
           width={860}
           labels={['1927 · Lemaître', '1929 · Hubble', '1998 · akselerasi']}
@@ -81,7 +81,7 @@ export const Y6: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1384, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1396, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Adz-Dzariyat · 51:47"
           quote="Dan langit itu Kami bangun dengan kekuasaan, dan sesungguhnya Kami benar-benar meluaskannya."
@@ -92,7 +92,7 @@ export const Y6: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1600, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1608, left: M.side, opacity: plate }}>
         <NoteLine delay={10} tone="ink">
           Kata &quot;mūsi&apos;ūn&quot; berarti meluaskan — bukan sekadar membentangkan.
         </NoteLine>

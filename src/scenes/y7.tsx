@@ -41,7 +41,7 @@ export const Y7: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 586,
+            top: 660,
             left: 0,
             right: 0,
             display: 'flex',
@@ -51,44 +51,22 @@ export const Y7: React.FC = () => {
           <WaterCyclePlate tone="light" delay={2} width={790} />
         </div>
 
-        <svg viewBox="0 0 1080 700" width={1080} height={700} style={{ position: 'absolute', top: 586, left: 0 }}>
+        <svg viewBox="0 0 1080 620" width={1080} height={620} style={{ position: 'absolute', top: 660, left: 0 }}>
           <Callout
             x={470}
-            y={228}
-            tx={196}
-            ty={78}
-            label="Awan"
-            sub="kondensasi"
-            progress={Math.min(1, frame / (D * 0.44))}
-            align="left"
-            size={22}
-          />
-          <Callout
-            x={864}
-            y={150}
-            tx={1014}
-            ty={318}
-            label="Matahari"
-            sub="penguapan" 
-            progress={Math.min(1, (frame - D * 0.1) / (D * 0.36))}
-            align="right"
-            size={22}
-          />
-          <Callout
-            x={430}
             y={470}
-            tx={118}
-            ty={560}
+            tx={1002}
+            ty={548}
             label="Hujan"
-            sub="presipitasi"
+            sub="butir air turun"
             progress={Math.min(1, (frame - D * 0.24) / (D * 0.34))}
-            align="left"
+            align="right"
             size={22}
           />
         </svg>
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1268, left: M.side, right: M.side, opacity: steps }}>
+      <div style={{ position: 'absolute', top: 1276, left: M.side, right: M.side, opacity: steps }}>
         <div style={{ display: 'flex', gap: 12 }}>
           {STEPS.map((s, i) => {
             const on = frame > 14 + i * (D * 0.12);
@@ -146,7 +124,7 @@ export const Y7: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: 'absolute', top: 1362, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1380, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Az-Zumar · 39:21"
           quote="Allah menurunkan air dari langit, lalu mengalirkannya menjadi mata air di bumi."
@@ -154,10 +132,6 @@ export const Y7: React.FC = () => {
           delay={2}
           width={904}
         />
-      </div>
-
-      <div style={{ position: 'absolute', top: 1600, left: M.side, opacity: plate }}>
-        <NoteLine delay={10}>Urutan yang sama dipakai ayat ini: angin, awan, hujan, tumbuhan.</NoteLine>
       </div>
 
       <Watermark tone="light" opacity={0.55} />

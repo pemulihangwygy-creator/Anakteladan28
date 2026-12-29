@@ -35,7 +35,7 @@ export const Y3: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 660,
+            top: 668,
             left: 0,
             right: 0,
             display: 'flex',
@@ -43,19 +43,19 @@ export const Y3: React.FC = () => {
             transform: `scale(${pulse})`,
           }}
         >
-          <StarCore size={580} tone="ink" delay={4} />
+          <StarCore size={560} tone="ink" delay={4} />
         </div>
 
-        <div style={{ position: 'absolute', top: 682, right: M.side - 26 }}>
+        <div style={{ position: 'absolute', top: 674, right: M.side - 26 }}>
           <ElementCard tone="ink" delay={24} width={196} />
         </div>
 
-        <svg viewBox="0 0 1080 620" width={1080} height={620} style={{ position: 'absolute', top: 660, left: 0 }}>
+        <svg viewBox="0 0 1080 600" width={1080} height={600} style={{ position: 'absolute', top: 668, left: 0 }}>
           <Callout
             x={540}
-            y={300}
-            tx={214}
-            ty={96}
+            y={290}
+            tx={206}
+            ty={78}
             label="Inti bintang"
             sub="fusi berlapis"
             progress={Math.min(1, frame / (D * 0.44))}
@@ -63,10 +63,10 @@ export const Y3: React.FC = () => {
             size={24}
           />
           <Callout
-            x={714}
+            x={700}
             y={252}
-            tx={992}
-            ty={452}
+            tx={986}
+            ty={430}
             label="Supernova"
             sub="unsur berat terlempar"
             progress={Math.min(1, (frame - D * 0.16) / (D * 0.34))}
@@ -77,7 +77,7 @@ export const Y3: React.FC = () => {
         </svg>
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1246, left: M.side, opacity: stats }}>
+      <div style={{ position: 'absolute', top: 1264, left: M.side, opacity: stats }}>
         <StatStrip
           width={904}
           tone="ink"
@@ -90,7 +90,7 @@ export const Y3: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1370, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1380, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Al-Hadid · 57:25"
           quote="Dan Kami menurunkan besi yang memiliki kekuatan hebat dan banyak manfaat bagi manusia."
@@ -102,7 +102,7 @@ export const Y3: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1650, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1652, left: M.side, opacity: plate }}>
         <NoteLine delay={10} tone="ink">
           Besi hanya bisa ditempa di inti bintang bermassa besar, lalu tersebar lewat ledakan.
         </NoteLine>

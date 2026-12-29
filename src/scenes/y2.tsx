@@ -45,7 +45,7 @@ export const Y2: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 636,
+            top: 660,
             left: 0,
             right: 0,
             display: 'flex',
@@ -53,37 +53,37 @@ export const Y2: React.FC = () => {
           }}
         >
           <PushIn from={1.02} to={1} duration={D}>
-            <FingerprintDial size={616} ridges={26} delay={6} />
+            <FingerprintDial size={600} ridges={26} delay={6} />
           </PushIn>
         </div>
 
-        <svg viewBox="0 0 1080 640" width={1080} height={640} style={{ position: 'absolute', top: 636, left: 0 }}>
+        <svg viewBox="0 0 1080 600" width={1080} height={600} style={{ position: 'absolute', top: 660, left: 0 }}>
           <Callout
-            x={800}
-            y={300}
-            tx={1014}
-            ty={110}
+            x={792}
+            y={210}
+            tx={1008}
+            ty={74}
             label="1880"
             sub="Faulds, Nature"
             progress={Math.min(1, frame / (D * 0.42))}
             align="right"
-            size={24}
+            size={23}
           />
           <Callout
-            x={286}
-            y={470}
-            tx={66}
-            ty={586}
-            label="Ridges"
+            x={300}
+            y={400}
+            tx={70}
+            ty={520}
+            label="Ridge"
             sub="pola ganda"
             progress={Math.min(1, (frame - D * 0.14) / (D * 0.4))}
             align="left"
-            size={24}
+            size={23}
           />
         </svg>
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1290, left: M.side, opacity: stats }}>
+      <div style={{ position: 'absolute', top: 1300, left: M.side, opacity: stats }}>
         <StatStrip
           width={904}
           delay={0}
@@ -103,10 +103,6 @@ export const Y2: React.FC = () => {
           delay={2}
           width={904}
         />
-      </div>
-
-      <div style={{ position: 'absolute', top: 1690, left: M.side, opacity: plate }}>
-        <NoteLine delay={10}>Ayat turun abad ke-7. Sains memastikan pola ini abad ke-19.</NoteLine>
       </div>
 
       <Watermark tone="light" opacity={0.55} />

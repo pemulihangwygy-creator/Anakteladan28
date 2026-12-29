@@ -440,13 +440,14 @@ export const FingerprintDial: React.FC<{
 
   const ridgePathFor = (idx: number) => {
     const base = spacing * (idx + 1);
-    const steps = 108;
+    const lift = base * 0.34;
+    const steps = 120;
     let d = '';
     for (let k = 0; k <= steps; k += 1) {
       const th = (k / steps) * Math.PI * 2;
-      const r = base + wobble(th) * (0.55 + 0.45 * (base / maxR));
-      const x = cx + Math.cos(th) * r * 1.03;
-      const y = cy + Math.sin(th) * r * 1.16;
+      const r = base + wobble(th) * (0.5 + 0.5 * (base / maxR));
+      const x = cx + Math.cos(th) * r * 0.96;
+      const y = cy + Math.sin(th) * r * 1.24 - lift;
       d += `${k === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)} `;
     }
     return `${d}Z`;
@@ -491,16 +492,16 @@ export const FingerprintDial: React.FC<{
             <ellipse
               key={k}
               cx={cx}
-              cy={cy + size * 0.012}
-              rx={spacing * (1.1 - k * 0.22)}
-              ry={spacing * (1.5 - k * 0.3)}
+              cy={cy - spacing * (0.28 + k * 0.1)}
+              rx={spacing * (1.2 - k * 0.24)}
+              ry={spacing * (1.7 - k * 0.32)}
               fill="none"
               stroke={ink}
               strokeWidth={size * 0.0052}
               strokeOpacity={0.75}
             />
           ))}
-          <circle cx={cx} cy={cy + size * 0.012} r={size * 0.005} fill={accent} />
+          <circle cx={cx} cy={cy - spacing * 0.5} r={size * 0.005} fill={accent} />
         </g>
         {/* minutiae marks */}
         {Array.from({ length: 10 }).map((_, i) => {
@@ -780,61 +781,60 @@ export const MountainPlate: React.FC<{
   delay?: number;
   showNumbers?: boolean;
   width?: number;
-}> = ({ tone = 'light', delay = 0, showNumbers = true, width = 980 }) => {
+}> = ({ tone = 'light', delay = 0, showNumbers = true, width = 780 }) => {
   const frame = useCurrentFrame();
-  const surface = seg(frame, delay, 44, EASE.soft);
-  const root = seg(frame, delay + 16, 50, EASE.soft);
-  const arrows = seg(frame, delay + 42, 36);
-  const dims = seg(frame, delay + 56, 40);
+  const surface = seg(frame, delay, 40, EASE.soft);
+  const root = seg(frame, delay + 14, 46, EASE.soft);
+  const arrows = seg(frame, delay + 38, 32);
+  const dims = seg(frame, delay + 50, 36);
   const ink = inkOf(tone);
+  const mute = muteOf(tone);
   const crustY = 402;
 
   const mountainPath =
     'M 40 402 L 148 402 L 196 356 L 238 372 L 300 292 L 348 322 L 396 236 L 432 268 L 470 176 L 512 214 L 548 156 L 604 246 L 648 214 L 706 300 L 748 278 L 812 356 L 860 340 L 940 402';
   const rootPath =
-    'M 210 402 C 246 470 268 566 300 646 C 336 736 392 806 468 826 C 546 806 596 736 630 646 C 662 566 686 470 720 402';
+    'M 214 402 C 250 470 272 566 304 646 C 340 736 396 806 472 826 C 550 806 600 736 634 646 C 666 566 690 470 724 402';
 
   return (
-    <svg viewBox="0 0 980 900" width={width} height={width * (900 / 980)} style={{ overflow: 'visible', display: 'block' }}>
+    <svg
+      viewBox="0 60 980 780"
+      width={width}
+      height={width * (780 / 980)}
+      style={{ overflow: 'visible', display: 'block' }}
+    >
       <defs>
-        <linearGradient id="mp-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={tone === 'ink' ? '#16222D' : C.paper} stopOpacity={1} />
-          <stop offset="100%" stopColor={tone === 'ink' ? '#101A24' : C.paperWarm} stopOpacity={1} />
-        </linearGradient>
         <linearGradient id="mp-mantle" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={tone === 'ink' ? 'rgba(214,179,106,0.18)' : 'rgba(159,67,43,0.12)'} />
-          <stop offset="100%" stopColor={tone === 'ink' ? 'rgba(159,67,43,0.28)' : 'rgba(159,67,43,0.26)'} />
+          <stop offset="0%" stopColor={tone === 'ink' ? 'rgba(214,179,106,0.16)' : 'rgba(159,67,43,0.1)'} />
+          <stop offset="100%" stopColor={tone === 'ink' ? 'rgba(159,67,43,0.26)' : 'rgba(159,67,43,0.22)'} />
         </linearGradient>
-        <Hatch id="mp-hatch" color={tone === 'ink' ? 'rgba(244,236,224,0.16)' : 'rgba(20,29,38,0.16)'} gap={12} width={1.1} angle={38} />
-        <Hatch id="mp-hatch2" color={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(20,29,38,0.1)'} gap={16} width={1} angle={-32} />
+        <Hatch id="mp-hatch" color={tone === 'ink' ? 'rgba(244,236,224,0.16)' : 'rgba(20,29,38,0.15)'} gap={12} width={1.1} angle={38} />
+        <Hatch id="mp-hatch2" color={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(20,29,38,0.09)'} gap={16} width={1} angle={-32} />
       </defs>
 
-      {/* sky */}
-      <rect x={0} y={0} width={980} height={crustY} fill="url(#mp-sky)" opacity={surface} />
-
       {/* mantle */}
-      <rect x={0} y={crustY + 34} width={980} height={900 - crustY - 34} fill="url(#mp-mantle)" opacity={root} />
-      <rect x={0} y={crustY + 34} width={980} height={900 - crustY - 34} fill="url(#mp-hatch2)" opacity={0.5 * root} />
+      <rect x={0} y={crustY + 30} width={980} height={840 - crustY - 30} fill="url(#mp-mantle)" opacity={root} />
+      <rect x={0} y={crustY + 30} width={980} height={840 - crustY - 30} fill="url(#mp-hatch2)" opacity={0.45 * root} />
 
       {/* crust band */}
-      <rect x={0} y={crustY} width={980} height={34} fill={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(20,29,38,0.07)'} opacity={surface} />
-      <rect x={0} y={crustY} width={980} height={34} fill="url(#mp-hatch)" opacity={0.55 * surface} />
+      <rect x={0} y={crustY} width={980} height={30} fill={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(20,29,38,0.06)'} opacity={surface} />
+      <rect x={0} y={crustY} width={980} height={30} fill="url(#mp-hatch)" opacity={0.5 * surface} />
       <line x1={0} y1={crustY} x2={980} y2={crustY} stroke={ink} strokeOpacity={0.5} strokeWidth={2} {...dashProps(980, surface)} />
-      <line x1={0} y1={crustY + 34} x2={980} y2={crustY + 34} stroke={ink} strokeOpacity={0.26} strokeWidth={1.4} {...dashProps(980, root)} />
+      <line x1={0} y1={crustY + 30} x2={980} y2={crustY + 30} stroke={ink} strokeOpacity={0.24} strokeWidth={1.4} {...dashProps(980, root)} />
 
       {/* mountain body */}
-      <path d={`${mountainPath} Z`} fill={tone === 'ink' ? 'rgba(244,236,224,0.14)' : 'rgba(255,253,246,0.72)'} opacity={surface} />
+      <path d={`${mountainPath} Z`} fill={tone === 'ink' ? 'rgba(244,236,224,0.12)' : 'rgba(255,253,246,0.55)'} opacity={surface} />
       <path d={mountainPath} fill="none" stroke={ink} strokeWidth={2.8} strokeLinejoin="round" strokeLinecap="round" {...dashProps(2400, surface)} />
 
       {/* snow cap */}
       <path d="M 470 176 L 512 214 L 486 222 L 470 208 L 452 226 L 432 268 Z" fill={tone === 'ink' ? 'rgba(255,244,216,0.5)' : '#FFFDF6'} opacity={surface} stroke={ink} strokeOpacity={0.3} strokeWidth={1.2} />
 
       {/* contour hairlines */}
-      <g opacity={0.32 * surface}>
+      <g opacity={0.28 * surface}>
         {[0, 1, 2, 3, 4].map((k) => (
           <path
             key={k}
-            d={`M${170 + k * 12} 402 C ${300 + k * 6} ${352 - k * 34}, ${420 - k * 8} ${330 - k * 40}, ${470} ${186 + k * 40} C ${540 + k * 6} ${300 - k * 22}, ${700 - k * 10} ${350 - k * 18}, ${810 - k * 12} 402`}
+            d={`M${176 + k * 12} 402 C ${300 + k * 6} ${352 - k * 34}, ${420 - k * 8} ${330 - k * 40}, ${470} ${186 + k * 40} C ${540 + k * 6} ${300 - k * 22}, ${700 - k * 10} ${350 - k * 18}, ${806 - k * 12} 402`}
             fill="none"
             stroke={ink}
             strokeWidth={1.1}
@@ -843,77 +843,92 @@ export const MountainPlate: React.FC<{
       </g>
 
       {/* root */}
-      <path d={`${rootPath} Z`} fill={tone === 'ink' ? 'rgba(244,236,224,0.08)' : 'rgba(20,29,38,0.055)'} opacity={root} />
+      <path d={`${rootPath} Z`} fill={tone === 'ink' ? 'rgba(244,236,224,0.08)' : 'rgba(20,29,38,0.05)'} opacity={root} />
+      <path d={`${rootPath} Z`} fill="url(#mp-hatch)" opacity={0.22 * root} />
       <path d={rootPath} fill="none" stroke={ink} strokeWidth={2.8} strokeLinejoin="round" strokeLinecap="round" {...dashProps(1600, root)} />
-      <path d={`${rootPath} Z`} fill="url(#mp-hatch)" opacity={0.24 * root} />
 
       {/* isostasy arrows */}
       <g opacity={arrows}>
-        <line x1={470} y1={150} x2={470} y2={96} stroke={C.rust} strokeWidth={3} strokeLinecap="round" />
-        <path d="M458 108 L470 92 L482 108" fill="none" stroke={C.rust} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-        <line x1={470} y1={700} x2={470} y2={762} stroke={C.teal} strokeWidth={3} strokeLinecap="round" />
-        <path d="M458 748 L470 764 L482 748" fill="none" stroke={C.teal} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-        <line x1={120} y1={402} x2={186} y2={402} stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" />
-        <path d="M172 394 L188 402 L172 410" fill="none" stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
-        <line x1={940} y1={402} x2={874} y2={402} stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" />
-        <path d="M888 394 L872 402 L888 410" fill="none" stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={470} y1={150} x2={470} y2={98} stroke={C.rust} strokeWidth={3} strokeLinecap="round" />
+        <path d="M458 110 L470 94 L482 110" fill="none" stroke={C.rust} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={470} y1={700} x2={470} y2={760} stroke={C.teal} strokeWidth={3} strokeLinecap="round" />
+        <path d="M458 746 L470 762 L482 746" fill="none" stroke={C.teal} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={120} y1={crustY} x2={188} y2={crustY} stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" />
+        <path d="M174 394 L190 402 L174 410" fill="none" stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={944} y1={crustY} x2={876} y2={crustY} stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" />
+        <path d="M890 394 L874 402 L890 410" fill="none" stroke={C.rust} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
       </g>
 
       {/* dimension lines */}
       {showNumbers ? (
         <g opacity={dims}>
           <g stroke={C.gold} strokeWidth={1.6} strokeOpacity={0.85}>
-            <line x1={846} y1={402} x2={846} y2={176} />
-            <line x1={834} y1={402} x2={858} y2={402} />
-            <line x1={834} y1={176} x2={858} y2={176} />
-            <line x1={902} y1={402} x2={902} y2={826} />
-            <line x1={890} y1={826} x2={914} y2={826} />
-            <line x1={890} y1={402} x2={914} y2={402} />
+            <line x1={880} y1={crustY} x2={880} y2={176} />
+            <line x1={868} y1={crustY} x2={892} y2={crustY} />
+            <line x1={868} y1={176} x2={892} y2={176} />
+            <line x1={924} y1={crustY} x2={924} y2={826} />
+            <line x1={912} y1={826} x2={936} y2={826} />
+            <line x1={912} y1={crustY} x2={936} y2={crustY} />
           </g>
-          <text x={872} y={296} fontFamily={SANS} fontSize={25} fontWeight={700} letterSpacing={1} fill={C.gold}>
+          <text x={902} y={300} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
             h
           </text>
-          <text x={930} y={626} fontFamily={SANS} fontSize={25} fontWeight={700} letterSpacing={1} fill={C.gold} transform="rotate(90 930 626)">
-            10 h
+          <text x={946} y={620} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
+            10h
           </text>
         </g>
       ) : null}
+
+      {/* internal labels */}
+      <g opacity={clamp01(surface * 1.2)}>
+        <text x={16} y={crustY - 14} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
+          PERMUKAAN
+        </text>
+        <text x={742} y={790} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute} textAnchor="end">
+          AKAR GUNUNG
+        </text>
+        <text x={16} y={800} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
+          MANTEL
+        </text>
+      </g>
     </svg>
   );
 };
 
-/* ------------------------------------------------------------------------- */
-/* Two seas with an unseen barrier                                            */
-/* ------------------------------------------------------------------------- */
-
 export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: number }> = ({
   tone = 'light',
   delay = 0,
-  width = 1040,
+  width = 780,
 }) => {
   const frame = useCurrentFrame();
-  const water = seg(frame, delay, 40, EASE.soft);
-  const barrier = seg(frame, delay + 22, 40);
-  const flows = seg(frame, delay + 40, 40);
+  const water = seg(frame, delay, 36, EASE.soft);
+  const barrier = seg(frame, delay + 18, 36);
+  const flows = seg(frame, delay + 34, 36);
   const ink = inkOf(tone);
-  const surfaceY = 250;
+  const mute = muteOf(tone);
+  const surfaceY = 210;
   const split = 512;
 
   return (
-    <svg viewBox="0 0 1040 820" width={width} height={width * (820 / 1040)} style={{ overflow: 'visible', display: 'block' }}>
+    <svg
+      viewBox="0 0 1040 820"
+      width={width}
+      height={width * (820 / 1040)}
+      style={{ overflow: 'visible', display: 'block' }}
+    >
       <defs>
         <linearGradient id="ts-left" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.36} />
-          <stop offset="100%" stopColor={C.teal} stopOpacity={0.62} />
+          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.3} />
+          <stop offset="100%" stopColor={C.teal} stopOpacity={0.58} />
         </linearGradient>
         <linearGradient id="ts-right" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.2} />
-          <stop offset="100%" stopColor={C.tealLight} stopOpacity={0.4} />
+          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.14} />
+          <stop offset="100%" stopColor={C.tealLight} stopOpacity={0.3} />
         </linearGradient>
         <linearGradient id="ts-barrier" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor={C.gold} stopOpacity={0} />
-          <stop offset="45%" stopColor={C.gold} stopOpacity={0.28} />
-          <stop offset="55%" stopColor={C.gold} stopOpacity={0.28} />
+          <stop offset="42%" stopColor={C.gold} stopOpacity={0.26} />
+          <stop offset="58%" stopColor={C.gold} stopOpacity={0.26} />
           <stop offset="100%" stopColor={C.gold} stopOpacity={0} />
         </linearGradient>
         <clipPath id="ts-left-clip">
@@ -924,78 +939,92 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
         </clipPath>
       </defs>
 
-      {/* water bodies */}
       <g opacity={water}>
         <rect x={0} y={surfaceY} width={split} height={820 - surfaceY} fill="url(#ts-left)" />
         <rect x={split} y={surfaceY} width={1040 - split} height={820 - surfaceY} fill="url(#ts-right)" />
       </g>
 
-      {/* salinity dots — denser on the Mediterranean side */}
-      <g clipPath="url(#ts-left-clip)" opacity={0.7 * water}>
-        {Array.from({ length: 90 }).map((_, i) => {
+      {/* salinity: dense on the Mediterranean side, thin on the Atlantic side */}
+      <g clipPath="url(#ts-left-clip)" opacity={water}>
+        {Array.from({ length: 110 }).map((_, i) => {
           const x = rnd(i * 3.7) * split;
-          const y = surfaceY + 26 + rnd(i * 8.3 + 1) * (820 - surfaceY - 40);
+          const y = surfaceY + 22 + rnd(i * 8.3 + 1) * (820 - surfaceY - 30);
           const deep = (y - surfaceY) / (820 - surfaceY);
-          return <circle key={i} cx={x} cy={y} r={1.6 + deep * 1.8} fill="#FFF6DF" opacity={0.22 + 0.4 * rnd(i * 2.1)} />;
+          return (
+            <circle key={i} cx={x} cy={y} r={1.5 + deep * 1.7} fill="#FFF6DF" opacity={0.2 + 0.42 * rnd(i * 2.1)} />
+          );
         })}
       </g>
-      <g clipPath="url(#ts-right-clip)" opacity={0.5 * water}>
-        {Array.from({ length: 34 }).map((_, i) => {
+      <g clipPath="url(#ts-right-clip)" opacity={water}>
+        {Array.from({ length: 40 }).map((_, i) => {
           const x = split + rnd(i * 5.1) * (1040 - split);
-          const y = surfaceY + 26 + rnd(i * 6.9 + 3) * (820 - surfaceY - 40);
-          return <circle key={i} cx={x} cy={y} r={1.4} fill="#FFF6DF" opacity={0.2 + 0.25 * rnd(i * 1.7)} />;
+          const y = surfaceY + 22 + rnd(i * 6.9 + 3) * (820 - surfaceY - 30);
+          return <circle key={i} cx={x} cy={y} r={1.3} fill="#FFF6DF" opacity={0.16 + 0.2 * rnd(i * 1.7)} />;
         })}
       </g>
 
-      {/* halocline in the left sea */}
+      {/* halocline */}
       <g opacity={barrier}>
         <path
-          d={`M 0 486 C 120 474, 240 496, 360 484 C 430 477, 480 490, ${split} 482`}
+          d={`M 0 470 C 120 458, 240 480, 360 468 C 430 461, 480 474, ${split} 466`}
           fill="none"
           stroke="#FFF6DF"
-          strokeWidth={3}
-          strokeOpacity={0.55}
-          strokeDasharray="1 12"
+          strokeWidth={2.6}
+          strokeOpacity={0.6}
+          strokeDasharray="1 13"
           strokeLinecap="round"
         />
-        <rect x={0} y={486} width={split} height={820 - 486} fill={C.ink} opacity={0.1} />
+        <rect x={0} y={470} width={split} height={820 - 470} fill={C.ink} opacity={0.08} />
       </g>
 
-      {/* the barrier */}
+      {/* barrier */}
       <g opacity={barrier}>
-        <rect x={split - 46} y={surfaceY} width={92} height={820 - surfaceY} fill="url(#ts-barrier)" />
-        {Array.from({ length: 16 }).map((_, i) => (
+        <rect x={split - 44} y={surfaceY} width={88} height={820 - surfaceY} fill="url(#ts-barrier)" />
+        {Array.from({ length: 15 }).map((_, i) => (
           <line
             key={i}
             x1={split}
-            y1={surfaceY + 18 + i * 36}
-            x2={split + (i % 2 === 0 ? 22 : -22)}
-            y2={surfaceY + 18 + i * 36}
+            y1={surfaceY + 20 + i * 40}
+            x2={split + (i % 2 === 0 ? 20 : -20)}
+            y2={surfaceY + 20 + i * 40}
             stroke={C.gold}
             strokeWidth={1.8}
-            strokeOpacity={0.4}
+            strokeOpacity={0.45}
           />
         ))}
-        <line x1={split} y1={surfaceY - 26} x2={split} y2={820} stroke={ink} strokeOpacity={0.3} strokeWidth={1.6} strokeDasharray="12 12" />
+        <line x1={split} y1={surfaceY - 18} x2={split} y2={820} stroke={ink} strokeOpacity={0.34} strokeWidth={1.6} strokeDasharray="12 12" />
       </g>
 
-      {/* surface waves */}
+      {/* surface */}
       <g opacity={water}>
         <WaveLine y={surfaceY} width={1040} amplitude={6} wavelength={110} phase={frame * 0.05} color="#FFF6DF" strokeWidth={2.4} opacity={0.6} />
-        <WaveLine y={surfaceY + 12} width={1040} amplitude={4} wavelength={72} phase={frame * 0.05 + 2} color={ink} strokeWidth={1.6} opacity={0.24} />
-        <line x1={0} y1={surfaceY} x2={1040} y2={surfaceY} stroke={ink} strokeOpacity={0.28} strokeWidth={1.4} />
+        <WaveLine y={surfaceY + 12} width={1040} amplitude={4} wavelength={72} phase={frame * 0.05 + 2} color={ink} strokeWidth={1.5} opacity={0.22} />
+        <line x1={0} y1={surfaceY} x2={1040} y2={surfaceY} stroke={ink} strokeOpacity={0.3} strokeWidth={1.4} />
       </g>
 
-      {/* density / current arrows */}
+      {/* currents */}
       <g opacity={flows}>
-        <path d={`M 34 640 C 120 620, 220 660, 320 640`} fill="none" stroke={C.teal} strokeWidth={2.6} strokeOpacity={0.65} strokeDasharray="12 9" />
-        <path d={`M 900 700 C 800 690, 700 730, 600 710`} fill="none" stroke={C.tealLight} strokeWidth={2.4} strokeOpacity={0.6} strokeDasharray="10 8" />
+        <path d="M 34 640 C 120 620, 220 660, 320 640" fill="none" stroke={C.teal} strokeWidth={2.6} strokeOpacity={0.6} strokeDasharray="12 9" />
+        <path d="M 900 706 C 800 696, 700 736, 600 716" fill="none" stroke={C.tealLight} strokeWidth={2.4} strokeOpacity={0.55} strokeDasharray="10 8" />
       </g>
 
-      {/* coasts */}
-      <g opacity={water}>
-        <path d="M 0 0 L 0 130 C 120 118 210 64 268 0 Z" fill={tone === 'ink' ? '#16222D' : C.paperShade} stroke={ink} strokeOpacity={0.3} strokeWidth={1.6} />
-        <path d="M 1040 820 L 1040 640 C 930 660 860 730 830 820 Z" fill={tone === 'ink' ? '#16222D' : C.paperShade} stroke={ink} strokeOpacity={0.3} strokeWidth={1.6} />
+      {/* internal labels */}
+      <g opacity={clamp01(water * 1.2)}>
+        <text x={22} y={surfaceY + 76} fontFamily={SANS} fontSize={20} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          MEDITERANIA
+        </text>
+        <text x={22} y={surfaceY + 108} fontFamily={SANS} fontSize={18} fontWeight={500} letterSpacing={0.4} fill={C.gold}>
+          lebih asin · lebih padat
+        </text>
+        <text x={1018} y={surfaceY + 76} textAnchor="end" fontFamily={SANS} fontSize={20} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          ATLANTIK
+        </text>
+        <text x={1018} y={surfaceY + 108} textAnchor="end" fontFamily={SANS} fontSize={18} fontWeight={500} letterSpacing={0.4} fill={C.gold}>
+          lebih ringan
+        </text>
+        <text x={split + 106} y={452} fontFamily={SANS} fontSize={18} fontWeight={700} letterSpacing={2.4} fill={mute}>
+          BATAS
+        </text>
       </g>
     </svg>
   );
@@ -1137,73 +1166,103 @@ export const ExpandingUniverse: React.FC<{ tone?: Tone; delay?: number; size?: n
 export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: number }> = ({
   tone = 'light',
   delay = 0,
-  width = 1080,
+  width = 780,
 }) => {
   const frame = useCurrentFrame();
-  const sea = seg(frame, delay, 34);
-  const sun = seg(frame, delay + 6, 34);
-  const evap = seg(frame, delay + 14, 54);
-  const cloud = seg(frame, delay + 30, 34);
-  const rain = seg(frame, delay + 48, 44);
-  const sprout = seg(frame, delay + 60, 40);
+  const sea = seg(frame, delay, 30);
+  const cloud = seg(frame, delay + 22, 30);
+  const land = seg(frame, delay + 8, 34);
   const ink = inkOf(tone);
-  const seaY = 690;
+  const mute = muteOf(tone);
+  const seaY = 620;
 
   const cloudCircles = [
-    { x: 470, y: 300, r: 62 },
-    { x: 540, y: 268, r: 78 },
-    { x: 620, y: 296, r: 66 },
-    { x: 682, y: 318, r: 46 },
-    { x: 410, y: 322, r: 44 },
-    { x: 520, y: 330, r: 58 },
-    { x: 596, y: 330, r: 50 },
+    { x: 452, y: 268, r: 58 },
+    { x: 522, y: 240, r: 74 },
+    { x: 596, y: 264, r: 62 },
+    { x: 656, y: 288, r: 44 },
+    { x: 400, y: 292, r: 42 },
+    { x: 496, y: 300, r: 54 },
+    { x: 570, y: 300, r: 48 },
   ];
 
-  const evapPaths = Array.from({ length: 14 }).map((_, i) => {
-    const x0 = 120 + rnd(i * 4.2) * 380;
-    const sway = 40 + rnd(i * 7.7) * 70;
-    return {
-      d: `M ${x0} ${seaY - 6} C ${x0 + sway} ${seaY - 140}, ${x0 - sway * 0.6} ${seaY - 260}, ${x0 + sway * 0.2} ${seaY - 340}`,
-      delay: i * 3,
-      key: i,
-    };
+  const evaporating = Array.from({ length: 16 }).map((_, i) => {
+    const x0 = 96 + rnd(i * 4.2) * 340;
+    const sway = 34 + rnd(i * 7.7) * 62;
+    return { x0, sway, phase: rnd(i * 2.9) * 60, speed: 62 + rnd(i * 5.3) * 26, key: i };
   });
 
+  const raindrops = Array.from({ length: 34 }).map((_, i) => ({
+    x: 392 + rnd(i * 3.3) * 300,
+    phase: rnd(i * 1.7) * 60,
+    speed: 42 + rnd(i * 4.9) * 26,
+    len: 26 + rnd(i * 5.5) * 22,
+    key: i,
+  }));
+
   return (
-    <svg viewBox="0 0 1080 960" width={width} height={width * (960 / 1080)} style={{ overflow: 'visible', display: 'block' }}>
+    <svg
+      viewBox="0 130 1080 830"
+      width={width}
+      height={width * (830 / 1080)}
+      style={{ overflow: 'visible', display: 'block' }}
+    >
       <defs>
         <linearGradient id="wc-sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.4} />
+          <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.42} />
           <stop offset="100%" stopColor={C.teal} stopOpacity={0.6} />
         </linearGradient>
         <linearGradient id="wc-sun" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={C.goldLight} stopOpacity={0.9} />
-          <stop offset="100%" stopColor={C.gold} stopOpacity={0.5} />
+          <stop offset="0%" stopColor={C.goldLight} stopOpacity={0.92} />
+          <stop offset="100%" stopColor={C.gold} stopOpacity={0.48} />
         </linearGradient>
       </defs>
 
       {/* land */}
-      <path d="M 560 690 C 660 660 720 610 800 560 C 870 518 940 520 1080 540 L 1080 960 L 560 960 Z" fill={tone === 'ink' ? 'rgba(244,236,224,0.06)' : 'rgba(20,29,38,0.05)'} opacity={sea} />
-      <path d="M 560 690 C 660 660 720 610 800 560 C 870 518 940 520 1080 540" fill="none" stroke={ink} strokeWidth={2.4} strokeOpacity={0.5} {...dashProps(700, sea)} />
+      <g opacity={land}>
+        <path
+          d="M 520 620 C 640 604 700 556 790 500 C 860 456 950 458 1080 476 L 1080 960 L 520 960 Z"
+          fill={tone === 'ink' ? 'rgba(244,236,224,0.05)' : 'rgba(159,67,43,0.08)'}
+        />
+        <path
+          d="M 520 620 C 640 604 700 556 790 500 C 860 456 950 458 1080 476"
+          fill="none"
+          stroke={ink}
+          strokeWidth={2.2}
+          strokeOpacity={0.42}
+          {...dashProps(760, land)}
+        />
+      </g>
 
       {/* mountains */}
-      <path d="M 700 640 L 790 470 L 850 560 L 900 500 L 990 640" fill="none" stroke={ink} strokeWidth={2.2} strokeOpacity={0.42} strokeLinejoin="round" {...dashProps(500, seg(frame, delay + 4, 40))} />
+      <g opacity={land}>
+        <path
+          d="M 690 578 L 776 402 L 838 494 L 892 432 L 984 578"
+          fill="none"
+          stroke={ink}
+          strokeWidth={2.2}
+          strokeOpacity={0.4}
+          strokeLinejoin="round"
+          {...dashProps(520, land)}
+        />
+        <path d="M 776 402 L 792 448 L 772 440 L 758 452 L 748 436 Z" fill={tone === 'ink' ? 'rgba(255,244,216,0.5)' : '#FFFDF6'} opacity={land} />
+      </g>
 
       {/* sea */}
       <g opacity={sea}>
-        <path d={`M 0 ${seaY} L 620 ${seaY} C 560 720 520 780 520 960 L 0 960 Z`} fill="url(#wc-sea)" />
-        <WaveLine y={seaY} width={680} amplitude={7} wavelength={100} phase={frame * 0.04} color="#FFF6DF" strokeWidth={2.4} opacity={0.55} />
-        <WaveLine y={seaY + 16} width={620} amplitude={5} wavelength={64} phase={frame * 0.04 + 1.4} color={ink} strokeWidth={1.5} opacity={0.22} />
+        <path d={`M 0 ${seaY} L 620 ${seaY} C 566 648 540 700 540 960 L 0 960 Z`} fill="url(#wc-sea)" />
+        <WaveLine y={seaY} width={660} amplitude={7} wavelength={100} phase={frame * 0.04} color="#FFF6DF" strokeWidth={2.4} opacity={0.55} />
+        <WaveLine y={seaY + 15} width={600} amplitude={5} wavelength={64} phase={frame * 0.04 + 1.4} color={ink} strokeWidth={1.5} opacity={0.2} />
       </g>
 
       {/* sun */}
-      <g opacity={sun} transform={`translate(900 210)`}>
-        <circle r={54} fill="url(#wc-sun)" />
-        <circle r={54} fill="none" stroke={C.gold} strokeWidth={2} strokeOpacity={0.7} />
+      <g opacity={clamp01(land * 1.3)} transform="translate(936 250)">
+        <circle r={50} fill="url(#wc-sun)" />
+        <circle r={50} fill="none" stroke={C.gold} strokeWidth={2} strokeOpacity={0.7} />
         {Array.from({ length: 12 }).map((_, i) => {
           const a = (i / 12) * Math.PI * 2 + frame * 0.004;
-          const r1 = 70;
-          const r2 = 70 + 24 + Math.sin(frame * 0.05 + i) * 5;
+          const r1 = 64;
+          const r2 = 64 + 22 + Math.sin(frame * 0.05 + i) * 5;
           return (
             <line
               key={i}
@@ -1213,29 +1272,31 @@ export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: nu
               y2={Math.sin(a) * r2}
               stroke={C.gold}
               strokeWidth={2.6}
-              strokeOpacity={0.55}
+              strokeOpacity={0.5}
               strokeLinecap="round"
             />
           );
         })}
       </g>
 
-      {/* evaporation */}
-      <g opacity={evap}>
-        {evapPaths.map((e) => {
-          const p = clamp01((frame - delay - 16 - e.delay) / 48);
-          if (p <= 0) return null;
-          const x = 120 + rnd(e.key * 4.2) * 380;
+      {/* evaporation loop */}
+      <g opacity={clamp01((frame - delay - 12) / 26)}>
+        {evaporating.map((e) => {
+          const p = ((frame - delay + e.phase) % e.speed) / e.speed;
+          const x = e.x0 + Math.sin(p * 5.2 + e.key) * (e.sway * 0.5);
+          const y = seaY - 8 - p * (seaY - 300);
+          const op = Math.sin(Math.PI * Math.min(1, p * 1.12)) * 0.85;
           return (
-            <g key={e.key} opacity={0.85 * (1 - Math.max(0, p - 0.72) / 0.28)}>
-              <path d={e.d} fill="none" stroke={C.tealLight} strokeWidth={1.6} strokeOpacity={0.3} strokeDasharray="6 12" strokeDashoffset={-p * 300} />
-              <circle
-                cx={x + Math.sin(p * 6 + e.key) * 16}
-                cy={seaY - 20 - p * 320}
-                r={3.4 + rnd(e.key) * 2}
-                fill={C.tealLight}
-                opacity={0.75}
+            <g key={e.key} opacity={op}>
+              <path
+                d={`M ${e.x0} ${seaY - 6} C ${e.x0 + e.sway * 0.5} ${seaY - 120}, ${e.x0 - e.sway * 0.3} ${seaY - 220}, ${e.x0 + e.sway * 0.15} ${seaY - 310}`}
+                fill="none"
+                stroke={C.tealLight}
+                strokeWidth={1.4}
+                strokeOpacity={0.18}
+                strokeDasharray="5 13"
               />
+              <circle cx={x} cy={y} r={2.8 + rnd(e.key) * 1.8} fill={C.tealLight} />
             </g>
           );
         })}
@@ -1243,47 +1304,44 @@ export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: nu
 
       {/* cloud */}
       <g opacity={cloud}>
-        <g>
-          {cloudCircles.map((cc, i) => {
-            const scale = 0.7 + 0.3 * clamp01((cloud - i * 0.06) * 1.6);
-            return (
-              <circle
-                key={i}
-                cx={cc.x}
-                cy={cc.y + (1 - scale) * 20}
-                r={cc.r * scale}
-                fill={tone === 'ink' ? 'rgba(244,236,224,0.14)' : '#FFFDF6'}
-                stroke={ink}
-                strokeOpacity={0.3}
-                strokeWidth={1.6}
-              />
-            );
-          })}
-        </g>
+        {cloudCircles.map((cc, i) => {
+          const scale = 0.72 + 0.28 * clamp01((cloud - i * 0.05) * 1.6);
+          return (
+            <circle
+              key={i}
+              cx={cc.x}
+              cy={cc.y + (1 - scale) * 18}
+              r={cc.r * scale}
+              fill={tone === 'ink' ? 'rgba(244,236,224,0.14)' : '#FFFDF6'}
+              stroke={ink}
+              strokeOpacity={0.28}
+              strokeWidth={1.5}
+            />
+          );
+        })}
         <path
-          d="M 418 338 C 480 318 520 300 560 262 C 610 240 664 268 676 312 C 700 322 700 340 676 346 L 424 346 C 404 344 402 344 418 338 Z"
-          fill={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(255,253,246,0.85)'}
+          d="M 404 306 C 470 288 512 268 552 236 C 600 214 652 242 664 282 C 688 292 688 308 664 314 L 410 314 C 392 312 390 312 404 306 Z"
+          fill={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(255,253,246,0.9)'}
         />
       </g>
 
-      {/* rain */}
-      <g opacity={rain}>
-        {Array.from({ length: 26 }).map((_, i) => {
-          const x = 420 + rnd(i * 3.3) * 260;
-          const p = clamp01((rain - rnd(i * 1.7) * 0.5) * 1.6);
-          const y0 = 350 + rnd(i * 2.9) * 60;
-          const len = 34 + rnd(i * 5.5) * 26;
-          const fall = p * (300 + rnd(i * 4.4) * 180);
+      {/* rain loop */}
+      <g opacity={clamp01((frame - delay - 34) / 26)}>
+        {raindrops.map((d) => {
+          const p = ((frame - delay + d.phase) % d.speed) / d.speed;
+          const y0 = 322;
+          const y = y0 + p * 268;
+          const op = Math.sin(Math.PI * Math.min(1, p * 1.08)) * 0.5;
           return (
             <line
-              key={i}
-              x1={x}
-              y1={y0 + fall}
-              x2={x - 6}
-              y2={y0 + fall + len}
+              key={d.key}
+              x1={d.x}
+              y1={y}
+              x2={d.x - 5}
+              y2={y + d.len}
               stroke={C.teal}
               strokeWidth={2.2}
-              strokeOpacity={0.45 * (1 - clamp01(fall / 520))}
+              strokeOpacity={op}
               strokeLinecap="round"
             />
           );
@@ -1291,33 +1349,35 @@ export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: nu
       </g>
 
       {/* sprouts */}
-      <g opacity={sprout}>
+      <g opacity={clamp01((frame - delay - 40) / 30)}>
         {[0, 1, 2].map((i) => {
-          const bx = 760 + i * 96;
-          const by = 700 + i * 42;
-          const g = clamp01((sprout - i * 0.14) * 1.5);
+          const bx = 792 + i * 92;
+          const by = 638 + i * 40;
+          const g = clamp01((frame - delay - 40 - i * 8) / 26);
           return (
             <g key={i} transform={`translate(${bx} ${by})`}>
-              <line x1={0} y1={0} x2={0} y2={-46 * g} stroke={C.teal} strokeWidth={2.6} strokeLinecap="round" />
-              <path
-                d={`M 0 ${-34 * g} C -22 ${-40 * g}, -30 ${-56 * g}, -8 ${-62 * g}`}
-                fill="none"
-                stroke={C.teal}
-                strokeWidth={2.6}
-                strokeLinecap="round"
-                opacity={g}
-              />
-              <path
-                d={`M 0 ${-22 * g} C 22 ${-30 * g}, 30 ${-48 * g}, 8 ${-52 * g}`}
-                fill="none"
-                stroke={C.teal}
-                strokeWidth={2.6}
-                strokeLinecap="round"
-                opacity={g}
-              />
+              <line x1={0} y1={0} x2={0} y2={-42 * g} stroke={C.teal} strokeWidth={2.6} strokeLinecap="round" />
+              <path d={`M 0 ${-30 * g} C -20 ${-36 * g}, -28 ${-50 * g}, -7 ${-56 * g}`} fill="none" stroke={C.teal} strokeWidth={2.6} strokeLinecap="round" opacity={g} />
+              <path d={`M 0 ${-20 * g} C 20 ${-27 * g}, 27 ${-43 * g}, 7 ${-47 * g}`} fill="none" stroke={C.teal} strokeWidth={2.6} strokeLinecap="round" opacity={g} />
             </g>
           );
         })}
+      </g>
+
+      {/* internal labels */}
+      <g opacity={clamp01(sea * 1.2)}>
+        <text x={24} y={seaY - 22} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          PENGUAPAN
+        </text>
+        <text x={430} y={212} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          KONDENSASI
+        </text>
+        <text x={418} y={560} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          PRESIPITASI
+        </text>
+        <text x={1056} y={760} textAnchor="end" fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.6} fill={mute}>
+          PENYERAPAN
+        </text>
       </g>
     </svg>
   );
