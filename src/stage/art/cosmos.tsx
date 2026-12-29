@@ -200,35 +200,40 @@ export const StarCutaway: React.FC<{
         );
       })}
 
-      {/* the iron core, faceted rather than lumpy */}
+      {/* the iron core: cold, dense metal inside the burning shells */}
       <g opacity={Math.max(0, Math.min(1, (reveal - 0.55) / 0.4))}>
-        <circle cx={cx} cy={cy} r={r * 0.26} fill="#FFE8BE" opacity={0.28} />
-        <circle cx={cx} cy={cy} r={r * 0.2} fill="#FFF3D6" />
-        <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFB877" strokeWidth={2.6} opacity={0.6} />
-        {Array.from({ length: 7 }, (_, i) => {
-          const a = (i / 7) * Math.PI * 2 + 0.3;
-          const d = r * 0.072;
-          const q: Pt = [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
-          const s2 = r * 0.062;
-          return (
-            <path
-              key={i}
-              d={curve(
-                [
-                  [q[0] - s2, q[1] - s2 * 0.6],
-                  [q[0] + s2 * 0.8, q[1] - s2 * 0.8],
-                  [q[0] + s2 * 1.1, q[1] + s2 * 0.5],
-                  [q[0] - s2 * 0.5, q[1] + s2 * 0.9],
-                ],
-                true,
-              )}
-              fill={i % 3 === 0 ? '#EDE0C6' : i % 3 === 1 ? '#BFAE8E' : '#FBF2DC'}
-              opacity={0.95}
-              stroke="#7A6244"
-              strokeWidth={1.1}
-            />
-          );
-        })}
+        <defs>
+          <radialGradient id={`iron${uid}`} cx="34%" cy="28%" r="78%">
+            <stop offset="0%" stopColor="#9A968C" />
+            <stop offset="42%" stopColor="#5E5C58" />
+            <stop offset="78%" stopColor="#33343A" />
+            <stop offset="100%" stopColor="#1C1D22" />
+          </radialGradient>
+          <clipPath id={`ironc${uid}`}>
+            <circle cx={cx} cy={cy} r={r * 0.2} />
+          </clipPath>
+        </defs>
+        <circle cx={cx} cy={cy} r={r * 0.235} fill="#FFC98A" opacity={0.16} />
+        <circle cx={cx} cy={cy} r={r * 0.2} fill={`url(#iron${uid})`} />
+        <g clipPath={`url(#ironc${uid})`}>
+          {[0.2, 0.55, 0.86].map((k, i) => {
+            const a = -0.9 + i * 1.1;
+            const p0: Pt = [cx - r * 0.2 + r * 0.4 * k, cy - r * 0.22];
+            const p1: Pt = [cx - r * 0.2 + r * 0.4 * (k + 0.16), cy + r * 0.24];
+            return (
+              <path
+                key={i}
+                d={`M ${p0[0].toFixed(1)} ${p0[1].toFixed(1)} Q ${(cx + Math.cos(a) * r * 0.06).toFixed(1)} ${cy.toFixed(1)} ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`}
+                stroke="#B9B4A8"
+                strokeWidth={1.6}
+                fill="none"
+                opacity={0.35}
+              />
+            );
+          })}
+          <ellipse cx={cx - r * 0.06} cy={cy - r * 0.075} rx={r * 0.05} ry={r * 0.032} fill="#DAD6CC" opacity={0.5} />
+        </g>
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFD9A0" strokeWidth={2.2} opacity={0.55} />
       </g>
     </g>
   );
