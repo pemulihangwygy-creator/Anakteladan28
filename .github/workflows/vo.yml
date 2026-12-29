@@ -42,8 +42,10 @@ jobs:
       - name: Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
+          pip uninstall -y torchcodec || true
+          python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__); import torchaudio; torchaudio.load('voicebank/anakteladan28-voice-00-sample.mp3')" || echo "torchaudio load probe failed"
 
       - name: Generate voice-over
         run: |
