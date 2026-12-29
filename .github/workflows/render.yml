@@ -175,7 +175,7 @@ jobs:
               -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -r 60 out/video-mute.mp4 >> out/assemble.log 2>&1
           fi
           ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
             out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1
           {
             echo "--- probe ---"

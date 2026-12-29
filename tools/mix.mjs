@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const cues = JSON.parse(fs.readFileSync('src/audio/cues.json', 'utf8'));
+const { TOTAL_FRAMES, FPS } = await import('../out/score.mjs');
+const totalSeconds = (TOTAL_FRAMES / FPS).toFixed(3);
 if (!cues.length) {
   console.error('No cues. Run tools/audio.mjs first.');
   process.exit(1);
@@ -22,6 +24,6 @@ const parts = cues.map((c, i) => {
 const mixInputs = cues.map((_, i) => `[a${i}]`).join('');
 const graph = `${parts.join(';')};${mixInputs}amix=inputs=${cues.length}:normalize=0:dropout_transition=0:duration=longest[mixed];[mixed]loudnorm=I=-14:TP=-1.5:LRA=9[out]`;
 
-args.push('-filter_complex', graph, '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', 'out/mix.m4a');
+args.push('-filter_complex', graph, '-map', '[out]', '-t', totalSeconds, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', 'out/mix.m4a');
 execFileSync('ffmpeg', args, { stdio: 'inherit' });
 console.log('master audio ready: out/mix.m4a');
