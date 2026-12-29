@@ -15,6 +15,14 @@ on:
         description: Assemble only — reuse chunk artifacts from this render run
         default: ''
         required: false
+      audio_run_id:
+        description: Assemble only — take the audio from this run (blank = same as assemble_run_id)
+        default: ''
+        required: false
+      audio_only:
+        description: Only rebuild the master audio
+        default: 'false'
+        required: false
 
 concurrency:
   group: render-${{ github.ref }}
@@ -67,7 +75,7 @@ jobs:
 
   chunk:
     needs: prep
-    if: inputs.assemble_run_id == ''
+    if: inputs.assemble_run_id == '' && inputs.audio_only != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -129,7 +137,7 @@ jobs:
 
   assemble:
     needs: [prep, chunk, audio]
-    if: always() && (inputs.assemble_run_id != '' || needs.chunk.result == 'success')
+    if: always() && inputs.audio_only != 'true' && (inputs.assemble_run_id != '' || needs.chunk.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -150,7 +158,7 @@ jobs:
         with:
           name: master-audio
           path: artifacts/master-audio
-          run-id: ${{ inputs.assemble_run_id || github.run_id }}
+          run-id: ${{ inputs.audio_run_id || inputs.assemble_run_id || github.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Concatenate and mux
         run: |
