@@ -16,7 +16,8 @@ cues.forEach((c) => args.push('-i', `public/${c.file}`));
 
 const parts = cues.map((c, i) => {
   const ms = Math.round((c.atFrame / 60) * 1000);
-  return `[${i}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,volume=${c.gain},adelay=${ms}|${ms}[a${i}]`;
+  const tempo = c.rate && c.rate !== 1 ? `atempo=${c.rate},` : '';
+  return `[${i}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,${tempo}volume=${c.gain},adelay=${ms}|${ms}[a${i}]`;
 });
 const mixInputs = cues.map((_, i) => `[a${i}]`).join('');
 const graph = `${parts.join(';')};${mixInputs}amix=inputs=${cues.length}:normalize=0:dropout_transition=0:duration=longest[mixed];[mixed]loudnorm=I=-14:TP=-1.5:LRA=9[out]`;

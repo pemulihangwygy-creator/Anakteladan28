@@ -10,7 +10,7 @@ export const Soundtrack: React.FC = () => (
   <>
     {cues.map((cue, i) => (
       <Sequence key={`${cue.file}-${cue.atFrame}-${i}`} from={cue.atFrame} durationInFrames={Math.max(1, cue.frames)} layout="none" name={cue.label ?? cue.file}>
-        <Audio src={staticFile(cue.file)} volume={cue.gain} />
+        <Audio src={staticFile(cue.file)} volume={cue.gain} playbackRate={cue.rate ?? 1} />
       </Sequence>
     ))}
   </>

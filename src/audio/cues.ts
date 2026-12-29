@@ -6,6 +6,7 @@ export type Cue = {
   frames: number;
   gain: number;
   kind: 'vo' | 'music' | 'sfx';
+  rate?: number;
   label?: string;
 };
 

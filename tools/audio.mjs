@@ -32,7 +32,7 @@ import {
   tome,
 } from './dsp.mjs';
 
-const { scenes, TOTAL_FRAMES, FPS } = await import('../out/score.mjs');
+const { scenes, TOTAL_FRAMES, FPS, VO_RATE } = await import('../out/score.mjs');
 
 const OUT = 'public/audio';
 fs.mkdirSync(OUT, { recursive: true });
@@ -353,6 +353,7 @@ scenes.forEach((s) => {
     atFrame: s.voStart,
     frames: s.voFrames,
     gain: 1,
+    rate: VO_RATE,
     kind: 'vo',
     label: `${s.id} vo`,
   });
