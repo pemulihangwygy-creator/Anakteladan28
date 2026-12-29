@@ -44,7 +44,7 @@ const report = run('ffmpeg', [
   '-i',
   'out/premix.wav',
   '-af',
-  'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
+  'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json',
   '-f',
   'null',
   '-',
@@ -54,7 +54,7 @@ console.log('measured:', json.input_i, 'LUFS /', json.input_tp, 'dBTP');
 
 // ---- pass 2: linear normalisation to the target ------------------------------
 const norm =
-  `loudnorm=I=-14:TP=-1.5:LRA=11:linear=true` +
+  `loudnorm=I=-14:TP=-2.0:LRA=11:linear=true` +
   `:measured_I=${json.input_i}:measured_TP=${json.input_tp}` +
   `:measured_LRA=${json.input_lra}:measured_thresh=${json.input_thresh}` +
   `:offset=${json.target_offset}`;
