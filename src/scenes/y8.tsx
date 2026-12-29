@@ -26,9 +26,9 @@ const ROWS: { n: string; title: string; year: string; glyph: GlyphKind; ref: str
 
 export const Y8: React.FC = () => {
   const { frame, D, beat } = useScene();
-  const head = beat(2, D * 0.36, 12, 14);
+  const head = beat(2, D * 0.5, 12, 16);
   const rows = beat(6, D * 0.88, 12, 16);
-  const footer = beat(D * 0.62, D - 6, 14, 16);
+  const footer = beat(D * 0.46, D - 6, 14, 16);
 
   return (
     <AbsoluteFill>

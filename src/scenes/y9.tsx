@@ -8,9 +8,9 @@ import { useScene } from './beats';
 
 export const Y9: React.FC = () => {
   const { frame, D, beat } = useScene();
-  const top = beat(2, D * 0.3, 12, 12);
-  const cta = beat(D * 0.28, D - 4, 14, 26);
-  const closing = beat(D * 0.62, D - 4, 14, 24);
+  const top = beat(2, D * 0.74, 12, 18);
+  const cta = beat(D * 0.3, D - 4, 14, 24);
+  const closing = beat(D * 0.58, D - 4, 14, 24);
   const fadeOut = interpolate(frame, [D - 42, D], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
@@ -67,7 +67,7 @@ export const Y9: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 830,
+            top: 812,
             left: M.side,
             right: M.side,
             border: '1.4px solid rgba(244,236,224,0.22)',
@@ -129,7 +129,7 @@ export const Y9: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 1420,
+            top: 1400,
             left: M.side,
             right: M.side,
             display: 'flex',

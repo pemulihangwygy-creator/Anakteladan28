@@ -1005,6 +1005,19 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
         <path d="M 900 706 C 800 696, 700 736, 600 716" fill="none" stroke={C.tealLight} strokeWidth={2.4} strokeOpacity={0.55} strokeDasharray="10 8" />
       </g>
 
+      {/* depth scale closes the cross section */}
+      <g opacity={0.75 * water}>
+        <line x1={0} y1={636} x2={1040} y2={636} stroke={ink} strokeOpacity={0.3} strokeWidth={1.4} />
+        {[0, 1, 2, 3].map((k) => (
+          <g key={k}>
+            <line x1={split + 30} y1={surfaceY + 90 + k * 100} x2={split + 52} y2={surfaceY + 90 + k * 100} stroke={ink} strokeOpacity={0.3} strokeWidth={1.2} />
+            <text x={split + 62} y={surfaceY + 96 + k * 100} fontFamily={SANS} fontSize={13} fontWeight={600} letterSpacing={1} fill={mute}>
+              {k * 100} m
+            </text>
+          </g>
+        ))}
+      </g>
+
       {/* internal labels */}
       <g opacity={clamp01(water * 1.2)}>
         <text x={22} y={surfaceY + 76} fontFamily={SANS} fontSize={20} fontWeight={700} letterSpacing={2.6} fill={mute}>
@@ -1425,9 +1438,9 @@ export const MiniGlyph: React.FC<{ kind: GlyphKind; progress?: number; size?: nu
         ) : null}
         {kind === 'seas' ? (
           <g>
-            <WaveLine y={26} width={56} amplitude={4} wavelength={26} color={ink} strokeWidth={2.1} opacity={0.85} />
-            <WaveLine y={38} width={56} amplitude={4} wavelength={22} phase={1.4} color={accent} strokeWidth={2.1} opacity={0.9} />
-            <line x1={32} y1={16} x2={32} y2={48} stroke={ink} strokeOpacity={0.35} strokeWidth={1.6} strokeDasharray="5 5" />
+            <path d="M 8 26 C 16 18, 24 34, 32 26 C 40 18, 48 34, 56 26" fill="none" stroke={ink} strokeOpacity={0.8} strokeWidth={2.2} strokeLinecap="round" />
+            <path d="M 8 38 C 16 30, 24 46, 32 38 C 40 30, 48 46, 56 38" fill="none" stroke={accent} strokeOpacity={0.9} strokeWidth={2.2} strokeLinecap="round" />
+            <line x1={32} y1={14} x2={32} y2={50} stroke={ink} strokeOpacity={0.3} strokeWidth={1.5} strokeDasharray="4 5" />
           </g>
         ) : null}
         {kind === 'universe' ? (
