@@ -127,16 +127,16 @@ export const Figure: React.FC<{
 
   const torso = curve(
     [
-      [p.shoulderL[0] - span * 0.1, p.shoulderL[1] + torsoH * 0.04],
-      [shoulderMid[0] - span * 0.46, shoulderMid[1] + torsoH * 0.26],
-      [p.waist[0] - span * 0.37, p.waist[1] - torsoH * 0.02],
-      [hipMid[0] - span * 0.43, hipMid[1] + torsoH * 0.14],
-      [hipMid[0] - span * 0.4, hipMid[1] + torsoH * 0.36],
-      [hipMid[0] + span * 0.4, hipMid[1] + torsoH * 0.36],
-      [hipMid[0] + span * 0.43, hipMid[1] + torsoH * 0.12],
-      [p.waist[0] + span * 0.38, p.waist[1] - torsoH * 0.04],
-      [shoulderMid[0] + span * 0.48, shoulderMid[1] + torsoH * 0.24],
-      [p.shoulderR[0] + span * 0.1, p.shoulderR[1] + torsoH * 0.04],
+      [p.shoulderL[0] - span * 0.12, p.shoulderL[1] + torsoH * 0.05],
+      [shoulderMid[0] - span * 0.53, shoulderMid[1] + torsoH * 0.2],
+      [p.waist[0] - span * 0.42, p.waist[1] - torsoH * 0.04],
+      [hipMid[0] - span * 0.46, hipMid[1] + torsoH * 0.2],
+      [hipMid[0] - span * 0.44, hipMid[1] + torsoH * 0.44],
+      [hipMid[0] + span * 0.44, hipMid[1] + torsoH * 0.44],
+      [hipMid[0] + span * 0.46, hipMid[1] + torsoH * 0.16],
+      [p.waist[0] + span * 0.43, p.waist[1] - torsoH * 0.06],
+      [shoulderMid[0] + span * 0.55, shoulderMid[1] + torsoH * 0.18],
+      [p.shoulderR[0] + span * 0.12, p.shoulderR[1] + torsoH * 0.05],
       [p.neck[0] + headR * 0.5, p.neck[1] - headR * 0.06],
       [p.neck[0] - headR * 0.5, p.neck[1] - headR * 0.06],
     ],
@@ -185,7 +185,7 @@ export const Figure: React.FC<{
     return out;
   }, [p, torsoH, span, rimSide]);
 
-  const handSize = span * 0.62;
+  const handSize = span * 0.5;
 
   return (
     <g>
@@ -224,6 +224,10 @@ export const Figure: React.FC<{
       </defs>
 
       {groundY ? <ellipse cx={hipMid[0]} cy={groundY} rx={span * 0.9} ry={span * 0.16} fill="#05060A" opacity={0.55} filter="url(#soft)" /> : null}
+
+      {/* deltoids, drawn under the coat mass so the sleeves read as joined */}
+      <path d={blob(p.shoulderL[0], p.shoulderL[1] + span * 0.06, span * 0.2, span * 0.24, 3, 0.08, 12)} fill={shade(suit, -0.46)} />
+      <path d={blob(p.shoulderR[0], p.shoulderR[1] + span * 0.06, span * 0.21, span * 0.25, 7, 0.08, 12)} fill={shade(suit, 0.08)} />
 
       {/* far arm */}
       <path d={limb(p.shoulderL, p.elbowL, span * 0.21, span * 0.16, -span * 0.03)} fill={shade(suit, -0.5)} />
@@ -358,6 +362,22 @@ export const Figure: React.FC<{
         />
       ) : null}
       <path d={blob(p.head[0] - headR * 0.12, p.head[1] + headR * 0.14, headR * 0.13, headR * 0.2, 4, 0.1, 10)} fill={shade(skin, -0.34)} opacity={0.75} />
+      {/* cheek / temple shading turns the oval into a head */}
+      <path
+        d={curve(
+          [
+            [p.head[0] + headR * 0.1, p.head[1] - headR * 0.5],
+            [p.head[0] + headR * 0.62, p.head[1] - headR * 0.05],
+            [p.head[0] + headR * 0.5, p.head[1] + headR * 0.55],
+            [p.head[0] + headR * 0.05, p.head[1] + headR * 0.88],
+          ],
+          false,
+        )}
+        stroke="rgba(60,32,20,0.28)"
+        strokeWidth={headR * 0.22}
+        fill="none"
+        filter="url(#soft)"
+      />
       {glasses ? (
         <g stroke={shade(suit, 0.55)} strokeWidth={Math.max(1.1, headR * 0.045)} fill="none" opacity={0.88}>
           <path d={`M ${p.head[0] - headR * 0.46} ${p.head[1] + headR * 0.02} Q ${p.head[0] - headR * 0.08} ${p.head[1] + headR * 0.14} ${p.head[0] + headR * 0.3} ${p.head[1]}`} />

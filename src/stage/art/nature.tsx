@@ -90,9 +90,12 @@ export const MountainWall: React.FC<{
       const h0 = profile(x);
       const h1 = profile(x + step);
       const slope = (h1 - h0) / step;
-      const drop = 130 + Math.abs(slope) * 70;
+      // a plane that follows the fall line, fading out before it reaches the base
+      const drop = 70 + Math.abs(slope) * 40;
+      const midX = (x + x + step) / 2;
+      const midY = base - (h0 + h1) / 2 + drop;
       out.push({
-        d: `M ${x} ${base - h0} L ${x + step} ${base - h1} L ${x + step} ${base - Math.min(h0, h1) + drop} L ${x} ${base - Math.min(h0, h1) + drop} Z`,
+        d: `M ${x} ${base - h0} L ${x + step} ${base - h1} L ${midX + step * 0.2} ${midY} L ${midX - step * 0.2} ${midY + 8} Z`,
         lit: Math.max(-1, Math.min(1, -slope)),
       });
     }
@@ -140,12 +143,12 @@ export const MountainWall: React.FC<{
       <path d={path} fill={`url(#rk${uid})`} filter="url(#paint)" />
       <g clipPath={`url(#cm${uid})`}>
         {facets.map((f, i) => (
-          <path key={i} d={f.d} fill="#000" opacity={0.16 - f.lit * 0.13} filter="url(#paintFine)" />
+          <path key={i} d={f.d} fill="#000" opacity={0.1 - f.lit * 0.09} filter="url(#paintSoft)" />
         ))}
         {facets
           .filter((f) => f.lit > 0.05)
           .map((f, i) => (
-            <path key={`l${i}`} d={f.d} fill={rock[2]} opacity={f.lit * 0.16} filter="url(#paintFine)" />
+            <path key={`l${i}`} d={f.d} fill={rock[2]} opacity={f.lit * 0.12} filter="url(#paintSoft)" />
           ))}
         {caps.map((c, i) => (
           <path key={i} d={c} fill="#EEF4FA" opacity={0.92} filter="url(#paintFine)" />

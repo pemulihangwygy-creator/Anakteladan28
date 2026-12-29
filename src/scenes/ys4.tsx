@@ -174,6 +174,12 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
             <ellipse cx={540} cy={GROUND + 700} rx={330} ry={210} fill="#FF9A4A" opacity={0.26} filter="url(#bloomSoft)" />
           </g>
           <path d={crust} fill="none" stroke="#0B0704" strokeWidth={2.5} opacity={0.5} />
+          {/* turf line, broken by rocks, so the cutaway has a lip instead of a ruled edge */}
+          <path d={curve([[-100, GROUND + 32], [240, GROUND + 22], [560, GROUND + 40], [860, GROUND + 24], [1180, GROUND + 36]], false)} stroke="#1B2416" strokeWidth={20} fill="none" opacity={0.9} />
+          <path d={curve([[-100, GROUND + 26], [240, GROUND + 16], [560, GROUND + 34], [860, GROUND + 18], [1180, GROUND + 30]], false)} stroke="#3A4A2A" strokeWidth={7} fill="none" opacity={0.6} />
+          {Array.from({ length: 12 }, (_, i) => (
+            <ellipse key={i} cx={60 + i * 92} cy={GROUND + 40 + (i % 3) * 9} rx={16 + (i % 4) * 7} ry={7 + (i % 3) * 3} fill="#20281A" opacity={0.7} />
+          ))}
 
           {/* buoyancy vectors */}
           {[-190, 0, 190].map((dx, i) => (
