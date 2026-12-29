@@ -37,3 +37,11 @@
 - A plate whose `viewBox` is cropped must **not** set `overflow: visible`, or the art bleeds over stats and verse.
 - Keep diagram annotations inside the SVG. Overlay `NoteLine`/`DiagramLabel` rows always collide with art.
 - No on-screen page counters or "n / 9" footers anywhere: the brief forbids progress indicators.
+
+## Episode 001 — SHIPPED
+- Master: `delivery/Anakteladan28_1080p60.mp4`, 23.2 MB, 1080x1920, 60 fps, H.264 + AAC 48 kHz stereo,
+  10320 frames = 172.02 s. Video and audio tracks now end together (`-shortest`).
+- Drive: video `1eOySmixvdYSkXYW9DqI9lqnZzdxD9Wig`, YouTube package `1HTWUBYuZWXKgRiBbLKurTRtcZF2p7x1E`.
+- Scene map and beat timings are in `src/scenes/score` + the y1..y9 files; timeline total lives in `out/score.mjs`.
+- Episode 002 checklist: read this file first, reuse `preview.yml` for stills, `render.yml` for chunks,
+  the `Visual review` assemble lane only as a rescue path.
