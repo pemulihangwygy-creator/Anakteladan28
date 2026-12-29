@@ -1,0 +1,79 @@
+[vo] 9 paragraphs, 349 words
+[vo] decoding reference ...
+[vo] + ffmpeg -y -i voicebank/anakteladan28-voice-00-sample.mp3 -vn -ac 1 -ar 24000 /tmp/tmp46pb1c7s.wav
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mp3, from 'voicebank/anakteladan28-voice-00-sample.mp3':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Duration: 00:00:14.64, start: 0.023021, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 48000 Hz, stereo, fltp, 192 kb/s, start 0.023021
+    Metadata:
+      encoder         : Lavc63.1.
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to '/tmp/tmp46pb1c7s.wav':
+  Metadata:
+    ISFT            : Lavf62.3.100
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+    Metadata:
+      encoder         : Lavc62.11.100 pcm_s16le
+[out#0/wav @ 0x5565502baf80] video:0KiB audio:686KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.011100%
+size=     686KiB time=00:00:14.64 bitrate= 384.0kbits/s speed= 669x elapsed=0:00:00.02    
+[vo] reference clip: 14.20s -> /tmp/tmp65ea15fm.wav
+[vo] trying checkpoint VesperGrovemane/f5_indo :: f5_indo/f5_indo.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[vo] checkpoint: /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/f5_indo.pt
+[vo] vocab: /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/vocab.txt
+[vo] device: cpu
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/f5_indo.pt 
+
+[vo] synthesizing paragraph 1/9 (42 words)
+[vo] Converting audio...
+[vo] Audio is over 12s, clipping short. (2)
+[vo] No reference text provided, transcribing reference audio...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 139/587 [00:00<00:00, 1312.03it/s]Loading weights:  46%|████▌     | 271/587 [00:00<00:00, 1300.64it/s]Loading weights:  68%|██████▊   | 402/587 [00:00<00:00, 1153.13it/s]Loading weights:  88%|████████▊ | 519/587 [00:00<00:00, 1148.14it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1174.69it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchaudio/_torchcodec.py", line 82, in load_with_torchcodec
+    from torchcodec.decoders import AudioDecoder
+ModuleNotFoundError: No module named 'torchcodec'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Anakteladan28/Anakteladan28/scripts/generate_vo.py", line 208, in <module>
+    main()
+  File "/home/runner/work/Anakteladan28/Anakteladan28/scripts/generate_vo.py", line 178, in main
+    wav, sr_out, _ = model.infer(
+                     ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/api.py", line 115, in infer
+    wav, sr, spec = infer_process(
+                    ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/utils_infer.py", line 396, in infer_process
+    audio, sr = torchaudio.load(ref_audio)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchaudio/__init__.py", line 86, in load
+    return load_with_torchcodec(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torchaudio/_torchcodec.py", line 84, in load_with_torchcodec
+    raise ImportError(
+ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.
