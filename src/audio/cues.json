@@ -3,25 +3,9 @@
     "file": "audio/bed.mp3",
     "atFrame": 0,
     "frames": 10750,
-    "gain": 0.34,
+    "gain": 0.3,
     "kind": "music",
     "label": "score bed"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 1,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y1 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 11,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y1 marker"
   },
   {
     "file": "vo/vo01.mp3",
@@ -33,54 +17,6 @@
     "label": "y1 vo"
   },
   {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 53,
-    "frames": 9,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "hook tick"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 178,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y1 whoosh"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 631,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y1 bell"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 710,
-    "frames": 168,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "title bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 889,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y2 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 899,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y2 marker"
-  },
-  {
     "file": "vo/vo02.mp3",
     "atFrame": 904,
     "frames": 1466,
@@ -88,54 +24,6 @@
     "rate": 1.229,
     "kind": "vo",
     "label": "y2 vo"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 1189,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y2 whoosh"
-  },
-  {
-    "file": "audio/sfx-scratch.mp3",
-    "atFrame": 1370,
-    "frames": 30,
-    "gain": 0.22,
-    "kind": "sfx",
-    "label": "ridge draw"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 1822,
-    "frames": 9,
-    "gain": 0.18,
-    "kind": "sfx",
-    "label": "chronology"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 1989,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y2 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 2396,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y3 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 2406,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y3 marker"
   },
   {
     "file": "vo/vo03.mp3",
@@ -147,46 +35,6 @@
     "label": "y3 vo"
   },
   {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 2681,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y3 whoosh"
-  },
-  {
-    "file": "audio/sfx-thud.mp3",
-    "atFrame": 2738,
-    "frames": 42,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "supernova"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 3440,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y3 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 3827,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y4 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 3837,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y4 marker"
-  },
-  {
     "file": "vo/vo04.mp3",
     "atFrame": 3842,
     "frames": 1141,
@@ -194,54 +42,6 @@
     "rate": 1.229,
     "kind": "vo",
     "label": "y4 vo"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 4062,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y4 whoosh"
-  },
-  {
-    "file": "audio/sfx-thud.mp3",
-    "atFrame": 4228,
-    "frames": 42,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "root drop"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 4535,
-    "frames": 21,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "dimension"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 4686,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y4 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 5009,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y5 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 5019,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y5 marker"
   },
   {
     "file": "vo/vo05.mp3",
@@ -253,54 +53,6 @@
     "label": "y5 vo"
   },
   {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 5254,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y5 whoosh"
-  },
-  {
-    "file": "audio/sfx-drop.mp3",
-    "atFrame": 5328,
-    "frames": 33,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "surface"
-  },
-  {
-    "file": "audio/sfx-drop.mp3",
-    "atFrame": 5648,
-    "frames": 33,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "barrier"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 5905,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y5 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 6240,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y6 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 6250,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y6 marker"
-  },
-  {
     "file": "vo/vo06.mp3",
     "atFrame": 6255,
     "frames": 1069,
@@ -308,46 +60,6 @@
     "rate": 1.229,
     "kind": "vo",
     "label": "y6 vo"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 6461,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y6 whoosh"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 6739,
-    "frames": 132,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "expansion"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 7046,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y6 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 7350,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y7 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 7360,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y7 marker"
   },
   {
     "file": "vo/vo07.mp3",
@@ -359,70 +71,6 @@
     "label": "y7 vo"
   },
   {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 7585,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y7 whoosh"
-  },
-  {
-    "file": "audio/sfx-drop.mp3",
-    "atFrame": 7585,
-    "frames": 33,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "evaporation"
-  },
-  {
-    "file": "audio/sfx-drop.mp3",
-    "atFrame": 7844,
-    "frames": 33,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "condensation"
-  },
-  {
-    "file": "audio/sfx-paper.mp3",
-    "atFrame": 8080,
-    "frames": 38,
-    "gain": 0.18,
-    "kind": "sfx",
-    "label": "steps"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 8207,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y7 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 8529,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y8 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 8539,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y8 marker"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8541,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 1"
-  },
-  {
     "file": "vo/vo08.mp3",
     "atFrame": 8548,
     "frames": 1083,
@@ -432,86 +80,6 @@
     "label": "y8 vo"
   },
   {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8550,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 2"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8559,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 3"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8568,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 4"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8577,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 5"
-  },
-  {
-    "file": "audio/sfx-tick.mp3",
-    "atFrame": 8586,
-    "frames": 9,
-    "gain": 0.16,
-    "kind": "sfx",
-    "label": "ledger 6"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 8756,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y8 whoosh"
-  },
-  {
-    "file": "audio/sfx-thud.mp3",
-    "atFrame": 9348,
-    "frames": 42,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "1400 years"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 9349,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y8 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 9668,
-    "frames": 132,
-    "gain": 0.3,
-    "kind": "sfx",
-    "label": "y9 swell"
-  },
-  {
-    "file": "audio/sfx-marker.mp3",
-    "atFrame": 9678,
-    "frames": 21,
-    "gain": 0.24,
-    "kind": "sfx",
-    "label": "y9 marker"
-  },
-  {
     "file": "vo/vo09.mp3",
     "atFrame": 9687,
     "frames": 883,
@@ -519,37 +87,5 @@
     "rate": 1.229,
     "kind": "vo",
     "label": "y9 vo"
-  },
-  {
-    "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 9867,
-    "frames": 51,
-    "gain": 0.26,
-    "kind": "sfx",
-    "label": "y9 whoosh"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 10087,
-    "frames": 168,
-    "gain": 0.22,
-    "kind": "sfx",
-    "label": "cta bell"
-  },
-  {
-    "file": "audio/sfx-bell.mp3",
-    "atFrame": 10340,
-    "frames": 168,
-    "gain": 0.2,
-    "kind": "sfx",
-    "label": "y9 bell"
-  },
-  {
-    "file": "audio/sfx-swell.mp3",
-    "atFrame": 10446,
-    "frames": 132,
-    "gain": 0.14,
-    "kind": "sfx",
-    "label": "outro swell"
   }
 ]

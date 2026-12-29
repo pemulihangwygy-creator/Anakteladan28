@@ -59,8 +59,8 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
       ) : null}
 
       {/* matter thrown outward, some of it straight at the lens */}
-      <Embers count={54} seed={17} origin={[540, 880]} spread={620} rise={-900} tint="#FFB469" size={3.1} speed={1.5} />
-      <Embers count={26} seed={23} origin={[540, 900]} spread={880} rise={-1500} tint="#FFE1B4" size={1.9} speed={2.1} />
+      <Embers count={48} seed={17} origin={[540, 880]} spread={620} rise={-900} tint="#FFCE93" size={2.2} speed={1.5} />
+      <Embers count={30} seed={23} origin={[540, 900]} spread={880} rise={-1500} tint="#FFF0D6" size={1.4} speed={2.1} />
       <Mist y={540} height={760} opacity={0.16 + nova * 0.12} tint="#7C6AA8" seed={9} />
       <Dust count={30} seed={41} width={1080} height={1200} size={1.7} tint="#CFD8FF" speed={0.22} top={100} opacity={0.5} />
 

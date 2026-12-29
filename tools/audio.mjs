@@ -1,8 +1,12 @@
 /**
- * Builds the full sound design for the episode:
- *   1. a cue-sheet driven music bed (composed to the picture)
- *   2. hand-designed sound effects
- *   3. src/audio/cues.json — one source of truth for Studio and for the master mix
+ * Builds the episode audio plan:
+ *   1. the composed score bed, written to public/audio/bed.mp3
+ *   2. a picture-locked sound plan of *slots* (ambience beds + foley hits) that
+ *      tools/mix.mjs fills from real recordings in assets/sfx/
+ *   3. src/audio/cues.json  — vo + music only, for Studio playback
+ *      src/audio/sfx-plan.json — every ambience/foley slot with its exact frame
+ *
+ * No sound effect is synthesised here. A slot with no recording stays empty.
  *
  * Run: node tools/audio.mjs   (needs out/score.mjs from `npm run score`)
  */
@@ -160,192 +164,87 @@ write('bed.mp3', bedTail, 192);
 
 const sfxDir = OUT;
 
-const design = {
-  swell: () => {
-    const s = buf(2.2);
-    const r = rng(11);
-    const bp = svf(700, 0.9, 'bp');
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const p = t / 2.2;
-      const env = Math.pow(p, 1.7) * (1 - Math.pow(p, 6));
-      const cut = 180 + p * 1500;
-      const n = bp((r() - 0.5) * 2) * env;
-      const tone = Math.sin(2 * Math.PI * (cut * 0.9) * t) * 0.05 * env;
-      s.data[0][i] += (n + tone) * 0.5;
-      s.data[1][i] += (n + tone) * 0.48;
-    }
-    return reverb(s, { mix: 0.3, room: 0.6 });
-  },
-  whoosh: () => {
-    const s = buf(0.85);
-    const r = rng(23);
-    let phase = 0;
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const p = t / 0.85;
-      const cut = 2600 * Math.pow(1 - p, 2.1) + 320;
-      const bp = svf(cut, 0.7, 'bp');
-      phase += 1;
-      const env = Math.sin(Math.PI * Math.pow(p, 0.7)) * (1 - p * 0.3);
-      const v = bp((r() - 0.5) * 2) * env;
-      s.data[0][i] += v * 0.62;
-      s.data[1][i] += v * 0.55;
-    }
-    return reverb(s, { mix: 0.2, room: 0.5 });
-  },
-  marker: () => {
-    const s = buf(0.34);
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const env = expDecay(t, 0.045) * Math.min(1, t / 0.0012);
-      const v = Math.sin(2 * Math.PI * 838 * t) * 0.55 + Math.sin(2 * Math.PI * 1651 * t) * 0.3 + Math.sin(2 * Math.PI * 241 * t) * 0.2;
-      s.data[0][i] += v * env * 0.42;
-      s.data[1][i] += v * env * 0.4;
-    }
-    return s;
-  },
-  tick: () => {
-    const s = buf(0.14);
-    const r = rng(31);
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const env = expDecay(t, 0.018);
-      const click = (r() - 0.5) * 2 * expDecay(t, 0.004);
-      const v = Math.sin(2 * Math.PI * 1320 * t) * 0.35 + click * 0.5;
-      s.data[0][i] += v * env * 0.34;
-      s.data[1][i] += v * env * 0.32;
-    }
-    return s;
-  },
-  thud: () => {
-    const s = buf(0.7);
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const f = 96 * Math.pow(0.55, t * 6);
-      const env = expDecay(t, 0.11) * Math.min(1, t / 0.004);
-      const v = Math.sin(2 * Math.PI * f * t) * env + Math.sin(2 * Math.PI * 48 * t) * expDecay(t, 0.22) * 0.5;
-      s.data[0][i] += v * 0.5;
-      s.data[1][i] += v * 0.47;
-    }
-    return s;
-  },
-  scratch: () => {
-    const s = buf(0.5);
-    const r = rng(47);
-    const bp = svf(2500, 1.2, 'bp');
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const trem = 0.5 + 0.5 * Math.sin(2 * Math.PI * 26 * t);
-      const env = Math.min(1, t / 0.04) * Math.max(0, 1 - t / 0.5);
-      const v = bp((r() - 0.5) * 2) * env * trem;
-      s.data[0][i] += v * 0.3;
-      s.data[1][i] += v * 0.26;
-    }
-    return s;
-  },
-  drop: () => {
-    const s = buf(0.55);
-    const r = rng(53);
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const f = 560 + 900 * Math.min(1, t / 0.06) - 240 * Math.max(0, t - 0.06);
-      const env = expDecay(t, 0.09) * Math.min(1, t / 0.002);
-      const v = Math.sin(2 * Math.PI * f * t) * env;
-      const splash = (r() - 0.5) * 2 * expDecay(t, 0.05) * 0.25 * Math.min(1, t / 0.01);
-      s.data[0][i] += (v + splash) * 0.34;
-      s.data[1][i] += (v + splash) * 0.3;
-    }
-    return reverb(s, { mix: 0.24, room: 0.5 });
-  },
-  paper: () => {
-    const s = buf(0.62);
-    const r = rng(67);
-    const bp = svf(1400, 0.9, 'bp');
-    for (let i = 0; i < s.n; i += 1) {
-      const t = i / SR;
-      const a = Math.exp(-Math.pow((t - 0.08) / 0.05, 2));
-      const b = Math.exp(-Math.pow((t - 0.3) / 0.07, 2)) * 0.7;
-      const v = bp((r() - 0.5) * 2) * (a + b);
-      s.data[0][i] += v * 0.3;
-      s.data[1][i] += v * 0.34;
-    }
-    return s;
-  },
-  bell: () => bell(tome('A4'), 2.8, { level: 0.34 }),
-};
-
-const sfxBuffers = {};
-Object.keys(design).forEach((name) => {
-  const b = normalize(fadeEdges(design[name](), 0.004, 0.12), 0.8);
-  sfxBuffers[name] = b;
-  write(`sfx-${name}.mp3`, b, 160);
-});
-
 /* ------------------------------------------------------------- cue sheet */
 
 const F = (sec) => Math.round(sec * FPS);
 const cues = [];
+const plan = [];
+
+/** Ambience beds, cut in on the move rather than on a whoosh. */
+const AMBIENCE = {
+  y1: { key: 'hall', label: 'large 1980s lecture hall room tone' },
+  y2: { key: 'quiet-room', label: 'intimate quiet room air, faint lens hum' },
+  y3: { key: 'cosmos', label: 'deep organic cosmic sub drone + distant rumble' },
+  y4: { key: 'altitude', label: 'high altitude wind over low tectonic rumble' },
+  y5: { key: 'hydrophone', label: 'underwater hydrophone, current, sparse bubbles' },
+  y6: { key: 'desert-night', label: 'night desert breeze' },
+  y7: { key: 'rain', label: 'field-recorded rain, distant thunder, stream' },
+  y8: { key: 'room-warm', label: 'quiet warm room, paper handling' },
+  y9: { key: 'dawn', label: 'still dawn air, very soft water' },
+};
 
 scenes.forEach((s) => {
   const startSec = s.from / FPS;
   const durSec = s.durationInFrames / FPS;
-  const push = (file, atSec, gain, kind, label) => {
-    const b = kind === 'sfx' ? sfxBuffers[file.replace('audio/sfx-', '').replace('.mp3', '')] : null;
-    const frames = kind === 'vo' ? s.voFrames : b ? Math.ceil(b.n / SR * FPS) : F(0.5);
-    cues.push({
-      file,
+  const amb = AMBIENCE[s.id];
+
+  // one ambience slot per scene, 0.9 s pre-roll so the bed is already there
+  plan.push({
+    kind: 'ambience',
+    key: amb.key,
+    label: amb.label,
+    scene: s.id,
+    atFrame: Math.max(0, F(s.from) - F(0.9)),
+    frames: F(durSec + 1.8),
+    fadeIn: 0.9,
+    fadeOut: 1.1,
+    gain: 0.7,
+    file: `assets/sfx/amb_${amb.key}.wav`,
+  });
+
+  // foley: only where a physical action actually happens on screen
+  const foley = (key, atSec, gain, label) =>
+    plan.push({
+      kind: 'foley',
+      key,
+      label,
+      scene: s.id,
       atFrame: F(atSec),
-      frames: frames || F(0.5),
+      fadeIn: 0.02,
+      fadeOut: 0.12,
       gain,
-      kind,
-      label: label ?? file,
+      file: `assets/sfx/fx_${key}.wav`,
     });
-  };
-
-  // entrance
-  push('audio/sfx-swell.mp3', startSec + 0.02, 0.3, 'sfx', `${s.id} swell`);
-  push('audio/sfx-marker.mp3', startSec + 0.18, 0.24, 'sfx', `${s.id} marker`);
-
-  // artwork reveal
-  push('audio/sfx-whoosh.mp3', startSec + durSec * 0.2, 0.26, 'sfx', `${s.id} whoosh`);
-
-  // citation bell lands with the verse plate
-  push('audio/sfx-bell.mp3', (s.voStart + Math.round(s.voFrames * 0.74)) / FPS, 0.2, 'sfx', `${s.id} bell`);
 
   if (s.id === 'y1') {
-    push('audio/sfx-tick.mp3', startSec + durSec * 0.06, 0.2, 'sfx', 'hook tick');
-    push('audio/sfx-bell.mp3', startSec + durSec * 0.8, 0.26, 'sfx', 'title bell');
+    foley('room-shift', startSec + durSec * 0.18, 0.24, 'audience settles');
+    foley('paper-turn', startSec + durSec * 0.64, 0.2, 'notes on the lectern');
+    foley('badge-click', startSec + F(26) / FPS, 0.16, 'badge lands');
   }
   if (s.id === 'y2') {
-    push('audio/sfx-scratch.mp3', startSec + durSec * 0.32, 0.22, 'sfx', 'ridge draw');
-    push('audio/sfx-tick.mp3', startSec + durSec * 0.62, 0.18, 'sfx', 'chronology');
+    foley('focus-motor', startSec + durSec * 0.3, 0.18, 'lens racks in');
+    foley('badge-click', startSec + durSec * 0.74, 0.14, 'stat appears');
   }
-  if (s.id === 'y3') push('audio/sfx-thud.mp3', startSec + durSec * 0.24, 0.3, 'sfx', 'supernova');
+  if (s.id === 'y3') {
+    foley('ember-hiss', startSec + durSec * 0.44, 0.26, 'core collapses');
+    foley('sub-thud', startSec + durSec * 0.46, 0.3, 'shockwave body');
+    foley('badge-click', startSec + durSec * 0.58, 0.14, 'badge lands');
+  }
   if (s.id === 'y4') {
-    push('audio/sfx-thud.mp3', startSec + durSec * 0.34, 0.26, 'sfx', 'root drop');
-    push('audio/sfx-marker.mp3', startSec + durSec * 0.6, 0.2, 'sfx', 'dimension');
+    foley('stone-rumble', startSec + durSec * 0.5, 0.26, 'the root settles');
+    foley('badge-click', startSec + durSec * 0.6, 0.14, 'badge lands');
   }
   if (s.id === 'y5') {
-    push('audio/sfx-drop.mp3', startSec + durSec * 0.26, 0.24, 'sfx', 'surface');
-    push('audio/sfx-drop.mp3', startSec + durSec * 0.52, 0.2, 'sfx', 'barrier');
+    foley('water-muffle', startSec + durSec * 0.12, 0.2, 'entering the water');
+    foley('bubble-run', startSec + durSec * 0.46, 0.16, 'fish pass the front');
   }
-  if (s.id === 'y6') push('audio/sfx-swell.mp3', startSec + durSec * 0.45, 0.16, 'sfx', 'expansion');
+  if (s.id === 'y6') foley('cloth-move', startSec + durSec * 0.5, 0.14, 'the observer shifts');
   if (s.id === 'y7') {
-    push('audio/sfx-drop.mp3', startSec + durSec * 0.2, 0.2, 'sfx', 'evaporation');
-    push('audio/sfx-drop.mp3', startSec + durSec * 0.42, 0.16, 'sfx', 'condensation');
-    push('audio/sfx-paper.mp3', startSec + durSec * 0.62, 0.18, 'sfx', 'steps');
+    foley('rain-surge', startSec + durSec * 0.36, 0.2, 'the squall arrives');
+    foley('stream', startSec + durSec * 0.7, 0.16, 'water in the channel');
   }
-  if (s.id === 'y8') {
-    for (let i = 0; i < 6; i += 1) {
-      push('audio/sfx-tick.mp3', startSec + (6 + i * 9) / FPS + 0.12, 0.16, 'sfx', `ledger ${i + 1}`);
-    }
-    push('audio/sfx-thud.mp3', startSec + durSec * 0.72, 0.2, 'sfx', '1400 years');
-  }
-  if (s.id === 'y9') {
-    push('audio/sfx-bell.mp3', startSec + durSec * 0.42, 0.22, 'sfx', 'cta bell');
-    push('audio/sfx-swell.mp3', startSec + durSec * 0.78, 0.14, 'sfx', 'outro swell');
-  }
+  if (s.id === 'y8') for (let i = 0; i < 6; i += 1) foley('card-slide', startSec + 0.42 + i * 0.62, 0.12, `recap card ${i + 1}`);
+  if (s.id === 'y9') foley('lantern', startSec + durSec * 0.6, 0.14, 'wick settles');
 
   // voice over
   cues.push({
@@ -363,15 +262,23 @@ cues.push({
   file: 'audio/bed.mp3',
   atFrame: 0,
   frames: Math.round(totalSeconds * FPS),
-  gain: 0.34,
+  gain: 0.3,
   kind: 'music',
   label: 'score bed',
 });
 
 cues.sort((a, b) => a.atFrame - b.atFrame);
 fs.writeFileSync('src/audio/cues.json', JSON.stringify(cues, null, 2) + '\n');
+plan.sort((a, b) => a.atFrame - b.atFrame);
+fs.writeFileSync('src/audio/sfx-plan.json', JSON.stringify(plan, null, 2) + '\n');
 
-const sfxBytes = Object.keys(design).length;
+const ambCount = plan.filter((p2) => p2.kind === 'ambience').length;
+const fxCount = plan.filter((p2) => p2.kind === 'foley').length;
+const have = new Set(
+  fs.existsSync('assets/sfx') ? fs.readdirSync('assets/sfx').map((f) => `assets/sfx/${f}`) : [],
+);
+const missing = Array.from(new Set(plan.map((p2) => p2.file))).filter((f) => !have.has(f));
 console.log(`music bed: ${totalSeconds.toFixed(2)}s, ${bars} bars @ ${BPM}bpm`);
-console.log(`sfx designed: ${sfxBytes}`);
-console.log(`cues: ${cues.length}`);
+console.log(`plan: ${ambCount} ambience beds, ${fxCount} foley hits`);
+console.log(`recordings present: ${plan.length - missing.length}/${plan.length} slots`);
+if (missing.length) console.log(`missing recordings:\n  ${missing.slice(0, 14).join('\n  ')}${missing.length > 14 ? '\n  …' : ''}`);

@@ -14,9 +14,9 @@ import type { SceneProps } from './types';
  */
 
 const SCHOOLS = [
-  { count: 9, seed: 3, cx: 250, cy: 1010, ax: 150, ay: 120, size: 40, side: -1 as const, speed: 0.5 },
-  { count: 7, seed: 8, cx: 830, cy: 1210, ax: 130, ay: 150, size: 34, side: 1 as const, speed: 0.42 },
-  { count: 5, seed: 14, cx: 300, cy: 700, ax: 190, ay: 90, size: 28, side: -1 as const, speed: 0.62 },
+  { count: 8, seed: 3, cx: 268, cy: 1010, ax: 120, ay: 120, size: 36, side: -1 as const, speed: 0.5 },
+  { count: 6, seed: 8, cx: 812, cy: 1210, ax: 104, ay: 150, size: 32, side: 1 as const, speed: 0.42 },
+  { count: 5, seed: 14, cx: 330, cy: 700, ax: 150, ay: 90, size: 25, side: -1 as const, speed: 0.62 },
 ];
 
 export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
@@ -68,7 +68,7 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
               const held = school.side < 0 ? Math.min(x, limit) : Math.max(x, limit);
               const squeeze = clamp01((Math.abs(held - limit) - 20) / 60);
               const drift2 = school.side * (1 - squeeze) * 26;
-              const px = held + drift2;
+              const px = Math.min(1010, Math.max(70, held + drift2));
               const dx = Math.cos(phase) * school.ax * f.amp;
               const flip = dx + drift2 > 0 ? 1 : -1;
               const stroke = Math.floor((phase * 2.4) % 2) === 0;
@@ -100,8 +100,8 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
       {/* the hero fish, nearer the lens and slightly ahead of the school */}
       {(() => {
         const phase = t * 0.55 + 1.2;
-        const x = 300 + Math.sin(phase) * 120;
-        const y = 980 + Math.sin(phase * 0.7) * 46;
+        const x = 430 + Math.sin(phase) * 150;
+        const y = 1130 + Math.sin(phase * 0.7) * 60;
         const flip = Math.cos(phase) > 0 ? 1 : -1;
         return (
           <Subject

@@ -27,9 +27,10 @@ export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
   );
 
   // the ridge plate opens out of the pad of the finger
-  const reveal = smooth(clamp01((frame - D * 0.34) / (D * 0.3)));
-  const iris = 6 + reveal * 138;
-  const feather = 10 + reveal * 26;
+  const reveal = smooth(clamp01((frame - D * 0.3) / (D * 0.46)));
+  const iris = 4 + reveal * 92;
+  const feather = 12 + reveal * 18;
+  const maskStops = `#000 ${iris}%, rgba(0,0,0,0.86) ${iris + feather * 0.55}%, rgba(0,0,0,0) ${iris + feather * 1.9}%`;
   const ridgeFocus = rack(frame, 2.6, 0, D * 0.2, D * 0.46);
   const mark = smooth(clamp01((frame - D * 0.66) / 26));
 
@@ -46,8 +47,8 @@ export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
         dof={ridgeFocus}
         drift={{ zoom: 0.00055, y: 0.08 }}
         style={{
-          maskImage: `radial-gradient(circle at 50% 46%, #000 ${iris}%, rgba(0,0,0,${1 - reveal * 0.15}) ${irs(iris, feather)}%, transparent ${irs(iris, feather * 2)}%)`,
-          WebkitMaskImage: `radial-gradient(circle at 50% 46%, #000 ${iris}%, rgba(0,0,0,${1 - reveal * 0.15}) ${irs(iris, feather)}%, transparent ${irs(iris, feather * 2)}%)`,
+          maskImage: `radial-gradient(circle at 50% 45%, ${maskStops})`,
+          WebkitMaskImage: `radial-gradient(circle at 50% 45%, ${maskStops})`,
         }}
       />
 
@@ -79,8 +80,3 @@ export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
     </Stage>
   );
 };
-
-/** iris helper: keeps the soft edge ahead of the hard one */
-function irs(iris: number, feather: number): number {
-  return Math.min(160, iris + feather);
-}

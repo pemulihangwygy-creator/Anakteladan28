@@ -45,13 +45,13 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
       <Subject
         scene="y1"
         name="fg"
-        x={466}
-        y={1692 + breath * 0.4}
-        height={862}
+        x={432}
+        y={1704 + breath * 0.4}
+        height={786}
         p={1}
         dof={focus}
         rot={-0.4 + settle * 0.6 + Math.sin(frame / 52) * 0.25}
-        shadow={{ rx: 132, ry: 26, opacity: 0.52 }}
+        shadow={{ rx: 118, ry: 22, opacity: 0.56 }}
       />
 
       {/* air between camera and subject */}

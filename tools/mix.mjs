@@ -1,60 +1,143 @@
 /**
- * Final master audio: mixes every cue from src/audio/cues.json with ffmpeg,
- * then normalises to -14 LUFS / -1.5 dBTP with a measured two-pass loudnorm.
- * Mirrors the Studio playback exactly.
+ * Master mix — five stems, no synthesised effects.
+ *
+ *   1. VO        public/vo/*.mp3, de-essed, high-passed, gently compressed
+ *   2. Ambience  assets/sfx/amb_<key>.wav, J-cut 0.9 s before each scene
+ *   3. Foley     assets/sfx/fx_<key>.wav, locked to src/audio/sfx-plan.json
+ *   4. Music     public/audio/bed.mp3, carved out of the VO's pocket
+ *   5. Master    sidechain ducking, two-pass loudnorm to -14 LUFS / -1.0 dBTP
+ *
+ * A slot whose recording is missing is simply silent — nothing is substituted.
  */
 import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 
+const cues = JSON.parse(fs.readFileSync('src/audio/cues.json', 'utf8'));
+const plan = fs.existsSync('src/audio/sfx-plan.json')
+  ? JSON.parse(fs.readFileSync('src/audio/sfx-plan.json', 'utf8'))
+  : [];
+const { TOTAL_FRAMES, FPS } = await import('../out/score.mjs');
+const totalSeconds = (TOTAL_FRAMES / FPS).toFixed(3);
+const has = (file) => fs.existsSync(file);
+
 const run = (bin, argv) => {
-  const r = spawnSync(bin, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(bin, argv, { encoding: 'utf8', maxBuffer: 96 * 1024 * 1024 });
   return `${r.stdout || ''}${r.stderr || ''}`;
 };
 
-const cues = JSON.parse(fs.readFileSync('src/audio/cues.json', 'utf8'));
-if (!cues.length) {
-  console.error('No cues. Run tools/audio.mjs first.');
-  process.exit(1);
-}
-const { TOTAL_FRAMES, FPS } = await import('../out/score.mjs');
-const totalSeconds = (TOTAL_FRAMES / FPS).toFixed(3);
+const inputs = [];
+const filters = [];
+let idx = 0;
 
-const args = ['-y', '-hide_banner', '-loglevel', 'error'];
-cues.forEach((c) => args.push('-i', `public/${c.file}`));
-
-const parts = cues.map((c, i) => {
+/* ---- 1. voice over ------------------------------------------------------ */
+const voCues = cues.filter((c) => c.kind === 'vo');
+const voLabels = [];
+voCues.forEach((c) => {
+  const file = `public/${c.file}`;
+  if (!has(file)) return;
+  inputs.push('-i', file);
   const ms = Math.round((c.atFrame / 60) * 1000);
   const tempo = c.rate && c.rate !== 1 ? `atempo=${c.rate},` : '';
-  return `[${i}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,${tempo}volume=${c.gain},adelay=${ms}|${ms}[a${i}]`;
+  filters.push(
+    `[${idx}:a]${tempo}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+      `highpass=f=80,equalizer=f=7000:t=q:w=1.6:g=-2.4,equalizer=f=2600:t=q:w=1.4:g=1.8,` +
+      `acompressor=threshold=-18dB:ratio=3:attack=12:release=180:makeup=2,` +
+      `volume=${c.gain},adelay=${ms}|${ms}[v${idx}]`,
+  );
+  voLabels.push(`v${idx}`);
+  idx += 1;
 });
-const mixInputs = cues.map((_, i) => `[a${i}]`).join('');
-const graph = `${parts.join(';')};${mixInputs}amix=inputs=${cues.length}:normalize=0:dropout_transition=0:duration=longest,atrim=0:${totalSeconds}[mixed]`;
+if (!voLabels.length) {
+  console.error('no narration found in public/vo');
+  process.exit(1);
+}
+filters.push(`${voLabels.map((l) => `[${l}]`).join('')}amix=inputs=${voLabels.length}:normalize=0:dropout_transition=0[vo]`);
 
-// ---- pass 1: render the flat mix, unnormalised -------------------------------
+/* ---- 2. ambience beds --------------------------------------------------- */
+const ambLabels = [];
+plan
+  .filter((p) => p.kind === 'ambience' && has(p.file))
+  .forEach((p) => {
+    inputs.push('-i', p.file);
+    const ms = Math.round((p.atFrame / 60) * 1000);
+    const dur = p.frames / 60;
+    filters.push(
+      `[${idx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+        `highpass=f=70,equalizer=f=1800:t=q:w=1.1:g=-2.5,` + // clear the VO pocket
+        `afade=t=in:st=0:d=${p.fadeIn},afade=t=out:st=${Math.max(0, dur - p.fadeOut)}:d=${p.fadeOut},` +
+        `atrim=0:${dur},volume=${p.gain},adelay=${ms}|${ms}[a${idx}]`,
+    );
+    ambLabels.push(`a${idx}`);
+    idx += 1;
+  });
+if (ambLabels.length) {
+  filters.push(`${ambLabels.map((l) => `[${l}]`).join('')}amix=inputs=${ambLabels.length}:normalize=0:dropout_transition=0[amb]`);
+}
+
+/* ---- 3. foley ----------------------------------------------------------- */
+const fxLabels = [];
+plan
+  .filter((p) => p.kind === 'foley' && has(p.file))
+  .forEach((p) => {
+    inputs.push('-i', p.file);
+    const ms = Math.round((p.atFrame / 60) * 1000);
+    filters.push(
+      `[${idx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+        `volume=${p.gain},adelay=${ms}|${ms}[f${idx}]`,
+    );
+    fxLabels.push(`f${idx}`);
+    idx += 1;
+  });
+if (fxLabels.length) {
+  filters.push(`${fxLabels.map((l) => `[${l}]`).join('')}amix=inputs=${fxLabels.length}:normalize=0:dropout_transition=0[fx]`);
+}
+
+/* ---- 4. music ----------------------------------------------------------- */
+const bed = 'public/audio/bed.mp3';
+if (!has(bed)) {
+  console.error('missing public/audio/bed.mp3');
+  process.exit(1);
+}
+inputs.push('-i', bed);
+const bedIdx = idx;
+idx += 1;
+const musicGain = cues.find((c) => c.kind === 'music')?.gain ?? 0.3;
+filters.push(
+  `[${bedIdx}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+    `highpass=f=90,equalizer=f=1600:t=q:w=1.0:g=-2.8,atrim=0:${totalSeconds},volume=${musicGain}[mus]`,
+);
+
+/* ---- 5. ducking and sum ------------------------------------------------- */
+// sidechaincompress: the narration pushes both beds out of its own way
+filters.push(`[mus][vo]sidechaincompress=threshold=0.05:ratio=6:attack=120:release=450:makeup=1[musd]`);
+let mixIn = '[musd][vo]';
+if (ambLabels.length) {
+  filters.push(`[amb][vo]sidechaincompress=threshold=0.05:ratio=5:attack=120:release=450:makeup=1[ambd]`);
+  mixIn += '[ambd]';
+}
+if (fxLabels.length) mixIn += '[fx]';
+filters.push(
+  `${mixIn}amix=inputs=${mixIn.match(/\[/g)?.length ?? 2}:normalize=0:dropout_transition=0:duration=longest,` +
+    `atrim=0:${totalSeconds},alimiter=limit=0.94:level=false[premix]`,
+);
+
 execFileSync(
   'ffmpeg',
-  [...args, '-filter_complex', graph, '-map', '[mixed]', '-c:a', 'pcm_f32le', '-ar', '48000', 'out/premix.wav'],
+  ['-y', '-hide_banner', '-loglevel', 'error', ...inputs, '-filter_complex', filters.join(';'),
+    '-map', '[premix]', '-c:a', 'pcm_f32le', '-ar', '48000', 'out/premix.wav'],
   { stdio: 'inherit' },
 );
 
-// ---- measure ----------------------------------------------------------------
+/* ---- 6. measure and normalise ------------------------------------------ */
 const report = run('ffmpeg', [
-  '-hide_banner',
-  '-nostats',
-  '-i',
-  'out/premix.wav',
-  '-af',
-  'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json',
-  '-f',
-  'null',
-  '-',
+  '-hide_banner', '-nostats', '-i', 'out/premix.wav',
+  '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json', '-f', 'null', '-',
 ]);
 const json = JSON.parse(report.slice(report.indexOf('{'), report.lastIndexOf('}') + 1));
 console.log('measured:', json.input_i, 'LUFS /', json.input_tp, 'dBTP');
 
-// ---- pass 2: linear normalisation to the target ------------------------------
 const norm =
-  `loudnorm=I=-14:TP=-2.0:LRA=11:linear=true` +
+  'loudnorm=I=-14:TP=-1.0:LRA=11:linear=true' +
   `:measured_I=${json.input_i}:measured_TP=${json.input_tp}` +
   `:measured_LRA=${json.input_lra}:measured_thresh=${json.input_thresh}` +
   `:offset=${json.target_offset}`;
@@ -62,22 +145,15 @@ const norm =
 execFileSync(
   'ffmpeg',
   ['-y', '-hide_banner', '-loglevel', 'error', '-i', 'out/premix.wav', '-af', norm,
-    '-t', totalSeconds, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', 'out/mix.m4a'],
+    '-t', totalSeconds, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', 'out/mix.m4a'],
   { stdio: 'inherit' },
 );
 
-// ---- verify -----------------------------------------------------------------
 const check = run('ffmpeg', [
-  '-hide_banner',
-  '-nostats',
-  '-i',
-  'out/mix.m4a',
-  '-af',
-  'loudnorm=print_format=summary',
-  '-f',
-  'null',
-  '-',
+  '-hide_banner', '-nostats', '-i', 'out/mix.m4a', '-af', 'loudnorm=print_format=summary', '-f', 'null', '-',
 ]);
 console.log((check.match(/Input Integrated:[^\n]*/) || ['Input Integrated: ?'])[0]);
 console.log((check.match(/Input True Peak:[^\n]*/) || ['Input True Peak: ?'])[0]);
+const silent = plan.filter((p) => !has(p.file)).length;
+if (silent) console.log(`slots left silent (no recording in assets/sfx): ${silent}`);
 console.log('master audio ready: out/mix.m4a');
