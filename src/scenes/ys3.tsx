@@ -7,61 +7,90 @@ import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { arc, clamp01, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
+const CY = 470;
+
 /**
- * Shot 03 — a massive star dies. There is no explosion sprite here: the core
- * swells, its light floods the frame, and then the frame is full of iron,
- * falling in long arcs toward the dark limb of a planet.
+ * Shot 03 — a massive star dies, and the iron it forged falls.
+ * The star is built from light only: a darkened limb, crawling granulation,
+ * prominence loops that arc off the edge, and one slow shock front. Then the
+ * frame fills with long, curved ember tracks heading for the planet below.
  */
 export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
   const base = camPath(frame, [
-    { at: 0, px: 40, py: -210, zoom: 1.28, rot: -1.2 },
-    { at: D * 0.3, px: 0, py: -80, zoom: 1.06, rot: -0.2 },
-    { at: D * 0.62, px: -10, py: 30, zoom: 0.96, rot: 0.4 },
-    { at: D, px: 20, py: 420, zoom: 1.1, rot: 0.9 },
+    { at: 0, px: 30, py: -190, zoom: 1.24, rot: -1.1 },
+    { at: D * 0.32, px: 0, py: -70, zoom: 1.05, rot: -0.2 },
+    { at: D * 0.64, px: -8, py: 40, zoom: 0.97, rot: 0.35 },
+    { at: D, px: 14, py: 380, zoom: 1.08, rot: 0.8 },
   ]);
   const cam = drift(base, frame, 2.6, 4);
 
-  const swell = smooth(clamp01(frame / (D * 0.55)));
-  const flare = smooth(clamp01((frame - D * 0.1) / (D * 0.3)));
-  const ringP = clamp01((frame - D * 0.18) / (D * 0.7));
-  const cy = 500;
+  const swell = smooth(clamp01(frame / (D * 0.6)));
+  const flare = smooth(clamp01((frame - D * 0.12) / (D * 0.3)));
+  const ringP = clamp01((frame - D * 0.2) / (D * 0.72));
 
-  // ember rain: long curved arcs crossing the whole frame
-  const embers = Array.from({ length: 30 }, (_, i) => {
-    const seed = i * 2.13;
-    const start = (i % 9) * 16;
-    const p = clamp01((frame - start) / (D * 0.85 - 40));
-    const a: [number, number] = [470 + Math.sin(seed * 3.1) * 300, 420 + Math.cos(seed * 2.3) * 180];
-    const b: [number, number] = [140 + ((i * 173) % 820), 1900 + (i % 4) * 30];
-    const pos = arc(p, a, b, 300 + (i % 5) * 90);
-    const tail = arc(Math.max(0, p - 0.045), a, b, 300 + (i % 5) * 90);
-    return { pos, tail, p, r: 1.5 + ((i * 7) % 5) * 0.7, hot: i % 4 === 0 };
+  // granulation cells: many small, uneven, slowly crawling
+  const cells = Array.from({ length: 54 }, (_, i) => {
+    const a = i * 2.399;
+    const rad = Math.sqrt(i / 54);
+    const wob = Math.sin(frame / 70 + i) * 0.02;
+    return {
+      x: 540 + Math.cos(a) * rad * 250 * (1 + wob),
+      y: CY + Math.sin(a) * rad * 200 * (1 + wob),
+      rx: 14 + ((i * 13) % 34),
+      ry: 8 + ((i * 7) % 20),
+      o: 0.05 + ((i * 11) % 9) * 0.012,
+    };
+  });
+
+  // prominences: loops that leave and return to the limb
+  const prom = Array.from({ length: 7 }, (_, i) => {
+    const a = -2.4 + i * 0.62 + Math.sin(frame / 180 + i) * 0.03;
+    const r = 214;
+    const x0 = 540 + Math.cos(a) * r;
+    const y0 = CY + Math.sin(a) * r * 0.86;
+    const ctl = r + 74 + Math.sin(frame / 60 + i * 1.7) * 22;
+    const x1 = 540 + Math.cos(a + 0.26) * r;
+    const y1 = CY + Math.sin(a + 0.26) * r * 0.86;
+    return {
+      d: `M ${x0} ${y0} Q ${540 + Math.cos(a + 0.13) * ctl} ${CY + Math.sin(a + 0.13) * ctl * 0.86} ${x1} ${y1}`,
+      o: 0.18 + ((i * 7) % 5) * 0.03,
+    };
+  });
+
+  const embers = Array.from({ length: 36 }, (_, i) => {
+    const seed = i * 1.71;
+    const start = Math.floor((i % 12) * 12);
+    const p = clamp01((frame - start) / (D * 0.8 - 30));
+    const a: [number, number] = [520 + Math.sin(seed * 3.7) * 340, 380 + Math.cos(seed * 2.9) * 210];
+    const b: [number, number] = [120 + ((i * 197) % 900), 1980 + (i % 5) * 26];
+    const lift = 300 + (i % 6) * 80;
+    return { pos: arc(p, a, b, lift), tail: arc(Math.max(0, p - 0.05), a, b, lift), p, r: 1.4 + ((i * 7) % 5) * 0.8, hot: i % 4 === 0 };
   });
 
   return (
     <Stage cam={cam} background="#04060B">
-      {/* ---- deep space --------------------------------------------------- */}
+      {/* ---- space -------------------------------------------------------- */}
       <Layer p={0.1} dof={5} style={{ inset: -60 }}>
         <div
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(80% 60% at 56% 26%, #43304E 0%, #232542 30%, #10182B 58%, #060A14 82%, #03050B 100%)',
+              'radial-gradient(75% 55% at 54% 24%, #3E2E4C 0%, #202442 30%, #0E1729 58%, #05080F 84%, #03050A 100%)',
           }}
         />
         <Plane>
           {Array.from({ length: 6 }, (_, i) => (
             <ellipse
               key={i}
-              cx={140 + i * 170}
-              cy={250 + (i % 3) * 240}
+              cx={120 + i * 180}
+              cy={260 + (i % 3) * 250}
               rx={340 - i * 26}
-              ry={120 + (i % 2) * 80}
+              ry={118 + (i % 2) * 80}
               fill={i % 2 ? '#7A5478' : '#44548A'}
-              opacity={0.09 + (i % 3) * 0.025}
-              style={{ filter: 'blur(38px)' }}
+              opacity={0.08 + (i % 3) * 0.022}
+              style={{ filter: 'blur(40px)' }}
               transform={`rotate(${-16 + i * 6} 540 460)`}
             />
           ))}
@@ -69,139 +98,134 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Stars count={170} seed={5} from={-60} to={1300} twinkle={0.5} />
       </Layer>
 
-      {/* ---- the star: light only, no hard circles ------------------------ */}
-      <Layer p={0.45} dof={2}>
+      {/* ---- the star ----------------------------------------------------- */}
+      <Layer p={0.45} dof={1.6}>
+        {/* halo */}
         <div
           style={{
             position: 'absolute',
-            left: 540 - 620,
-            top: cy - 620,
-            width: 1240,
-            height: 1240,
+            left: 540 - 700,
+            top: CY - 700,
+            width: 1400,
+            height: 1400,
             borderRadius: '50%',
             background:
-              'radial-gradient(circle, rgba(255,250,236,0.95) 0%, rgba(255,224,170,0.75) 12%, rgba(255,178,96,0.42) 26%, rgba(226,120,56,0.18) 44%, rgba(120,50,26,0.05) 66%, rgba(0,0,0,0) 82%)',
-            opacity: 0.55 + flare * 0.45,
-            filter: 'blur(6px)',
+              'radial-gradient(circle, rgba(255,235,205,0.34) 0%, rgba(255,196,130,0.22) 20%, rgba(226,120,56,0.12) 38%, rgba(110,44,24,0.05) 60%, rgba(0,0,0,0) 78%)',
+            opacity: 0.7 + flare * 0.3,
+            filter: 'blur(10px)',
             mixBlendMode: 'screen',
-            transform: `scale(${0.94 + swell * 0.12 + flare * 0.06})`,
+            transform: `scale(${0.98 + swell * 0.06})`,
           }}
         />
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }}>
-          {/* granulation: hot cells crawling on the surface */}
-          {Array.from({ length: 26 }, (_, i) => {
-            const a = i * 0.62 + frame / 140;
-            const rr = (24 + (i % 7) * 22) * (0.94 + swell * 0.1);
+          <defs>
+            <radialGradient id="photosphere" cx="0.46" cy="0.42" r="0.62">
+              <stop offset="0%" stopColor="#FFFDF4" stopOpacity="0.98" />
+              <stop offset="34%" stopColor="#FFEDC6" stopOpacity="0.92" />
+              <stop offset="62%" stopColor="#FFC46E" stopOpacity="0.72" />
+              <stop offset="86%" stopColor="#E07A32" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#8C3814" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="limbdark" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stopColor="#000000" stopOpacity="0" />
+              <stop offset="72%" stopColor="#000000" stopOpacity="0" />
+              <stop offset="100%" stopColor="#3A1206" stopOpacity="0.55" />
+            </radialGradient>
+            <clipPath id="disc3">
+              <ellipse cx={540} cy={CY} rx={252} ry={214} />
+            </clipPath>
+          </defs>
+
+          {/* photosphere */}
+          <ellipse cx={540} cy={CY} rx={300} ry={258} fill="url(#photosphere)" opacity={0.95} />
+          <g clipPath="url(#disc3)">
+            {cells.map((c, i) => (
+              <ellipse key={i} cx={c.x} cy={c.y} rx={c.rx} ry={c.ry} fill={i % 3 === 0 ? '#FFF4D8' : '#FFC172'} opacity={c.o} style={{ filter: 'blur(5px)' }} />
+            ))}
+            {/* limb darkening */}
+            <ellipse cx={540} cy={CY} rx={252} ry={214} fill="url(#limbdark)" />
+          </g>
+
+          {/* prominence loops */}
+          {prom.map((p, i) => (
+            <path key={i} d={p.d} stroke="#FFB86E" strokeOpacity={p.o} strokeWidth={4 + (i % 3) * 2} fill="none" strokeLinecap="round" style={{ filter: 'blur(1.6px)' }} />
+          ))}
+
+          {/* corona: curved wisps, uneven, fading outward */}
+          {Array.from({ length: 18 }, (_, i) => {
+            const a = (i / 18) * Math.PI * 2 + 0.2;
+            const r0 = 250;
+            const len = 60 + ((i * 37) % 110) + Math.sin(frame / 46 + i * 1.3) * 22;
+            const x0 = 540 + Math.cos(a) * r0;
+            const y0 = CY + Math.sin(a) * r0 * 0.86;
+            const x1 = 540 + Math.cos(a + 0.1) * (r0 + len);
+            const y1 = CY + Math.sin(a + 0.1) * (r0 + len) * 0.86;
             return (
-              <ellipse
-                key={i}
-                cx={540 + Math.cos(a) * rr * 1.1}
-                cy={cy + Math.sin(a) * rr * 0.8}
-                rx={30 + (i % 4) * 12}
-                ry={18 + (i % 3) * 9}
-                fill={i % 3 === 0 ? '#FFE6B8' : '#FFC06A'}
-                opacity={0.1 + (i % 5) * 0.02}
-                style={{ filter: 'blur(9px)' }}
-              />
-            );
-          })}
-          {/* corona filaments */}
-          {Array.from({ length: 30 }, (_, i) => {
-            const a = (i / 30) * Math.PI * 2 + Math.sin(frame / 90 + i) * 0.05;
-            const r0 = 150 + swell * 40;
-            const r1 = r0 + 90 + Math.sin(frame / 30 + i * 2.1) * 46 + (i % 4) * 30;
-            return (
-              <line
-                key={`c-${i}`}
-                x1={540 + Math.cos(a) * r0}
-                y1={cy + Math.sin(a) * r0 * 0.86}
-                x2={540 + Math.cos(a) * r1}
-                y2={cy + Math.sin(a) * r1 * 0.86}
-                stroke={i % 3 === 0 ? '#FFE3B0' : '#FFA95E'}
-                strokeWidth={2 + (i % 3)}
-                strokeOpacity={0.16 + flashNoise(i, frame)}
+              <path
+                key={`w-${i}`}
+                d={`M ${x0} ${y0} Q ${540 + Math.cos(a + 0.16) * (r0 + len * 0.6)} ${CY + Math.sin(a + 0.16) * (r0 + len * 0.6) * 0.86} ${x1} ${y1}`}
+                stroke="#FFD9A8"
+                strokeWidth={2 + (i % 4)}
+                strokeOpacity={0.1 + (i % 5) * 0.02}
+                fill="none"
                 strokeLinecap="round"
+                style={{ filter: 'blur(2px)' }}
               />
             );
           })}
-          {/* shock front: a thin soft band, not a stroke */}
-          <circle
+
+          {/* shock front */}
+          <ellipse
             cx={540}
-            cy={cy}
-            r={190 + smooth(ringP) * 640}
+            cy={CY}
+            rx={300 + smooth(ringP) * 620}
+            ry={256 + smooth(ringP) * 540}
             fill="none"
             stroke="#FFD2A0"
-            strokeWidth={34}
-            strokeOpacity={0.1 * (1 - ringP)}
-            style={{ filter: 'blur(16px)' }}
-          />
-          <circle
-            cx={540}
-            cy={cy}
-            r={240 + smooth(clamp01(ringP - 0.12)) * 700}
-            fill="none"
-            stroke="#FFEBD2"
-            strokeWidth={10}
-            strokeOpacity={0.08 * (1 - ringP)}
-            style={{ filter: 'blur(9px)' }}
+            strokeWidth={30}
+            strokeOpacity={0.07 * (1 - ringP)}
+            style={{ filter: 'blur(18px)' }}
           />
         </svg>
       </Layer>
 
-      {/* ---- iron, falling ------------------------------------------------ */}
+      {/* ---- iron, falling ------------------------------------------------- */}
       <Layer p={1}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }}>
           {embers.map((e, i) => (
-            <g key={i} opacity={(e.p > 0 ? 1 : 0) * (0.35 + 0.65 * (1 - e.p))}>
-              <line
-                x1={e.tail.x}
-                y1={e.tail.y}
-                x2={e.pos.x}
-                y2={e.pos.y}
-                stroke={e.hot ? '#FFE2B4' : '#FF9C4E'}
-                strokeWidth={e.r * 1.4}
-                strokeOpacity={0.45}
-                strokeLinecap="round"
-              />
-              <circle cx={e.pos.x} cy={e.pos.y} r={e.r * 5} fill="#FFB05C" opacity={0.13} />
+            <g key={i} opacity={e.p > 0 ? 0.4 + 0.6 * (1 - e.p) : 0}>
+              <line x1={e.tail.x} y1={e.tail.y} x2={e.pos.x} y2={e.pos.y} stroke={e.hot ? '#FFEAC8' : '#FF9C4E'} strokeWidth={e.r * 1.2} strokeOpacity={0.55} strokeLinecap="round" />
+              <circle cx={e.pos.x} cy={e.pos.y} r={e.r * 5} fill="#FFB05C" opacity={0.12} />
               <circle cx={e.pos.x} cy={e.pos.y} r={e.r} fill={e.hot ? '#FFF6E4' : '#FFC178'} />
             </g>
           ))}
         </svg>
       </Layer>
 
-      {/* ---- foreground: the planet they fall toward --------------------- */}
-      <Layer p={1.45} dof={7}>
+      {/* ---- the planet below --------------------------------------------- */}
+      <Layer p={1.4} dof={6}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           <defs>
             <linearGradient id="limb3" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0E1622" />
-              <stop offset="55%" stopColor="#060A12" />
+              <stop offset="0%" stopColor="#10202E" />
+              <stop offset="40%" stopColor="#081220" />
               <stop offset="100%" stopColor="#02040A" />
             </linearGradient>
           </defs>
-          <path d="M -140 1920 Q 540 1210 1220 1920 Z" fill="url(#limb3)" />
-          <path d="M -140 1920 Q 540 1210 1220 1920" fill="none" stroke="#7FA8C8" strokeOpacity={0.35} strokeWidth={3} />
-          <path d="M -140 1920 Q 540 1176 1220 1920" fill="none" stroke="#9FC4E0" strokeOpacity={0.09} strokeWidth={30} style={{ filter: 'blur(6px)' }} />
+          <path d="M -160 1920 Q 540 1080 1240 1920 Z" fill="url(#limb3)" />
+          <path d="M -160 1920 Q 540 1080 1240 1920" fill="none" stroke="#8FB8D8" strokeOpacity={0.4} strokeWidth={3} />
+          <path d="M -160 1920 Q 540 1044 1240 1920" fill="none" stroke="#A8CCE8" strokeOpacity={0.1} strokeWidth={34} style={{ filter: 'blur(8px)' }} />
         </svg>
-        {/* embers dying on the surface */}
-        {Array.from({ length: 8 }, (_, i) => {
-          const p = clamp01((frame - D * 0.5 - i * 9) / (D * 0.3));
-          const x = 140 + i * 108;
-          const y = 1560 + i * 14;
-          return <circle key={i} cx={x} cy={y} r={2.6} fill="#FFB463" opacity={p > 0 ? 0.7 * (1 - p * 0.6) : 0} />;
+        {Array.from({ length: 9 }, (_, i) => {
+          const p = clamp01((frame - D * 0.46 - i * 8) / (D * 0.34));
+          return <circle key={i} cx={90 + i * 116} cy={1520 + i * 22} r={2.6} fill="#FFB463" opacity={p > 0 ? 0.75 * (1 - p * 0.55) : 0} />;
         })}
       </Layer>
 
-      <Dust count={26} seed={44} width={1080} height={1200} size={1.8} tint="#DCE8FF" speed={0.35} opacity={0.55} />
+      <Dust count={26} seed={44} width={1080} height={1200} size={1.8} tint="#DCE8FF" speed={0.35} opacity={0.5} />
       <CaptionScrim />
-      <Vignette strength={0.62} />
+      <Vignette strength={0.6} />
       <Captions narration="y3" lead={lead} voFrames={vo} />
     </Stage>
   );
 };
-
-function flashNoise(i: number, frame: number) {
-  const v = Math.sin(i * 12.9898 + frame * 0.017) * 43758.5453;
-  return Math.abs(v - Math.floor(v)) * 0.22;
-}

@@ -84,12 +84,20 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
             </linearGradient>
           </defs>
           {/* hillside mass */}
-          <path d="M -60 1160 Q 120 1080 300 1110 Q 470 1140 560 1196 L 560 1560 L -60 1560 Z" fill="url(#slope7)" />
+          <path d="M -60 1150 Q 130 1064 320 1096 Q 470 1124 566 1192 L 566 1572 L -60 1572 Z" fill="url(#slope7)" />
+          {/* rock face below the crest */}
+          <path d="M 140 1200 Q 240 1260 300 1400 Q 340 1500 330 1572 L 120 1572 Q 110 1360 140 1200 Z" fill="#17231F" opacity={0.85} />
+          {Array.from({ length: 7 }, (_, i) => (
+            <path key={i} d={`M 120 ${1236 + i * 44} Q 240 ${1268 + i * 44} 340 ${1240 + i * 44}`} stroke="#FFFFFF" strokeOpacity={0.04} strokeWidth={2.4} fill="none" />
+          ))}
+          {/* wet rock at the lip */}
+          <path d="M 512 1180 Q 556 1160 604 1188 Q 628 1206 622 1240 Q 570 1262 508 1244 Z" fill="#22322F" />
           {/* the rock lip the water pours over */}
           <path d="M 520 1192 Q 566 1180 606 1204 L 622 1246 Q 566 1268 512 1248 Z" fill="#0D1618" />
           <path d="M 520 1192 Q 566 1180 606 1204" stroke="#BFD8DC" strokeOpacity={0.28} strokeWidth={3} fill="none" />
           {/* pool */}
-          <path d="M 300 1560 Q 470 1508 660 1544 Q 830 1576 900 1604 L 900 1720 L 300 1720 Z" fill="#1B4A52" />
+          <path d="M 300 1560 Q 470 1506 660 1542 Q 830 1574 900 1602 L 900 1730 L 300 1730 Z" fill="#1B4A52" />
+          <path d="M 300 1560 Q 470 1506 660 1542 Q 830 1574 900 1602" stroke="#BFE4EA" strokeOpacity={0.22} strokeWidth={2.6} fill="none" />
           {/* sea beyond */}
           <path d="M -60 1660 Q 300 1620 700 1650 Q 940 1668 1120 1640 L 1120 1920 L -60 1920 Z" fill="url(#sea7)" />
           {/* wet grass on the slope */}
@@ -106,7 +114,8 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <path d="M 618 1584 Q 692 1624 752 1704" stroke="#CFEFF4" strokeOpacity={0.3} strokeWidth={3} fill="none" />
         </svg>
         <SeaShimmer top={1660} height={240} rows={10} opacity={0.4} />
-        <Pines count={5} seed={3} y={1156} scale={0.7} color="#0B1614" spread={620} />
+        <Pines count={7} seed={3} y={1150} scale={0.95} color="#0A1412" spread={660} />
+        <GrassTufts y={1160} count={26} seed={21} color="#14251F" scale={0.7} sway={1.8} />
       </Layer>
 
       {/* ---- everything lifting back into cloud -------------------------- */}

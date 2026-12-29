@@ -138,11 +138,12 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
         />
         {/* a bigger individual at the front, rim-lit */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-          <g transform={`translate(${schoolX + 90} ${schoolY - 40}) scale(${4.6 * (1 - recede * 0.2)}) rotate(${-6 + cross * 6})`} opacity={0.95}>
-            <path d="M -30 0 Q -4 -18 22 0 Q -4 18 -30 0 Z" fill="#06222A" />
-            <path d="M -30 0 L -46 -12 L -38 0 L -46 12 Z" fill="#0A2E36" />
-            <path d="M -26 -4 Q 0 -14 20 -1" stroke="#BFE6EE" strokeOpacity={0.35} strokeWidth={1.6} fill="none" />
-            <circle cx={12} cy={-2} r={2.4} fill="#EAF9FF" opacity={0.6} />
+          <g transform={`translate(${schoolX + 74} ${schoolY - 34}) scale(${2.1 * (1 - recede * 0.18)}) rotate(${-4 + cross * 5})`} opacity={0.9}>
+            <path d="M -34 4 Q -6 -16 26 2 Q 4 20 -34 4 Z" fill="#06222A" />
+            <path d="M 26 2 L 44 -8 L 38 4 L 44 12 Z" fill="#08262C" />
+            <path d="M -30 2 L -46 -8 L -40 4 L -46 12 Z" fill="#08262C" />
+            <path d="M -26 -2 Q -2 -12 22 0" stroke="#BFE6EE" strokeOpacity={0.3} strokeWidth={1.4} fill="none" />
+            <circle cx={16} cy={0} r={2} fill="#EAF9FF" opacity={0.55} />
           </g>
         </svg>
         {/* suspended silt catching the light */}
@@ -164,10 +165,17 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Kelp x={1000} base={1920} height={760} seed={7} blades={5} tint="#123F33" />
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           {/* rock shelf, left */}
-          <path d="M -80 1920 L -60 1500 Q 40 1420 200 1470 Q 330 1520 350 1920 Z" fill="#04161B" />
+          <defs>
+            <linearGradient id="rock5" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#0B2A31" />
+              <stop offset="100%" stopColor="#031014" />
+            </linearGradient>
+          </defs>
+          <path d="M -80 1920 L -60 1500 Q 40 1420 200 1470 Q 330 1520 350 1920 Z" fill="url(#rock5)" />
           <path d="M -60 1500 Q 40 1420 200 1470" stroke="#9CD3DC" strokeOpacity={0.22} strokeWidth={4} fill="none" />
           {/* rock shelf, right */}
-          <path d="M 1180 1920 L 1140 1560 Q 1020 1480 880 1540 Q 790 1580 770 1920 Z" fill="#031316" />
+          <path d="M 1180 1920 L 1140 1560 Q 1020 1480 880 1540 Q 790 1580 770 1920 Z" fill="#031014" />
+          <path d="M 900 1560 Q 980 1600 1010 1700" stroke="#6FA8B4" strokeOpacity={0.12} strokeWidth={3} fill="none" />
           <path d="M 1140 1560 Q 1020 1480 880 1540" stroke="#9CD3DC" strokeOpacity={0.18} strokeWidth={4} fill="none" />
           {/* floor */}
           <path d="M -40 1880 Q 300 1820 560 1852 Q 820 1884 1120 1830 L 1120 1920 L -40 1920 Z" fill="#0A2228" />

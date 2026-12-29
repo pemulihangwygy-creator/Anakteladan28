@@ -47,11 +47,12 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
             { x: 890, w: 150, h: 620 },
           ].map((win, i) => (
             <g key={i} opacity={0.95}>
-              <rect x={win.x} y={250} width={win.w} height={win.h} rx={win.w / 2} fill="#241A10" />
-              <rect x={win.x + 9} y={259} width={win.w - 18} height={win.h - 18} rx={(win.w - 18) / 2} fill="#C98E4C" opacity={0.42 + i * 0.03} />
-              <rect x={win.x + 9} y={259} width={win.w - 18} height={win.h - 18} rx={(win.w - 18) / 2} fill="none" stroke="#080A0D" strokeWidth={11} />
-              <line x1={win.x + win.w / 2} y1={262} x2={win.x + win.w / 2} y2={250 + win.h - 10} stroke="#080A0D" strokeWidth={8} />
-              <line x1={win.x + 10} y1={420} x2={win.x + win.w - 10} y2={420} stroke="#080A0D" strokeWidth={7} opacity={0.85} />
+              <rect x={win.x} y={300} width={win.w} height={win.h * 0.78} rx={win.w / 2} fill="#241A10" />
+              <rect x={win.x + 9} y={309} width={win.w - 18} height={win.h * 0.78 - 18} rx={(win.w - 18) / 2} fill="#C98E4C" opacity={0.3 + i * 0.03} />
+              <rect x={win.x + 9} y={309} width={win.w - 18} height={win.h * 0.78 - 18} rx={(win.w - 18) / 2} fill="none" stroke="#080A0D" strokeWidth={11} />
+              <line x1={win.x + win.w / 2} y1={312} x2={win.x + win.w / 2} y2={300 + win.h * 0.78 - 10} stroke="#080A0D" strokeWidth={8} />
+              <line x1={win.x + 10} y1={440} x2={win.x + win.w - 10} y2={440} stroke="#080A0D" strokeWidth={7} opacity={0.85} />
+              <rect x={win.x - 6} y={300 + win.h * 0.78} width={win.w + 12} height={12} fill="#0B0E11" />
             </g>
           ))}
           {/* ceiling */}
@@ -72,7 +73,8 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           </g>
         </Plane>
         {/* beams through the haze */}
-        <Shaft x={-40} y={240} width={380} height={1400} angle={13} strength={0.3} seed={2} color="#FFD8A4" />
+        <Shaft x={-40} y={280} width={360} height={1400} angle={13} strength={0.42} seed={2} color="#FFD8A4" />
+        <Shaft x={300} y={300} width={220} height={1200} angle={9} strength={0.22} seed={8} color="#FFE2B8" />
         <Shaft x={640} y={250} width={300} height={1300} angle={-10} strength={0.2} seed={5} color="#FFD8A4" />
         <div
           style={{
@@ -89,10 +91,10 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
       {/* ---- audience --------------------------------------------------- */}
       <Layer p={0.5} dof={1.6}>
-        <CrowdRows rows={3} seed={7} top={900} gap={150} color="#0A0E12" rim="#FFC98A" glow={0.7} />
+        <CrowdRows rows={3} seed={7} top={904} gap={150} color="#0C1116" rim="#FFC98A" glow={0.85} />
       </Layer>
       <Layer p={0.78} dof={0.7}>
-        <CrowdRows rows={2} seed={23} top={1310} gap={190} color="#070A0D" rim="#FFC98A" glow={0.6} />
+        <CrowdRows rows={2} seed={23} top={1316} gap={186} color="#070B0F" rim="#FFC98A" glow={0.7} />
       </Layer>
 
       {/* ---- hero: the professor at the lectern -------------------------- */}
@@ -109,7 +111,24 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <path d="M 706 1230 C 726 1180 700 1150 686 1128" stroke="#1B232A" strokeWidth={7} fill="none" strokeLinecap="round" />
           <ellipse cx={684} cy={1124} rx={9} ry={11} fill="#242C34" />
         </Plane>
-        <Figure x={660} base={1524} height={560} armPose={armPose} robe="#101820" skin="#2C2018" rim="#FFD8A8" facing={1} />
+        <div
+          style={{
+            position: 'absolute',
+            left: 250,
+            top: 1010,
+            width: 460,
+            height: 520,
+            background: 'radial-gradient(circle at 52% 46%, rgba(255,186,104,0.2) 0%, rgba(255,150,70,0.06) 46%, transparent 74%)',
+            mixBlendMode: 'screen',
+          }}
+        />
+        <Figure x={660} base={1524} height={560} armPose={armPose} robe="#16202A" skin="#3A2A1E" rim="#FFE0B8" facing={1} />
+        {/* the boards he stands on, lit */}
+        <Plane>
+          <rect x={0} y={1508} width={1080} height={26} fill="#1A1410" />
+          <rect x={0} y={1508} width={1080} height={5} fill="#FFC98A" opacity={0.28} />
+          <path d="M 520 1534 L 820 1534 L 900 1620 L 440 1620 Z" fill="#120F0D" opacity={0.8} />
+        </Plane>
         {/* pool of light on the floor */}
         <Plane>
           <ellipse cx={662} cy={1530} rx={210} ry={30} fill="#FFB870" opacity={0.1 * lamp} style={{ filter: 'blur(14px)' }} />

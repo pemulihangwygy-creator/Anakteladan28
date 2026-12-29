@@ -7,7 +7,8 @@ import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { clamp01, noise, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
-const WORLD = 6600;
+const WORLD = 6400;
+const SPAN = WORLD - 1080;
 
 const rnd = (n: number) => {
   const x = Math.sin(n * 78.233 + 12.9898) * 43758.5453;
@@ -15,186 +16,189 @@ const rnd = (n: number) => {
 };
 
 /**
- * Shot 08 — a single tracking shot through a dusk valley. Six physical things
- * pass the lens in order: a handprint in clay, a meteorite, a peak, a strait, a
- * pool holding the sky, and a drop hanging from a leaf. No labels, no cards.
+ * Shot 08 — one unbroken tracking move along a dusk valley. Six objects pass the
+ * lens: a handprint in clay, a meteorite, a peak, a strait, a pool holding the
+ * sky, and a drop on a leaf. The world slides; the camera only breathes.
  */
 export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
   const travel = smooth(clamp01(frame / D));
-  const pan = -travel * (WORLD - 1100);
+  const shift = -travel * SPAN;
+
   const base = camPath(frame, [
-    { at: 0, px: 0, py: 40, zoom: 1.06, rot: 0.15 },
-    { at: D * 0.5, px: 0, py: 10, zoom: 1.02, rot: 0 },
-    { at: D, px: 0, py: -50, zoom: 0.98, rot: -0.2 },
+    { at: 0, px: 0, py: 30, zoom: 1.05, rot: 0.12 },
+    { at: D * 0.5, px: 0, py: 6, zoom: 1.02, rot: 0 },
+    { at: D, px: 0, py: -44, zoom: 0.99, rot: -0.18 },
   ]);
-  const cam = drift({ ...base, px: base.px + pan }, frame, 8.3, 2.5);
+  const cam = drift(base, frame, 8.3, 2.5);
 
-  /** how close a world-x point is to the centre of frame, 0..1 */
-  const near = (wx: number, reach = 620) => clamp01(1 - Math.abs(wx + cam.px - 540) / reach);
+  /** how centred a world-x point is, 0..1 */
+  const near = (wx: number, reach = 600) => clamp01(1 - Math.abs(wx + shift - 540) / reach);
 
-  // ridge silhouette for the far range, generated once for the whole world
-  const farPts = Array.from({ length: 90 }, (_, i) => {
-    const x = (i / 89) * WORLD;
-    const h =
-      Math.sin((i / 89) * Math.PI * 7.2 + 1.4) * 0.5 +
-      Math.sin((i / 89) * Math.PI * 17.1 + 0.6) * 0.3 +
-      (rnd(i) - 0.5) * 0.4;
-    return `${x},${1180 - 240 * (0.55 + h * 0.45)}`;
+  const farPts = Array.from({ length: 80 }, (_, i) => {
+    const x = (i / 79) * WORLD;
+    const h = Math.sin((i / 79) * Math.PI * 7.2 + 1.4) * 0.5 + Math.sin((i / 79) * Math.PI * 17.1) * 0.3 + (rnd(i) - 0.5) * 0.4;
+    return `${x},${1210 - 250 * (0.55 + h * 0.45)}`;
   }).join(' ');
 
   return (
-    <Stage cam={cam} background="#0A0F16">
-      {/* ---- sky --------------------------------------------------------- */}
-      <Layer p={0.1} dof={2} style={{ inset: -60 }}>
+    <Stage cam={cam} background="#080C14">
+      {/* ---- sky (screen space) ------------------------------------------- */}
+      <Layer p={0} style={{ inset: -60 }}>
         <div
           style={{
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(180deg, #070C18 0%, #14203A 26%, #35405A 46%, #6E6470 62%, #B98A62 74%, #E3B888 80%, #2A2028 90%, #0E0B10 100%)',
+              'linear-gradient(180deg, #060A14 0%, #101B33 24%, #2C3852 42%, #5E5A66 56%, #A87C5C 68%, #D9A874 74%, #1E1A22 88%, #0A080D 100%)',
           }}
         />
-        <Stars count={170} seed={41} from={-80} to={900} twinkle={0.55} opacity={0.85} />
-        <Birds count={7} seed={19} y={520} spread={940} scale={1} speed={0.7} />
+        <Stars count={180} seed={41} from={-80} to={940} twinkle={0.55} />
+        <Birds count={6} seed={19} y={540} spread={940} scale={1} speed={0.7} />
       </Layer>
 
-      {/* ---- far range ---------------------------------------------------- */}
-      <Layer p={0.32} dof={3}>
+      {/* ---- far range (slower parallax) ---------------------------------- */}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: WORLD, height: 1920, transform: `translateX(${shift * 0.34}px)` }}>
         <svg width={WORLD} height={1920} viewBox={`0 0 ${WORLD} 1920`} style={{ position: 'absolute', left: 0, top: 0 }}>
-          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="#39414F" opacity={0.9} />
-          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="none" />
-          <rect x={0} y={1260} width={WORLD} height={660} fill="#2A313D" />
+          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="#333C4B" />
+          {Array.from({ length: 26 }, (_, i) => (
+            <path
+              key={i}
+              d={`M ${i * 260 - 100} 1300 Q ${i * 260 + 60} 1230 ${i * 260 + 240} 1296`}
+              stroke="#FFFFFF"
+              strokeOpacity={0.03}
+              strokeWidth={3}
+              fill="none"
+            />
+          ))}
         </svg>
-        <Mist y={1120} height={320} opacity={0.32} tint="#E6D2B8" />
-      </Layer>
+      </div>
+      <Mist y={1120} height={330} opacity={0.34} tint="#E6D2B8" />
 
-      {/* ---- the valley floor and its six objects -------------------------- */}
-      <Layer p={1}>
+      {/* ---- the valley floor --------------------------------------------- */}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: WORLD, height: 1920, transform: `translateX(${shift}px)` }}>
         <svg width={WORLD} height={1920} viewBox={`0 0 ${WORLD} 1920`} style={{ position: 'absolute', left: 0, top: 0 }}>
           <defs>
             <linearGradient id="floor8" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#4A3B2C" />
-              <stop offset="26%" stopColor="#33281F" />
-              <stop offset="100%" stopColor="#150F0C" />
+              <stop offset="0%" stopColor="#4E3E2E" />
+              <stop offset="24%" stopColor="#352A20" />
+              <stop offset="100%" stopColor="#140F0C" />
             </linearGradient>
             <linearGradient id="water8" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3A6470" />
-              <stop offset="100%" stopColor="#0D262E" />
+              <stop offset="0%" stopColor="#3C6672" />
+              <stop offset="100%" stopColor="#0C242C" />
             </linearGradient>
           </defs>
-
-          {/* valley floor, undulating */}
           <path
-            d={`M -100 1340 Q 500 1290 1100 1330 Q 1700 1372 2300 1320 Q 2900 1268 3500 1326
-                Q 4100 1384 4700 1328 Q 5300 1272 5900 1330 Q 6300 1362 ${WORLD} 1334 L ${WORLD} 1920 L -100 1920 Z`}
+            d={`M -100 1352 Q 500 1300 1100 1340 Q 1700 1382 2300 1330 Q 2900 1278 3500 1336
+                Q 4100 1394 4700 1338 Q 5300 1282 5900 1340 Q 6200 1368 ${WORLD} 1344 L ${WORLD} 1920 L -100 1920 Z`}
             fill="url(#floor8)"
           />
-          {/* soft grain lines on the floor */}
-          {Array.from({ length: 12 }, (_, i) => (
+          {Array.from({ length: 10 }, (_, i) => (
             <path
               key={i}
-              d={`M -60 ${1400 + i * 40} Q ${WORLD / 3} ${1370 + i * 40} ${WORLD / 1.6} ${1410 + i * 40} T ${WORLD} ${1380 + i * 40}`}
+              d={`M -60 ${1420 + i * 44} Q ${WORLD / 3} ${1392 + i * 44} ${WORLD / 1.6} ${1430 + i * 44} T ${WORLD} ${1400 + i * 44}`}
               stroke="#FFFFFF"
-              strokeOpacity={0.02}
+              strokeOpacity={0.022}
               strokeWidth={3}
               fill="none"
             />
           ))}
 
-          {/* 01 · a handprint pressed into wet clay (x 780) */}
-          <g transform="translate(780 1352)">
-            <ellipse cx={0} cy={0} rx={150} ry={62} fill="#1A130E" opacity={0.9} />
-            <ellipse cx={0} cy={-6} rx={126} ry={48} fill="#120D09" />
+          {/* 01 · handprint in wet clay */}
+          <g transform="translate(760 1372)">
+            <ellipse cx={0} cy={0} rx={152} ry={60} fill="#1B1410" opacity={0.92} />
+            <ellipse cx={0} cy={-4} rx={128} ry={46} fill="#120D09" />
             <path
-              d="M -54 10 Q -50 -28 -30 -34 Q -14 -38 -14 -14 L -12 12
-                 Q -4 -26 16 -26 Q 30 -26 28 -4 L 24 14
-                 Q 36 -14 50 -10 Q 62 -6 54 14 Q 44 32 18 36 Q -22 42 -46 30 Z"
-              fill="#0A0705"
+              d="M -56 8 Q -52 -30 -32 -36 Q -16 -40 -16 -16 L -14 10
+                 Q -6 -28 14 -28 Q 28 -28 26 -6 L 22 12
+                 Q 34 -16 48 -12 Q 60 -8 52 12 Q 42 30 16 34 Q -24 40 -48 28 Z"
+              fill="#090604"
             />
-            {[-4, 10, 24, 38].map((dy, i) => (
-              <path key={i} d={`M -46 ${dy} Q 0 ${dy + 6} 50 ${dy - 3}`} stroke="#FFD9A8" strokeOpacity={0.1 + near(780) * 0.42} strokeWidth={2.2} fill="none" />
+            {[-6, 8, 22, 36].map((dy, i) => (
+              <path key={i} d={`M -48 ${dy} Q 0 ${dy + 6} 52 ${dy - 3}`} stroke="#FFD9A8" strokeOpacity={0.08 + near(760) * 0.45} strokeWidth={2.2} fill="none" />
             ))}
           </g>
 
-          {/* 02 · a meteorite half buried in sand (x 1680) */}
-          <g transform="translate(1680 1356)" opacity={0.98}>
-            <ellipse cx={8} cy={30} rx={130} ry={26} fill="#0A0806" opacity={0.6} />
-            <path d="M -92 26 Q -84 -56 -14 -72 Q 66 -82 90 -20 Q 102 22 64 34 Q -22 48 -92 26 Z" fill="#1C1916" />
-            <path d="M -74 -8 Q -20 -48 60 -38" stroke="#8A7A70" strokeOpacity={0.3} strokeWidth={3} fill="none" />
-            <path d="M -44 14 Q 4 -18 52 8" stroke="#FF7B34" strokeOpacity={0.2 + near(1680) * 0.6} strokeWidth={3.4} fill="none" />
-            <path d="M -24 -34 Q 20 -48 44 -24" stroke="#FFB25E" strokeOpacity={0.14 + near(1680) * 0.4} strokeWidth={2} fill="none" />
+          {/* 02 · meteorite */}
+          <g transform="translate(1660 1382)" opacity={0.98}>
+            <ellipse cx={8} cy={30} rx={132} ry={24} fill="#0A0806" opacity={0.62} />
+            <path d="M -92 26 Q -84 -56 -14 -72 Q 66 -82 90 -20 Q 102 22 64 34 Q -22 48 -92 26 Z" fill="#1B1815" />
+            <path d="M -74 -8 Q -20 -48 60 -38" stroke="#8A7A70" strokeOpacity={0.28} strokeWidth={3} fill="none" />
+            <path d="M -44 14 Q 4 -18 52 8" stroke="#FF7B34" strokeOpacity={0.18 + near(1660) * 0.6} strokeWidth={3.2} fill="none" />
+            <path d="M -24 -34 Q 20 -48 44 -24" stroke="#FFB25E" strokeOpacity={0.12 + near(1660) * 0.4} strokeWidth={2} fill="none" />
           </g>
 
-          {/* 03 · a peak (x 2520) */}
+          {/* 03 · the peak */}
           <g>
-            <path d="M 2140 1340 L 2420 830 L 2544 962 L 2646 848 L 2900 1340 Z" fill="#242C34" />
-            <path d="M 2420 830 L 2476 906 L 2436 952 L 2382 892 Z" fill="#E9EFF3" opacity={0.9} />
-            <path d="M 2544 962 L 2600 1016 L 2560 1048 L 2508 1004 Z" fill="#DAE4EA" opacity={0.75} />
-            <path d="M 2420 830 L 2544 962" stroke="#FFE2BC" strokeOpacity={0.3 + near(2520) * 0.45} strokeWidth={3} fill="none" />
+            <path d="M 2120 1360 L 2410 812 L 2530 950 L 2640 830 L 2900 1360 Z" fill="#242C36" />
+            <path d="M 2410 812 L 2468 892 L 2428 940 L 2372 876 Z" fill="#EAEFF3" opacity={0.92} />
+            <path d="M 2530 950 L 2588 1006 L 2548 1038 L 2494 994 Z" fill="#DBE5EB" opacity={0.78} />
+            <path d="M 2410 812 L 2530 950" stroke="#FFE2BC" strokeOpacity={0.28 + near(2510) * 0.45} strokeWidth={3} fill="none" />
+            <path d="M 2640 830 L 2720 940" stroke="#FFD2A0" strokeOpacity={0.12} strokeWidth={2} fill="none" />
             {Array.from({ length: 5 }, (_, i) => (
-              <path key={i} d={`M ${2180 + i * 150} ${1300 - i * 40} Q ${2260 + i * 150} ${1270 - i * 40} ${2340 + i * 150} ${1300 - i * 40}`} stroke="#FFFFFF" strokeOpacity={0.04} strokeWidth={2} fill="none" />
-            ))}
-          </g>
-
-          {/* 04 · the strait, two waters (x 3400) */}
-          <g>
-            <path d="M 3200 1330 Q 3380 1318 3540 1332 L 3600 1920 L 3140 1920 Z" fill="url(#water8)" />
-            <path d="M 3540 1332 Q 3700 1318 3860 1330 L 3920 1920 L 3600 1920 Z" fill="#1A3A42" />
-            <path d="M 3540 1332 L 3600 1920" stroke="#CFEFF6" strokeOpacity={0.18 + near(3570) * 0.55} strokeWidth={3} />
-            {[0, 1, 2, 3, 4].map((i) => (
               <path
                 key={i}
-                d={`M 3180 ${1380 + i * 110} Q 3380 ${1356 + i * 110} 3560 ${1390 + i * 110}`}
-                stroke="#BFE6EE"
-                strokeOpacity={0.08}
+                d={`M ${2160 + i * 160} ${1320 - i * 44} Q ${2250 + i * 160} ${1286 - i * 44} ${2340 + i * 160} ${1320 - i * 44}`}
+                stroke="#FFFFFF"
+                strokeOpacity={0.04}
                 strokeWidth={2}
                 fill="none"
               />
             ))}
-            <path d="M 3560 1390 Q 3720 1370 3900 1392" stroke="#BFE6EE" strokeOpacity={0.05} strokeWidth={2} fill="none" />
           </g>
 
-          {/* 05 · a still pool holding the sky (x 4520) */}
+          {/* 04 · the strait */}
           <g>
-            <ellipse cx={4520} cy={1360} rx={300} ry={66} fill="#0C1A22" />
-            <ellipse cx={4520} cy={1354} rx={284} ry={56} fill="#13293A" opacity={0.95} />
+            <path d="M 3180 1344 Q 3360 1330 3520 1346 L 3580 1920 L 3120 1920 Z" fill="url(#water8)" />
+            <path d="M 3520 1346 Q 3680 1330 3840 1344 L 3900 1920 L 3580 1920 Z" fill="#1B3B44" />
+            <path d="M 3520 1346 L 3580 1920" stroke="#CFEFF6" strokeOpacity={0.16 + near(3550) * 0.55} strokeWidth={3} />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path key={i} d={`M 3160 ${1396 + i * 108} Q 3360 ${1372 + i * 108} 3540 ${1406 + i * 108}`} stroke="#BFE6EE" strokeOpacity={0.075} strokeWidth={2} fill="none" />
+            ))}
+            <path d="M 3540 1406 Q 3700 1386 3880 1408" stroke="#BFE6EE" strokeOpacity={0.045} strokeWidth={2} fill="none" />
+          </g>
+
+          {/* 05 · the pool holding the sky */}
+          <g>
+            <ellipse cx={4500} cy={1372} rx={300} ry={64} fill="#0C1A22" />
+            <ellipse cx={4500} cy={1366} rx={284} ry={54} fill="#142A3C" opacity={0.96} />
             {Array.from({ length: 22 }, (_, i) => (
               <circle
                 key={i}
-                cx={4300 + ((i * 61) % 440)}
-                cy={1330 + ((i * 29) % 34)}
+                cx={4280 + ((i * 61) % 440)}
+                cy={1342 + ((i * 29) % 32)}
                 r={1.5}
                 fill="#E8F1FF"
-                opacity={0.18 + near(4520) * 0.55 * Math.abs(noise(i + frame / 40, i))}
+                opacity={0.16 + near(4500) * 0.55 * Math.abs(noise(i + frame / 40, i))}
               />
             ))}
-            <path d="M 4340 1330 Q 4500 1304 4700 1332" stroke="#DCEBFF" strokeOpacity={0.16} strokeWidth={1.6} fill="none" />
+            <path d="M 4320 1342 Q 4500 1316 4700 1344" stroke="#DCEBFF" strokeOpacity={0.15} strokeWidth={1.6} fill="none" />
           </g>
 
-          {/* 06 · a drop on a leaf (x 5480) */}
-          <g transform="translate(5480 1300)">
-            <path d="M -170 46 Q -50 -38 140 -8 Q 50 66 -170 46 Z" fill="#16281F" />
-            <path d="M -158 40 Q -40 -22 124 -2" stroke="#3E5C46" strokeOpacity={0.55} strokeWidth={2} fill="none" />
-            <ellipse cx={30} cy={22} rx={26} ry={32} fill="#BFE0DA" opacity={0.32} />
-            <ellipse cx={30} cy={22} rx={18} ry={24} fill="#EAF6F4" opacity={0.42} />
-            <ellipse cx={23} cy={12} rx={6} ry={7} fill="#FFFFFF" opacity={0.85} />
-            <circle cx={30} cy={22} r={44 + near(5480, 420) * 14} fill="#DFF6F2" opacity={0.05 + near(5480, 420) * 0.12} />
+          {/* 06 · the drop on a leaf */}
+          <g transform="translate(5440 1310)">
+            <path d="M -176 48 Q -52 -40 146 -8 Q 52 68 -176 48 Z" fill="#16281F" />
+            <path d="M -164 42 Q -42 -24 130 -2" stroke="#3E5C46" strokeOpacity={0.55} strokeWidth={2} fill="none" />
+            <ellipse cx={32} cy={24} rx={27} ry={33} fill="#BFE0DA" opacity={0.3} />
+            <ellipse cx={32} cy={24} rx={19} ry={25} fill="#EAF6F4" opacity={0.4} />
+            <ellipse cx={24} cy={13} rx={6} ry={7} fill="#FFFFFF" opacity={0.85} />
+            <circle cx={32} cy={24} r={44 + near(5440, 420) * 14} fill="#DFF6F2" opacity={0.05 + near(5440, 420) * 0.12} />
           </g>
         </svg>
-        <GrassTufts y={1560} count={34} seed={17} color="#0B120E" scale={1.05} sway={1.2} />
-      </Layer>
+        <GrassTufts y={1570} count={34} seed={17} color="#0B120E" scale={1.05} sway={1.2} />
+      </div>
 
-      {/* ---- foreground sweep --------------------------------------------- */}
-      <Layer p={1.5} dof={6}>
+      {/* ---- foreground rocks (fast parallax) ------------------------------ */}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: WORLD, height: 1920, transform: `translateX(${shift * 1.35}px)` }}>
         <svg width={WORLD} height={1920} viewBox={`0 0 ${WORLD} 1920`} style={{ position: 'absolute', left: 0, top: 0 }}>
-          {Array.from({ length: 24 }, (_, i) => {
-            const x = i * 290 + ((i * 71) % 90);
-            return <path key={i} d={`M ${x} 1920 L ${x + 70} 1730 L ${x + 150} 1920 Z`} fill="#07090A" opacity={i % 2 ? 0.9 : 0.75} />;
+          {Array.from({ length: 26 }, (_, i) => {
+            const x = i * 268 + ((i * 71) % 90);
+            return <path key={i} d={`M ${x} 1920 L ${x + 66} 1748 L ${x + 148} 1920 Z`} fill="#07090A" opacity={i % 2 ? 0.92 : 0.78} />;
           })}
         </svg>
-        <Dust count={26} seed={91} width={1080} height={900} size={2.2} top={420} tint="#FFE0BE" speed={0.4} opacity={0.6} />
-      </Layer>
+      </div>
+      <Dust count={26} seed={91} width={1080} height={900} size={2.2} top={420} tint="#FFE0BE" speed={0.4} opacity={0.6} />
 
       <CaptionScrim />
       <Vignette strength={0.58} />
