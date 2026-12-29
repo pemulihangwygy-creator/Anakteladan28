@@ -1,0 +1,10 @@
+{
+  "frontBase": 470,
+  "frontSlope": 0.13,
+  "frontOrigin": 200,
+  "frontWave": 26,
+  "frontWaveFreq": 0.004,
+  "clearance": 52,
+  "captionBottom": 350,
+  "captionSideMargin": 0.08
+}

@@ -3,7 +3,7 @@
  *
  *   1. VO        public/vo/*.mp3, de-essed, high-passed, gently compressed
  *   2. Ambience  assets/sfx/amb_<key>.wav, J-cut 0.9 s before each scene
- *   3. Foley     assets/sfx/fx_<key>.wav, locked to src/audio/sfx-plan.json
+ *   3. Foley     assets/sfx/fx_<key>.wav, locked to src/audio/sfx_manifest.json
  *   4. Music     public/audio/bed.mp3, carved out of the VO's pocket
  *   5. Master    sidechain ducking, two-pass loudnorm to -14 LUFS / -1.0 dBTP
  *
@@ -13,8 +13,8 @@ import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const cues = JSON.parse(fs.readFileSync('src/audio/cues.json', 'utf8'));
-const plan = fs.existsSync('src/audio/sfx-plan.json')
-  ? JSON.parse(fs.readFileSync('src/audio/sfx-plan.json', 'utf8'))
+const plan = fs.existsSync('src/audio/sfx_manifest.json')
+  ? JSON.parse(fs.readFileSync('src/audio/sfx_manifest.json', 'utf8'))
   : [];
 const { TOTAL_FRAMES, FPS } = await import('../out/score.mjs');
 const totalSeconds = (TOTAL_FRAMES / FPS).toFixed(3);
@@ -154,6 +154,22 @@ const check = run('ffmpeg', [
 ]);
 console.log((check.match(/Input Integrated:[^\n]*/) || ['Input Integrated: ?'])[0]);
 console.log((check.match(/Input True Peak:[^\n]*/) || ['Input True Peak: ?'])[0]);
-const silent = plan.filter((p) => !has(p.file)).length;
-if (silent) console.log(`slots left silent (no recording in assets/sfx): ${silent}`);
+// a slot with no recording stays silent, and says so
+const missing = plan.filter((p) => !has(p.file));
+fs.mkdirSync('out', { recursive: true });
+fs.writeFileSync(
+  'out/sfx-missing.json',
+  JSON.stringify(
+    {
+      note: 'No recording was found for these slots: they are silent by design. Drop a cleared 48 kHz / 24-bit WAV at the path to fill one.',
+      slots: missing.map((p) => ({ file: p.file, kind: p.kind, scene: p.scene, atFrame: p.atFrame, atSeconds: +(p.atFrame / 60).toFixed(3), request: p.label })),
+    },
+    null,
+    2,
+  ) + '\n',
+);
+if (missing.length) {
+  console.log(`missing recordings: ${missing.length} slots left silent`);
+  console.log(`report: out/sfx-missing.json`);
+}
 console.log('master audio ready: out/mix.m4a');

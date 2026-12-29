@@ -63,7 +63,7 @@ export const MountainWall: React.FC<{
   /** Snow lies only above the snow line, as caps that follow the ridge. */
   const caps = useMemo(() => {
     if (snow <= 0 || peak <= 0) return [] as string[];
-    const line = peak * (0.94 - 0.34 * snow);
+    const line = peak * (1.02 - 0.34 * snow);
     const out: string[] = [];
     let run: Pt[] = [];
     const flush = () => {
@@ -90,9 +90,9 @@ export const MountainWall: React.FC<{
       const h0 = profile(x);
       const h1 = profile(x + step);
       const slope = (h1 - h0) / step;
-      const drop = 90 + 160 * Math.random() * 0 + Math.abs(slope) * 90;
+      const drop = 130 + Math.abs(slope) * 70;
       out.push({
-        d: `M ${x} ${base - h0} L ${x + step} ${base - h1} L ${x + step * 0.7} ${base - Math.min(h0, h1) + drop} L ${x + step * 0.2} ${base - Math.max(h0, h1) + drop * 0.8} Z`,
+        d: `M ${x} ${base - h0} L ${x + step} ${base - h1} L ${x + step} ${base - Math.min(h0, h1) + drop} L ${x} ${base - Math.min(h0, h1) + drop} Z`,
         lit: Math.max(-1, Math.min(1, -slope)),
       });
     }
@@ -140,12 +140,12 @@ export const MountainWall: React.FC<{
       <path d={path} fill={`url(#rk${uid})`} filter="url(#paint)" />
       <g clipPath={`url(#cm${uid})`}>
         {facets.map((f, i) => (
-          <path key={i} d={f.d} fill="#000" opacity={0.2 - f.lit * 0.14} />
+          <path key={i} d={f.d} fill="#000" opacity={0.16 - f.lit * 0.13} filter="url(#paintFine)" />
         ))}
         {facets
-          .filter((f) => f.lit > 0.1)
+          .filter((f) => f.lit > 0.05)
           .map((f, i) => (
-            <path key={`l${i}`} d={f.d} fill={rock[2]} opacity={f.lit * 0.1} />
+            <path key={`l${i}`} d={f.d} fill={rock[2]} opacity={f.lit * 0.16} filter="url(#paintFine)" />
           ))}
         {caps.map((c, i) => (
           <path key={i} d={c} fill="#EEF4FA" opacity={0.92} filter="url(#paintFine)" />
@@ -254,9 +254,23 @@ export const WaterColumn: React.FC<{
   height?: number;
 }> = ({ frame, boundary, atlantic, mediterranean, width = 1080, height = 1920 }) => {
   const uid = useId().replace(/[:]/g, '');
-  const divide = useMemo(() => {
+  const { atl, med } = useMemo(() => {
+    const left: Pt[] = [];
+    const right: Pt[] = [];
+    for (let y = -80; y <= height + 80; y += 24) {
+      const wob = Math.sin(y * 0.011 + frame / 120) * 20 + Math.sin(y * 0.029 - frame / 80) * 9;
+      const x = boundary(y) + wob;
+      left.push([x, y]);
+      right.push([x, y]);
+    }
+    const atlPath = `M ${left[0][0]} ${left[0][1]} ${curve(left).replace(/^M/, 'L')} L ${-240} ${height + 80} L ${-240} -80 Z`;
+    const medPath = `M ${right[0][0]} ${right[0][1]} ${curve(right).replace(/^M/, 'L')} L ${width + 240} ${height + 80} L ${width + 240} -80 Z`;
+    return { atl: atlPath, med: medPath };
+  }, [boundary, frame, height, width]);
+
+  const front = useMemo(() => {
     const pts: Pt[] = [];
-    for (let y = -40; y <= height + 40; y += 26) {
+    for (let y = -80; y <= height + 80; y += 24) {
       const wob = Math.sin(y * 0.011 + frame / 120) * 20 + Math.sin(y * 0.029 - frame / 80) * 9;
       pts.push([boundary(y) + wob, y]);
     }
@@ -265,12 +279,12 @@ export const WaterColumn: React.FC<{
 
   const caustics = useMemo(() => {
     const rnd = seeded(29);
-    return Array.from({ length: 22 }, (_, i) => ({
-      y: 90 + i * 78,
-      amp: 18 + rnd() * 26,
+    return Array.from({ length: 24 }, (_, i) => ({
+      y: 60 + i * 74,
+      amp: 18 + rnd() * 30,
       ph: rnd() * 6.28,
-      w: 2 + rnd() * 12,
-      o: 0.06 + rnd() * 0.16,
+      w: 3 + rnd() * 14,
+      o: 0.05 + rnd() * 0.15,
     }));
   }, []);
 
@@ -279,49 +293,39 @@ export const WaterColumn: React.FC<{
       <defs>
         <linearGradient id={`atl${uid}`} x1="10%" y1="0%" x2="70%" y2="100%">
           <stop offset="0%" stopColor={atlantic[2]} />
-          <stop offset="26%" stopColor={atlantic[1]} />
-          <stop offset="72%" stopColor={atlantic[0]} />
-          <stop offset="100%" stopColor={shade(atlantic[0], -0.55)} />
+          <stop offset="24%" stopColor={atlantic[1]} />
+          <stop offset="70%" stopColor={atlantic[0]} />
+          <stop offset="100%" stopColor={shade(atlantic[0], -0.6)} />
         </linearGradient>
         <linearGradient id={`med${uid}`} x1="40%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor={mediterranean[2]} />
-          <stop offset="30%" stopColor={mediterranean[1]} />
-          <stop offset="80%" stopColor={mediterranean[0]} />
-          <stop offset="100%" stopColor={shade(mediterranean[0], -0.6)} />
+          <stop offset="26%" stopColor={mediterranean[1]} />
+          <stop offset="78%" stopColor={mediterranean[0]} />
+          <stop offset="100%" stopColor={shade(mediterranean[0], -0.65)} />
         </linearGradient>
         <linearGradient id={`ray${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#EAFBFE" stopOpacity={0.34} />
-          <stop offset="55%" stopColor="#CFF3F6" stopOpacity={0.12} />
+          <stop offset="0%" stopColor="#EAFBFE" stopOpacity={0.3} />
+          <stop offset="45%" stopColor="#CFF3F6" stopOpacity={0.1} />
           <stop offset="100%" stopColor="#CFF3F6" stopOpacity={0} />
         </linearGradient>
-        <clipPath id={`atlClip${uid}`}>
-          <path d={`${divide} L ${-200} ${height + 80} L ${-200} ${-80} Z`} />
-        </clipPath>
-        <clipPath id={`medClip${uid}`}>
-          <path d={`${divide} L ${width + 200} ${-80} L ${width + 200} ${height + 80} Z`} />
-        </clipPath>
       </defs>
 
-      <rect width={width} height={height} fill={`url(#atl${uid})`} />
-      <g clipPath={`url(#medClip${uid})`}>
-        <rect width={width} height={height} fill={`url(#med${uid})`} />
-        <rect width={width} height={height} fill="#02040A" opacity={0.24} />
-      </g>
-
-      <g clipPath={`url(#atlClip${uid})`}>
-        {[140, 250, 360].map((x, i) => (
+      {/* Atlantic: full frame, then the Mediterranean is drawn over its right half */}
+      <path d={atl} fill={`url(#atl${uid})`} />
+      <g opacity={0.9}>
+        {[150, 268, 386].map((x, i) => (
           <path
             key={i}
-            d={`M ${x - 40} -40 L ${x + 40} -40 L ${x + 210 + i * 40} 1200 L ${x + 40 + i * 30} 1200 Z`}
+            d={`M ${x - 46} -80 L ${x + 46} -80 L ${x + 250 + i * 44} 1240 L ${x + 60 + i * 30} 1240 Z`}
             fill={`url(#ray${uid})`}
-            opacity={0.5 - i * 0.1}
+            opacity={0.55 - i * 0.12}
             filter="url(#soft)"
           />
         ))}
         {caustics.map((c, i) => (
           <path
             key={i}
-            d={`M -60 ${c.y + Math.sin(frame / 90 + c.ph) * c.amp} C 200 ${c.y - 40 + Math.sin(frame / 70 + c.ph) * c.amp}, 380 ${c.y + 50}, 600 ${c.y + Math.sin(frame / 110 + c.ph) * c.amp}`}
+            d={`M -80 ${c.y + Math.sin(frame / 90 + c.ph) * c.amp} C 200 ${c.y - 44 + Math.sin(frame / 70 + c.ph) * c.amp}, 380 ${c.y + 54}, 620 ${c.y + Math.sin(frame / 110 + c.ph) * c.amp}`}
             stroke="#DFF8FA"
             strokeWidth={c.w}
             fill="none"
@@ -330,25 +334,26 @@ export const WaterColumn: React.FC<{
           />
         ))}
       </g>
-      <g clipPath={`url(#medClip${uid})`} opacity={0.5}>
-        {Array.from({ length: 9 }, (_, i) => (
+
+      <path d={med} fill={`url(#med${uid})`} />
+      <g opacity={0.6}>
+        {Array.from({ length: 10 }, (_, i) => (
           <path
             key={i}
-            d={`M 560 ${300 + i * 170 + Math.sin(frame / 140 + i) * 16} C 760 ${280 + i * 170}, 900 ${340 + i * 170}, 1120 ${300 + i * 170}`}
+            d={`M 600 ${280 + i * 165 + Math.sin(frame / 140 + i) * 16} C 780 ${260 + i * 165}, 920 ${320 + i * 165}, 1140 ${282 + i * 165}`}
             stroke="#6FA8D0"
             strokeWidth={3}
             fill="none"
-            opacity={0.09}
+            opacity={0.1}
           />
         ))}
       </g>
 
-      <g>
-        <path d={divide} stroke="#8FE0E6" strokeWidth={70} fill="none" opacity={0.1} filter="url(#soft)" />
-        <path d={divide} stroke="#CFF3F6" strokeWidth={22} fill="none" opacity={0.16} filter="url(#paintSoft)" />
-        <path d={divide} stroke="#EAFBFE" strokeWidth={5} fill="none" opacity={0.3} filter="url(#paintFine)" />
-        <path d={divide} stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.24} />
-      </g>
+      {/* the front: a wide band of mixed water, brightest where the two meet */}
+      <path d={front} stroke="#8FE0E6" strokeWidth={96} fill="none" opacity={0.12} filter="url(#soft)" />
+      <path d={front} stroke="#CFF3F6" strokeWidth={30} fill="none" opacity={0.16} filter="url(#paintSoft)" />
+      <path d={front} stroke="#EAFBFE" strokeWidth={7} fill="none" opacity={0.24} filter="url(#paintFine)" />
+      <path d={front} stroke="#FFFFFF" strokeWidth={1.6} fill="none" opacity={0.2} />
     </g>
   );
 };
@@ -366,7 +371,7 @@ export const Fish: React.FC<{
   detail?: number;
 }> = ({ x, y, len, phase, flip = false, body, fin = '#B9CBD6', opacity = 1, detail = 1 }) => {
   const uid = useId().replace(/[:]/g, '');
-  const h = len * 0.22;
+  const h = len * 0.26;
   const amp = h * 0.42;
   const spine: Pt[] = [];
   const widths: number[] = [];
@@ -389,7 +394,7 @@ export const Fish: React.FC<{
           <stop offset="100%" stopColor={shade(body[1], 0.34)} />
         </linearGradient>
         <linearGradient id={`ff${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor={fin} stopOpacity={0.25} />
+          <stop offset="0%" stopColor={fin} stopOpacity={0.18} />
           <stop offset="100%" stopColor={fin} stopOpacity={0.7} />
         </linearGradient>
       </defs>

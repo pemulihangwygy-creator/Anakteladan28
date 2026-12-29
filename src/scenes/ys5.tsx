@@ -6,6 +6,7 @@ import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { Badge, Halation } from '../stage/art/surface';
 import { Fish, WaterColumn } from '../stage/art/nature';
 import { curve } from '../stage/art/ink';
+import { fishPath, steerFish, straitFront } from '../stage/art/rules';
 import { seeded, clamp01, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
@@ -29,7 +30,7 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
   );
 
   // the boundary leans as it descends and undulates at two scales
-  const boundary = (y: number) => 470 + (y - 200) * 0.13 + Math.sin(y * 0.004) * 26;
+  const boundary = straitFront;
 
   const schools = useMemo(
     () => [
@@ -97,15 +98,12 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
               .filter((f) => (li === 0 ? f.p < 1.02 : f.p >= 1.02))
               .map((f) => {
                 const phase = t * f.speed + f.ph;
-                const rawX = f.cx + Math.sin(phase) * f.ax * f.amp + f.off;
-                const y = f.cy + Math.sin(phase * 0.68 + f.ph * 1.3) * f.ay * f.amp * 0.55 + f.bob;
-                // soft repulsion keeps every body on its own side of the front
-                const gap = 52;
-                const limit = boundary(y) - gap * f.side;
-                const pushed = f.side < 0 ? Math.min(rawX, limit) : Math.max(rawX, limit);
-                const squeeze = clamp01((Math.abs(rawX - limit) - 10) / 70);
-                const x = Math.min(1030, Math.max(50, pushed - f.side * (1 - squeeze) * 18));
-                const vx = Math.cos(phase) * f.ax * f.amp + (rawX - pushed);
+                const path = fishPath({ ...f, t });
+                const y = path.y;
+                const { x: steered, pushed } = steerFish(path.x, y, f.side as 1 | -1);
+                const squeeze = clamp01((Math.abs(path.x - steered) - 8) / 70);
+                const x = Math.min(1030, Math.max(50, steered - f.side * (1 - squeeze) * 18));
+                const vx = Math.cos(phase) * f.ax * f.amp + (pushed ? (path.x - steered) * -f.side : 0);
                 const flip = vx < 0;
                 return (
                   <Fish

@@ -8,6 +8,7 @@
     "vo": "node tools/measure-vo.mjs",
     "audio": "node tools/score.mjs && node tools/audio.mjs",
     "mix": "node tools/mix.mjs",
+    "qa": "node tools/qa.mjs",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts Anakteladan28",

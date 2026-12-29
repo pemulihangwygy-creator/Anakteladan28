@@ -80,7 +80,7 @@ export const Y9: React.FC<SceneProps> = ({ lead, vo, D }) => {
     2.6,
   );
 
-  const closing = wordAt('y9', 'satu', lead, vo);
+  const closing = wordAt('y9', 'insya', lead, vo) - 26;
   const titleIn = smooth(clamp01((frame - closing) / 22));
   const ridge = useMemo(
     () =>

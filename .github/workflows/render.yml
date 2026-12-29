@@ -135,6 +135,13 @@ jobs:
             echo "audio build failed"
             exit 1
           fi
+      - name: Missing sound assets
+        if: always()
+        run: |
+          if [ -f out/sfx-missing.json ]; then
+            echo "--- slots with no recording (silent by design) ---"
+            node -e "const r=require('./out/sfx-missing.json'); console.log(r.slots.length+' silent slots'); r.slots.slice(0,12).forEach(s=>console.log('  '+s.atSeconds+'s  '+s.file+'  ('+s.request+')'))"
+          fi
       - name: Publish audio log
         if: always()
         run: |
@@ -214,6 +221,23 @@ jobs:
             ffmpeg -hide_banner -nostats -i out/Anakteladan28_1080p60.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | tail -12
           } >> out/assemble.log 2>&1
           tail -40 out/assemble.log
+      - name: QA gate
+        if: always() && hashFiles('out/Anakteladan28_1080p60.mp4') != ''
+        run: |
+          set -eu
+          npm ci --no-audit --no-fund
+          npm run score
+          node tools/qa.mjs out/Anakteladan28_1080p60.mp4 2>&1 | tee out/qa.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa
+          path: |
+            qa_contact_sheet.png
+            out/qa-report.md
+            out/qa.log
+            out/sfx-missing.json
+          retention-days: 7
       - name: Publish diagnostics
         if: always()
         run: |

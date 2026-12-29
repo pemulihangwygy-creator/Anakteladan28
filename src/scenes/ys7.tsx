@@ -94,12 +94,12 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const drops = useMemo(() => {
     const rnd = seeded(17);
     return Array.from({ length: 3 }, (_, depth) =>
-      Array.from({ length: 26 - depth * 6 }, () => ({
+      Array.from({ length: 52 - depth * 12 }, () => ({
         x: rnd() * 1220 - 70,
         y: rnd() * 900,
-        len: 26 + depth * 34 + rnd() * 26,
+        len: 40 + depth * 46 + rnd() * 34,
         speed: 7 + depth * 7 + rnd() * 5,
-        o: 0.22 + depth * 0.2 + rnd() * 0.14,
+        o: 0.16 + depth * 0.16 + rnd() * 0.12,
         w: 1 + depth * 0.8,
       })),
     );

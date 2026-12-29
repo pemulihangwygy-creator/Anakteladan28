@@ -129,7 +129,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
   const breath = Math.sin(frame / 42) * 2.6;
   const gesture = 0.35 + 0.65 * smooth(clamp01((frame - D * 0.18) / (D * 0.34)));
-  const pose = professorPose({ crown: [470, 700], height: 760, breath, gesture, facing: 1 });
+  const pose = professorPose({ crown: [452, 742], height: 700, breath, gesture, facing: 1 });
 
   return (
     <Stage cam={cam} background="#0A0705">
@@ -243,19 +243,20 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
       {/* --- the professor ------------------------------------------------ */}
       <Layer p={1} dof={0}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <ellipse cx={500} cy={1080} rx={300} ry={360} fill="#FFC078" opacity={0.13} filter="url(#bloomSoft)" />
           <Figure
             pose={pose}
             skin="#C08E68"
-            suit="#4A515C"
+            suit="#333A44"
             shirt="#DDD8CC"
-            hair="#CFCBC3"
-            rim="#FFC98A"
+            hair="#B9B6AF"
+            rim="#FFD8A2"
             rimSide={1}
             handPose="open"
             hairStyle="swept"
             glasses
-            keyLight={1}
-            groundY={1470}
+            keyLight={1.35}
+            groundY={1442}
           />
         </svg>
       </Layer>

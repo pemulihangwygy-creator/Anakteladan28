@@ -86,11 +86,26 @@ const ShotSlot: React.FC<{ id: SceneId; index: number }> = ({ id, index }) => {
 /* ------------------------------------------------------------------------- */
 
 export const Main: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: '#04050A' }}>
+  <AbsoluteFill style={{ backgroundColor: '#04050A', filter: 'contrast(1.06) saturate(1.07)' }}>
     <ArtDefs />
     {scenes.map((s) => (
       <ShotSlot key={s.id} id={s.id} index={s.index} />
     ))}
+    {/* a single grade over the whole film: warm in the lights, teal in the shadows */}
+    <AbsoluteFill
+      style={{
+        background:
+          'linear-gradient(178deg, rgba(18,34,58,0.16) 0%, rgba(10,14,22,0) 38%, rgba(255,168,96,0.07) 78%, rgba(255,138,58,0.12) 100%)',
+        mixBlendMode: 'soft-light',
+        pointerEvents: 'none',
+      }}
+    />
+    <AbsoluteFill
+      style={{
+        background: 'radial-gradient(120% 80% at 50% 44%, rgba(0,0,0,0) 46%, rgba(0,0,0,0.28) 100%)',
+        pointerEvents: 'none',
+      }}
+    />
     <Watermark />
     <FilmGrain opacity={0.055} />
   </AbsoluteFill>

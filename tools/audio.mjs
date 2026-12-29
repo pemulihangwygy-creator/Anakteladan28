@@ -4,7 +4,7 @@
  *   2. a picture-locked sound plan of *slots* (ambience beds + foley hits) that
  *      tools/mix.mjs fills from real recordings in assets/sfx/
  *   3. src/audio/cues.json  — vo + music only, for Studio playback
- *      src/audio/sfx-plan.json — every ambience/foley slot with its exact frame
+ *      src/audio/sfx_manifest.json — every ambience/foley slot with its exact frame
  *
  * No sound effect is synthesised here. A slot with no recording stays empty.
  *
@@ -270,7 +270,7 @@ cues.push({
 cues.sort((a, b) => a.atFrame - b.atFrame);
 fs.writeFileSync('src/audio/cues.json', JSON.stringify(cues, null, 2) + '\n');
 plan.sort((a, b) => a.atFrame - b.atFrame);
-fs.writeFileSync('src/audio/sfx-plan.json', JSON.stringify(plan, null, 2) + '\n');
+fs.writeFileSync('src/audio/sfx_manifest.json', JSON.stringify(plan, null, 2) + '\n');
 
 const ambCount = plan.filter((p2) => p2.kind === 'ambience').length;
 const fxCount = plan.filter((p2) => p2.kind === 'foley').length;
