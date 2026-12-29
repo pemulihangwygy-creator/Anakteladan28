@@ -110,13 +110,22 @@ export const StarCutaway: React.FC<{
 
       {/* corona and prominences */}
       <circle cx={cx} cy={cy} r={r * 1.5} fill={`url(#cor${uid})`} />
-      <g opacity={0.42}>
-        {Array.from({ length: 10 }, (_, i) => {
-          const a = (i / 10) * Math.PI * 2 + Math.sin(frame / 110 + i) * 0.08;
+      <g>
+        {Array.from({ length: 11 }, (_, i) => {
+          const a = (i / 11) * Math.PI * 2 + Math.sin(frame / 130 + i) * 0.06;
+          const reach = r * (1.14 + 0.08 * Math.sin(i * 2.1 + frame / 90));
           const start = pol(cx, cy, r * 0.99, a);
-          const mid = pol(cx, cy, r * 1.12, a + 0.14);
-          const out = pol(cx, cy, r * (1.2 + 0.06 * Math.sin(i * 2.1 + frame / 70)), a + 0.05);
-          return <path key={i} d={ribbon([start, mid, out], [r * 0.014, r * 0.008, r * 0.0015])} fill="#FFB894" opacity={0.34} />;
+          const mid = pol(cx, cy, r * 1.06, a + 0.09);
+          const out = pol(cx, cy, reach, a + 0.02);
+          const d =
+            `M ${start[0].toFixed(2)} ${start[1].toFixed(2)} ` +
+            `Q ${mid[0].toFixed(2)} ${mid[1].toFixed(2)} ${out[0].toFixed(2)} ${out[1].toFixed(2)}`;
+          return (
+            <g key={i}>
+              <path d={d} stroke="#FFB07A" strokeWidth={r * 0.016} strokeLinecap="round" fill="none" opacity={0.1} />
+              <path d={d} stroke="#FFD3AC" strokeWidth={r * 0.004} strokeLinecap="round" fill="none" opacity={0.34} />
+            </g>
+          );
         })}
       </g>
 
@@ -196,11 +205,11 @@ export const StarCutaway: React.FC<{
         <circle cx={cx} cy={cy} r={r * 0.26} fill="#FFE8BE" opacity={0.28} />
         <circle cx={cx} cy={cy} r={r * 0.2} fill="#FFF3D6" />
         <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFB877" strokeWidth={2.6} opacity={0.6} />
-        {Array.from({ length: 9 }, (_, i) => {
-          const a = (i / 9) * Math.PI * 2 + 0.3;
-          const d = r * 0.115;
+        {Array.from({ length: 7 }, (_, i) => {
+          const a = (i / 7) * Math.PI * 2 + 0.3;
+          const d = r * 0.072;
           const q: Pt = [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
-          const s2 = r * 0.045;
+          const s2 = r * 0.062;
           return (
             <path
               key={i}
@@ -304,11 +313,20 @@ export const Supernova: React.FC<{ cx: number; cy: number; r: number; t: number 
         {stre.map((s, i) => {
           const grow = Math.min(1, Math.max(0, t * 1.4 - (i % 5) * 0.06));
           if (grow <= 0) return null;
-          const a0 = s.from * r;
-          const a1 = (s.to * grow) * r;
-          const p0 = pol(cx, cy, a0, s.a);
-          const p1 = pol(cx, cy, a1, s.a + 0.01);
-          return <path key={i} d={ribbon([p0, p1], [s.w * r, s.w * r * 0.25])} fill={s.tone} opacity={0.32 * (1 - grow * 0.5)} />;
+          const p0 = pol(cx, cy, s.from * r, s.a);
+          const p1 = pol(cx, cy, s.to * grow * r, s.a + 0.008);
+          const d = `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} L ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+          return (
+            <path
+              key={i}
+              d={d}
+              stroke={s.tone}
+              strokeWidth={s.w * r}
+              strokeLinecap="round"
+              fill="none"
+              opacity={0.34 * (1 - grow * 0.5)}
+            />
+          );
         })}
       </g>
       {/* shock fronts */}
