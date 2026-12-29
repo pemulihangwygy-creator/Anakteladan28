@@ -67,7 +67,7 @@ jobs:
           [ -f /tmp/vo.log ] || echo "no log produced" > /tmp/vo.log
           BLOB=$(git hash-object -w /tmp/vo.log)
           TREE=$(printf "100644 blob %s\tvo.log\n" "$BLOB" | git mktree)
-          COMMIT=$(git commit-tree "$TREE" -m "VO log run ${GITHUB_RUN_ID}")
+          COMMIT=$(GIT_AUTHOR_NAME=vo-bot GIT_AUTHOR_EMAIL=vo-bot@users.noreply.github.com GIT_COMMITTER_NAME=vo-bot GIT_COMMITTER_EMAIL=vo-bot@users.noreply.github.com git commit-tree "$TREE" -m "VO log run ${GITHUB_RUN_ID}")
           git push -f origin "$COMMIT:refs/vo-logs/${GITHUB_RUN_ID}" && echo "log pushed to refs/vo-logs/${GITHUB_RUN_ID}"
           exit 0
 
