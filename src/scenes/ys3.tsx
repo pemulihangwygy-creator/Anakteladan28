@@ -58,14 +58,16 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
     };
   });
 
-  const embers = Array.from({ length: 36 }, (_, i) => {
+  const embers = Array.from({ length: 42 }, (_, i) => {
     const seed = i * 1.71;
-    const start = Math.floor((i % 12) * 12);
-    const p = clamp01((frame - start) / (D * 0.8 - 30));
+    // stagger the whole fall so the sky is never without iron in it
+    const dur = D * 1.15;
+    const start = -(i * 47) % Math.floor(dur);
+    const p = clamp01(((frame - start) % dur) / dur);
     const a: [number, number] = [520 + Math.sin(seed * 3.7) * 340, 380 + Math.cos(seed * 2.9) * 210];
     const b: [number, number] = [120 + ((i * 197) % 900), 1980 + (i % 5) * 26];
     const lift = 300 + (i % 6) * 80;
-    return { pos: arc(p, a, b, lift), tail: arc(Math.max(0, p - 0.05), a, b, lift), p, r: 1.4 + ((i * 7) % 5) * 0.8, hot: i % 4 === 0 };
+    return { pos: arc(p, a, b, lift), tail: arc(Math.max(0, p - 0.055), a, b, lift), p, r: 1.4 + ((i * 7) % 5) * 0.8, hot: i % 4 === 0 };
   });
 
   return (
@@ -128,22 +130,23 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
             </radialGradient>
             <radialGradient id="limbdark" cx="0.5" cy="0.5" r="0.5">
               <stop offset="0%" stopColor="#000000" stopOpacity="0" />
-              <stop offset="72%" stopColor="#000000" stopOpacity="0" />
-              <stop offset="100%" stopColor="#3A1206" stopOpacity="0.55" />
+              <stop offset="46%" stopColor="#2A0E04" stopOpacity="0" />
+              <stop offset="76%" stopColor="#3A1206" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#200802" stopOpacity="0.34" />
             </radialGradient>
             <clipPath id="disc3">
-              <ellipse cx={540} cy={CY} rx={252} ry={214} />
+              <ellipse cx={540} cy={CY} rx={236} ry={200} />
             </clipPath>
           </defs>
 
           {/* photosphere */}
-          <ellipse cx={540} cy={CY} rx={300} ry={258} fill="url(#photosphere)" opacity={0.95} />
+          <ellipse cx={540} cy={CY} rx={262} ry={224} fill="url(#photosphere)" opacity={0.92} />
           <g clipPath="url(#disc3)">
             {cells.map((c, i) => (
-              <ellipse key={i} cx={c.x} cy={c.y} rx={c.rx} ry={c.ry} fill={i % 3 === 0 ? '#FFF4D8' : '#FFC172'} opacity={c.o} style={{ filter: 'blur(5px)' }} />
+              <ellipse key={i} cx={c.x} cy={c.y} rx={c.rx} ry={c.ry} fill={i % 3 === 0 ? '#FFF4D8' : '#FFC172'} opacity={c.o * 2.4} style={{ filter: 'blur(5px)' }} />
             ))}
             {/* limb darkening */}
-            <ellipse cx={540} cy={CY} rx={252} ry={214} fill="url(#limbdark)" />
+            <ellipse cx={540} cy={CY} rx={236} ry={200} fill="url(#limbdark)" />
           </g>
 
           {/* prominence loops */}
@@ -212,9 +215,9 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="100%" stopColor="#02040A" />
             </linearGradient>
           </defs>
-          <path d="M -160 1920 Q 540 1080 1240 1920 Z" fill="url(#limb3)" />
-          <path d="M -160 1920 Q 540 1080 1240 1920" fill="none" stroke="#8FB8D8" strokeOpacity={0.4} strokeWidth={3} />
-          <path d="M -160 1920 Q 540 1044 1240 1920" fill="none" stroke="#A8CCE8" strokeOpacity={0.1} strokeWidth={34} style={{ filter: 'blur(8px)' }} />
+          <path d="M -200 1920 Q 540 900 1280 1920 Z" fill="url(#limb3)" />
+          <path d="M -200 1920 Q 540 900 1280 1920" fill="none" stroke="#8FB8D8" strokeOpacity={0.42} strokeWidth={3} />
+          <path d="M -200 1920 Q 540 862 1280 1920" fill="none" stroke="#A8CCE8" strokeOpacity={0.11} strokeWidth={38} style={{ filter: 'blur(9px)' }} />
         </svg>
         {Array.from({ length: 9 }, (_, i) => {
           const p = clamp01((frame - D * 0.46 - i * 8) / (D * 0.34));

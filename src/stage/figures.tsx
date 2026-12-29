@@ -101,28 +101,40 @@ export const Figure: React.FC<{
           <path
             d={`M ${shoulderX} ${shoulderY}
                 Q ${elbow[0] + h * 0.012} ${elbow[1] - h * 0.01} ${elbow[0]} ${elbow[1]}`}
-            stroke={robe}
-            strokeWidth={h * 0.052}
+            stroke="#1D2A35"
+            strokeWidth={h * 0.062}
             strokeLinecap="round"
             fill="none"
           />
           <path
             d={`M ${elbow[0]} ${elbow[1]} Q ${(elbow[0] + hand[0]) / 2 + h * 0.01} ${(elbow[1] + hand[1]) / 2} ${hand[0]} ${hand[1]}`}
-            stroke={robe}
-            strokeWidth={h * 0.04}
+            stroke="#243440"
+            strokeWidth={h * 0.05}
             strokeLinecap="round"
             fill="none"
           />
           {/* hand */}
-          <ellipse cx={hand[0]} cy={hand[1]} rx={h * 0.024} ry={h * 0.03} fill={skin} transform={`rotate(${fore + 90} ${hand[0]} ${hand[1]})`} />
+          <g transform={`rotate(${fore + 96} ${hand[0]} ${hand[1]})`}>
+            <ellipse cx={hand[0]} cy={hand[1]} rx={h * 0.026} ry={h * 0.032} fill={skin} />
+            {[-1, 0, 1].map((k) => (
+              <path
+                key={k}
+                d={`M ${hand[0] + k * h * 0.012} ${hand[1] - h * 0.026} L ${hand[0] + k * h * 0.016} ${hand[1] - h * 0.05}`}
+                stroke={skin}
+                strokeWidth={h * 0.011}
+                strokeLinecap="round"
+              />
+            ))}
+          </g>
           {/* rim light along the arm */}
           <path
             d={`M ${shoulderX - h * 0.02} ${shoulderY - h * 0.02} Q ${elbow[0] - h * 0.012} ${elbow[1] - h * 0.03} ${elbow[0]} ${elbow[1]} Q ${hand[0] - h * 0.006} ${hand[1] - h * 0.02} ${hand[0]} ${hand[1] - h * 0.026}`}
             stroke={rim}
-            strokeOpacity={0.55}
-            strokeWidth={h * 0.008}
+            strokeOpacity={0.4}
+            strokeWidth={h * 0.006}
             fill="none"
             strokeLinecap="round"
+            transform={`translate(0 ${-h * 0.012})`}
           />
         </g>
 
@@ -205,16 +217,24 @@ export const CrowdRows: React.FC<{
               <g key={i} transform={`translate(${x} ${y})`} opacity={p.tone}>
                 {/* shoulders */}
                 <path
-                  d={`M ${-h * 0.36} ${0} Q ${-h * 0.34} ${-h * 0.3} ${-h * 0.12} ${-h * 0.4}
-                      Q 0 ${-h * 0.46} ${h * 0.12} ${-h * 0.4}
-                      Q ${h * 0.34} ${-h * 0.3} ${h * 0.36} 0 Z`}
+                  d={`M ${-h * 0.36} ${0} Q ${-h * 0.35} ${-h * 0.32} ${-h * 0.13} ${-h * 0.42}
+                      Q 0 ${-h * 0.48} ${h * 0.13} ${-h * 0.42}
+                      Q ${h * 0.35} ${-h * 0.32} ${h * 0.36} 0 Z`}
                   fill={color}
                 />
+                <path
+                  d={`M ${-h * 0.35} ${-h * 0.02} Q ${-h * 0.34} ${-h * 0.32} ${-h * 0.13} ${-h * 0.42}`}
+                  stroke={rim}
+                  strokeOpacity={0.1 * glow}
+                  strokeWidth={2.4}
+                  fill="none"
+                />
                 {/* head, turned a little */}
-                <g transform={`translate(${Math.sin(t * 0.4 + p.ph) * 2} ${-h * 0.56}) rotate(${p.turn})`}>
-                  <ellipse cx={0} cy={0} rx={h * 0.17} ry={h * 0.2} fill={color} />
+                <rect x={-h * 0.05} y={-h * 0.56} width={h * 0.1} height={h * 0.12} fill={color} />
+                <g transform={`translate(${Math.sin(t * 0.4 + p.ph) * 2} ${-h * 0.64}) rotate(${p.turn})`}>
+                  <ellipse cx={0} cy={0} rx={h * 0.155} ry={h * 0.185} fill={color} />
                   <path
-                    d={`M ${-h * 0.16} ${-h * 0.02} Q ${-h * 0.17} ${-h * 0.19} 0 ${-h * 0.2}`}
+                    d={`M ${-h * 0.15} ${-h * 0.02} Q ${-h * 0.16} ${-h * 0.18} 0 ${-h * 0.19}`}
                     stroke={rim}
                     strokeOpacity={0.13 * glow}
                     strokeWidth={2}

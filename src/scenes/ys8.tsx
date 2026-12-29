@@ -60,7 +60,15 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
       {/* ---- far range (slower parallax) ---------------------------------- */}
       <div style={{ position: 'absolute', left: 0, top: 0, width: WORLD, height: 1920, transform: `translateX(${shift * 0.34}px)` }}>
         <svg width={WORLD} height={1920} viewBox={`0 0 ${WORLD} 1920`} style={{ position: 'absolute', left: 0, top: 0 }}>
-          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="#333C4B" />
+          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="#2A3342" />
+          <polygon points={`0,1920 ${farPts} ${WORLD},1920`} fill="none" stroke="#8794A6" strokeOpacity={0.08} strokeWidth={2} />
+          {/* nearer, darker range in front */}
+          <path
+            d={`M -100 1420 Q ${WORLD * 0.18} 1330 ${WORLD * 0.42} 1392 Q ${WORLD * 0.62} 1446 ${WORLD * 0.8} 1376 Q ${WORLD * 0.92} 1330 ${WORLD + 100} 1394 L ${WORLD + 100} 1920 L -100 1920 Z`}
+            fill="#232B38"
+          />
+          {/* horizon haze */}
+          <rect x={0} y={1300} width={WORLD} height={130} fill="#E3C39B" opacity={0.1} />
           {Array.from({ length: 26 }, (_, i) => (
             <path
               key={i}
@@ -94,16 +102,30 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
                 Q 4100 1394 4700 1338 Q 5300 1282 5900 1340 Q 6200 1368 ${WORLD} 1344 L ${WORLD} 1920 L -100 1920 Z`}
             fill="url(#floor8)"
           />
-          {Array.from({ length: 10 }, (_, i) => (
+          {Array.from({ length: 12 }, (_, i) => (
             <path
               key={i}
-              d={`M -60 ${1420 + i * 44} Q ${WORLD / 3} ${1392 + i * 44} ${WORLD / 1.6} ${1430 + i * 44} T ${WORLD} ${1400 + i * 44}`}
+              d={`M -60 ${1400 + i * 42} Q ${WORLD / 3} ${1372 + i * 42} ${WORLD / 1.6} ${1410 + i * 42} T ${WORLD} ${1380 + i * 42}`}
               stroke="#FFFFFF"
-              strokeOpacity={0.022}
+              strokeOpacity={0.03}
               strokeWidth={3}
               fill="none"
             />
           ))}
+          {/* scrub and stones scattered along the valley */}
+          {Array.from({ length: 90 }, (_, i) => {
+            const x = (i * 71.3) % WORLD;
+            const y = 1382 + ((i * 53) % 420);
+            const r = 10 + ((i * 17) % 26);
+            return i % 3 === 0 ? (
+              <g key={`s-${i}`}>
+                <ellipse cx={x} cy={y} rx={r} ry={r * 0.5} fill="#0E1116" opacity={0.7} />
+                <path d={`M ${x - r * 0.7} ${y - r * 0.2} Q ${x - r * 0.2} ${y - r * 1.3} ${x + r * 0.5} ${y - r * 0.5}`} stroke="#5B6A6A" strokeOpacity={0.12} strokeWidth={2} fill="none" />
+              </g>
+            ) : (
+              <path key={`g-${i}`} d={`M ${x} ${y} q ${4 + (i % 5)} ${-14 - (i % 6) * 3} ${10 + (i % 7)} ${-22 - (i % 9) * 2}`} stroke="#141C18" strokeWidth={2.4} fill="none" opacity={0.85} />
+            );
+          })}
 
           {/* 01 · handprint in wet clay */}
           <g transform="translate(760 1372)">
@@ -194,7 +216,13 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <svg width={WORLD} height={1920} viewBox={`0 0 ${WORLD} 1920`} style={{ position: 'absolute', left: 0, top: 0 }}>
           {Array.from({ length: 26 }, (_, i) => {
             const x = i * 268 + ((i * 71) % 90);
-            return <path key={i} d={`M ${x} 1920 L ${x + 66} 1748 L ${x + 148} 1920 Z`} fill="#07090A" opacity={i % 2 ? 0.92 : 0.78} />;
+            const h = 130 + ((i * 37) % 90);
+            return (
+              <g key={i}>
+                <path d={`M ${x - 40} 1920 Q ${x + 10} ${1920 - h * 0.5} ${x + 30} ${1920 - h} Q ${x + 90} ${1920 - h * 0.4} ${x + 130} 1920 Z`} fill="#07090A" />
+                <path d={`M ${x + 30} ${1920 - h} Q ${x + 90} ${1920 - h * 0.4} ${x + 130} 1920`} stroke="#6E7C86" strokeOpacity={0.1} strokeWidth={2.5} fill="none" />
+              </g>
+            );
           })}
         </svg>
       </div>
