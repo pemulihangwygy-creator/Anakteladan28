@@ -7,3 +7,5 @@ out/
 __pycache__/
 *.pyc
 .venv/
+frames_ref/
+google_drive/
