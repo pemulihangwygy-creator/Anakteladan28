@@ -497,7 +497,7 @@ export const Audience: React.FC<{
           thobe: kind > 0.54,
           dark: kind < 0.22,
           armUp: rnd() > 0.93,
-          ghutra: rnd() > 0.7,
+          ghutra: rnd() > 0.84,
           hair: ['#131215', '#1D1717', '#0E0D10', '#241F1B'][Math.floor(rnd() * 4)],
         };
       });
@@ -512,10 +512,10 @@ export const Audience: React.FC<{
             const hemY = y + 112 * sc;
             const top = 26 * sc;
             const hem = 33 * sc;
-            const robe = silhouette ? shade(tint, 0.07) : s.thobe ? '#6B6454' : s.dark ? '#12151A' : '#1C2127';
-            const deep = silhouette ? shade(tint, 0.01) : s.thobe ? '#453F33' : s.dark ? '#080A0D' : '#0F1115';
-            const collar = silhouette ? shade(tint, 0.03) : s.thobe ? '#8B8271' : '#2B3038';
-            const flesh = silhouette ? shade(tint, 0.06) : s.thobe ? '#6C5340' : '#584437';
+            const robe = silhouette ? shade(tint, 0.07) : s.thobe ? '#4E4839' : s.dark ? '#0F1216' : '#181C21';
+            const deep = silhouette ? shade(tint, 0.01) : s.thobe ? '#302C24' : s.dark ? '#06080A' : '#0C0E12';
+            const collar = silhouette ? shade(tint, 0.03) : s.thobe ? '#6A6350' : '#242930';
+            const flesh = silhouette ? shade(tint, 0.06) : s.thobe ? '#54402F' : '#463628';
             const rimA = silhouette ? 0.1 : 0.4 * (1 - row.haze);
             const headX = cx + tilt * 0.6;
             const headY = shY - 17 * sc;
@@ -656,8 +656,8 @@ export const Audience: React.FC<{
                       ],
                       true,
                     )}
-                    fill={silhouette ? shade(tint, 0.05) : '#8E8878'}
-                    opacity={silhouette ? 0.7 : 0.85}
+                    fill={silhouette ? shade(tint, 0.05) : '#57503F'}
+                    opacity={silhouette ? 0.7 : 0.9}
                   />
                 ) : (
                   <path

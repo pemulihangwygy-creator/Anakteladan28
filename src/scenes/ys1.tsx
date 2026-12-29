@@ -4,9 +4,8 @@ import { Stage, Layer, camPath, drift } from '../stage/rig';
 import { Dust } from '../stage/atmosphere';
 import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
 import { Beam, Badge } from '../stage/art/surface';
-import { Audience, Figure, professorPose, shade } from '../stage/art/human';
+import { Audience, Figure } from '../stage/art/human';
 import { curve, ribbon } from '../stage/art/ink';
-import { clamp01, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
 /**
@@ -128,8 +127,27 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
   );
 
   const breath = Math.sin(frame / 42) * 2.6;
-  const gesture = 0.35 + 0.65 * smooth(clamp01((frame - D * 0.18) / (D * 0.34)));
-  const pose = professorPose({ crown: [566, 792], height: 356, breath: breath * 0.32, gesture, facing: 1 });
+  // hands come to rest on the far edge of the reading top, so the pose is
+  // authored here rather than taken from the generic standing professor
+  const b = breath * 0.32;
+  const pose = {
+    head: [570, 821 + b] as [number, number],
+    neck: [568, 846 + b] as [number, number],
+    chest: [566, 877] as [number, number],
+    waist: [562, 934] as [number, number],
+    hipL: [547, 959] as [number, number],
+    hipR: [584, 960] as [number, number],
+    shoulderL: [534, 862 + b] as [number, number],
+    shoulderR: [601, 860 + b] as [number, number],
+    kneeL: [543, 1041] as [number, number],
+    kneeR: [589, 1043] as [number, number],
+    ankleL: [540, 1129] as [number, number],
+    ankleR: [594, 1131] as [number, number],
+    elbowL: [512, 908 + b] as [number, number],
+    wristL: [530, 958 + b] as [number, number],
+    elbowR: [616, 902 + b] as [number, number],
+    wristR: [604, 956 + b] as [number, number],
+  };
 
   return (
     <Stage cam={cam} background="#0A0705">
@@ -231,7 +249,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
             hair="#2A2B2E"
             rim="#FFE4BC"
             rimSide={1}
-            handPose="open"
+            handPose="rest"
             hairStyle="short"
             keyLight={1.9}
             groundY={1132}
@@ -239,29 +257,58 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </svg>
       </Layer>
 
-      {/* --- lectern, in front of the speaker ----------------------------- */}
-      <Layer p={1} dof={0.4}>
+      {/* --- the reading stand, between us and the speaker ---------------- */}
+      <Layer p={1.04} dof={0.8}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           <defs>
-            <linearGradient id="wood1" x1="0%" y1="0%" x2="100%" y2="10%">
-              <stop offset="0%" stopColor="#2A1A0E" />
-              <stop offset="38%" stopColor="#6A4522" />
-              <stop offset="72%" stopColor="#8A5C30" />
-              <stop offset="100%" stopColor="#241407" />
+            <linearGradient id="wood1" x1="8%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stopColor="#3A2413" />
+              <stop offset="26%" stopColor="#7A4E28" />
+              <stop offset="56%" stopColor="#96602F" />
+              <stop offset="82%" stopColor="#5A381C" />
+              <stop offset="100%" stopColor="#20130A" />
+            </linearGradient>
+            <linearGradient id="wood2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#2A1A0D" />
+              <stop offset="40%" stopColor="#6E4522" />
+              <stop offset="74%" stopColor="#84512A" />
+              <stop offset="100%" stopColor="#180E07" />
+            </linearGradient>
+            <linearGradient id="topLit" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stopColor="#B98246" />
+              <stop offset="42%" stopColor="#8A5A30" />
+              <stop offset="100%" stopColor="#46301A" />
             </linearGradient>
           </defs>
-          <ellipse cx={566} cy={1222} rx={150} ry={26} fill="#080503" opacity={0.55} filter="url(#soft)" />
-          <g transform="translate(474 517) scale(0.42)">
-          <path d={curve([[96, 1290], [330, 1306], [322, 1668], [104, 1656]], true)} fill="url(#wood1)" />
-          <path d={curve([[88, 1268], [338, 1284], [348, 1318], [94, 1302]], true)} fill="#9A6A36" />
-          <path d={curve([[88, 1318], [348, 1332], [346, 1350], [90, 1336]], true)} fill="#1A1008" opacity={0.6} />
-          {/* books */}
-          <path d={curve([[128, 1252], [232, 1260], [230, 1280], [126, 1272]], true)} fill="#7A2E24" />
-          <path d={curve([[124, 1236], [222, 1244], [220, 1258], [122, 1250]], true)} fill="#26404F" />
-          {/* microphone */}
-          <path d={ribbon([[318, 1290], [336, 1246], [344, 1216], [328, 1198]], [4, 3.4, 3, 2.4])} fill="#17171B" />
-          <path d={curve([[322, 1196], [336, 1190], [344, 1202], [330, 1210]], true)} fill="#3A3A42" />
-          </g>
+          <ellipse cx={566} cy={1204} rx={168} ry={26} fill="#070403" opacity={0.6} filter="url(#soft)" />
+
+          {/* slanted reading top */}
+          <path d={curve([[452, 992], [470, 966], [664, 962], [680, 988], [566, 1006]], true)} fill="url(#topLit)" />
+          <path d={curve([[470, 966], [664, 962], [668, 970], [472, 974]], true)} fill="#C79A5C" opacity={0.75} />
+          <path d={curve([[452, 992], [566, 1006], [680, 988], [682, 996], [566, 1014], [450, 1000]], true)} fill="#2A1A0E" opacity={0.85} />
+
+          {/* books on the top */}
+          <path d={curve([[496, 966], [566, 960], [568, 972], [498, 978]], true)} fill="#8C3A2C" />
+          <path d={curve([[498, 958], [562, 953], [564, 962], [500, 967]], true)} fill="#2E4A57" />
+          <path d={curve([[500, 950], [556, 946], [558, 954], [502, 958]], true)} fill="#B99B62" />
+          {/* a sheet of paper left of the books */}
+          <path d={curve([[598, 962], [648, 958], [652, 968], [600, 973]], true)} fill="#D8CBAF" opacity={0.85} />
+
+          {/* gooseneck microphone */}
+          <path d={ribbon([[640, 966], [654, 930], [636, 902], [616, 892]], [5, 3.6, 3, 2.6])} fill="#1B1B20" />
+          <path d={curve([[606, 886], [622, 882], [630, 894], [614, 900]], true)} fill="#3E3E48" />
+          <ellipse cx={618} cy={892} rx={9} ry={9} fill="#0C0C10" />
+
+          {/* body: front panel and column */}
+          <path d={curve([[472, 1000], [660, 998], [648, 1128], [486, 1128]], true)} fill="url(#wood1)" />
+          <path d={curve([[472, 1000], [566, 1018], [660, 998], [658, 1006], [566, 1026], [474, 1008]], true)} fill="#1A1008" opacity={0.7} />
+          <path d={curve([[500, 1128], [632, 1128], [626, 1196], [506, 1196]], true)} fill="url(#wood2)" />
+          <path d={curve([[486, 1196], [648, 1196], [654, 1214], [480, 1214]], true)} fill="#251708" />
+          <path d={curve([[486, 1128], [648, 1128], [652, 1136], [482, 1136]], true)} fill="#170E07" opacity={0.8} />
+          {/* grain and edge light */}
+          <path d={curve([[512, 1012], [524, 1064], [516, 1120]], false)} stroke="#3A2413" strokeWidth={2} fill="none" opacity={0.5} />
+          <path d={curve([[604, 1010], [598, 1064], [606, 1122]], false)} stroke="#B07E46" strokeWidth={1.6} fill="none" opacity={0.35} />
+          <path d={curve([[486, 1004], [486, 1124]], false)} stroke="#C08C4E" strokeWidth={2.4} fill="none" opacity={0.4} />
         </svg>
       </Layer>
 
