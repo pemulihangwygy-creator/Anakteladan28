@@ -5,7 +5,7 @@
 
   out/score.mjs  2.3kb
 
-⚡ Done in 2ms
+⚡ Done in 4ms
 music bed: 179.17s, 50 bars @ 66bpm
 sfx designed: 9
 cues: 68
@@ -15,5 +15,5 @@ cues: 68
 
 measured: -18.81 LUFS / -3.78 dBTP
 Input Integrated:    -14.1 LUFS
-Input True Peak:      -0.9 dBTP
+Input True Peak:      -1.6 dBTP
 master audio ready: out/mix.m4a
