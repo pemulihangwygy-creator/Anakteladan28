@@ -52,35 +52,70 @@ export const MountainWall: React.FC<{
   closeTo?: number;
 }> = ({ from, to, base, profile, rock, snow = 1, haze = '#8FA6BE', hazeAmount = 0, seed = 3, detail = 1, closeTo = 2600 }) => {
   const uid = useId().replace(/[:]/g, '');
-  const path = useMemo(() => ridgePath(from, to, base, profile, 12, closeTo), [from, to, base, profile, closeTo]);
-  const snowCaps = useMemo(() => {
-    if (snow <= 0) return [] as string[];
-    const caps: string[] = [];
-    const step = 10;
+  const path = useMemo(() => ridgePath(from, to, base, profile, 9, closeTo), [from, to, base, profile, closeTo]);
+
+  const peak = useMemo(() => {
+    let m = 0;
+    for (let x = from; x <= to; x += 12) m = Math.max(m, profile(x));
+    return m;
+  }, [from, to, profile]);
+
+  /** Snow lies only above the snow line, as caps that follow the ridge. */
+  const caps = useMemo(() => {
+    if (snow <= 0 || peak <= 0) return [] as string[];
+    const line = peak * (0.94 - 0.34 * snow);
+    const out: string[] = [];
     let run: Pt[] = [];
     const flush = () => {
-      if (run.length > 3) caps.push(ridgePath(run[0][0], run[run.length - 1][0], base, profile, step, 2600));
+      if (run.length > 2) {
+        const ridge = curve(run);
+        const back = curve([...run].reverse().map(([x]) => [x, base - line] as Pt));
+        out.push(`${ridge} L ${run[run.length - 1][0]} ${base - line} ${back.replace(/^M/, 'L')} Z`);
+      }
       run = [];
     };
-    for (let x = from; x <= to; x += step) {
-      const h = profile(x);
-      const slope = (profile(x + 6) - profile(x - 6)) / 12;
-      const isSnow = h > 150 * snow && Math.abs(slope) < 1.5 + 0.4 * snow;
-      if (isSnow) run.push([x, 0]);
+    for (let x = from; x <= to; x += 8) {
+      if (profile(x) > line) run.push([x, base - profile(x)]);
       else flush();
     }
     flush();
-    return caps;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [from, to, base, profile, snow]);
+    return out;
+  }, [from, to, base, profile, snow, peak]);
+
+  /** Rock planes: each facet is a plane of the massif catching or losing light. */
+  const facets = useMemo(() => {
+    const out: { d: string; lit: number }[] = [];
+    const step = 46;
+    for (let x = from; x < to; x += step) {
+      const h0 = profile(x);
+      const h1 = profile(x + step);
+      const slope = (h1 - h0) / step;
+      const drop = 90 + 160 * Math.random() * 0 + Math.abs(slope) * 90;
+      out.push({
+        d: `M ${x} ${base - h0} L ${x + step} ${base - h1} L ${x + step * 0.7} ${base - Math.min(h0, h1) + drop} L ${x + step * 0.2} ${base - Math.max(h0, h1) + drop * 0.8} Z`,
+        lit: Math.max(-1, Math.min(1, -slope)),
+      });
+    }
+    return out;
+  }, [from, to, base, profile]);
+
   const gullies = useMemo(() => {
     const rnd = seeded(seed);
-    const out: string[] = [];
-    for (let i = 0; i < 14 * detail; i += 1) {
+    const out: { d: string; w: number }[] = [];
+    for (let i = 0; i < 18 * detail; i += 1) {
       const x = from + rnd() * (to - from);
       const h = profile(x);
-      const len = 40 + rnd() * 130;
-      out.push(`M ${x} ${base - h + 6} C ${x + (rnd() - 0.5) * 30} ${base - h + len * 0.5}, ${x + (rnd() - 0.5) * 40} ${base - h + len * 0.8}, ${x + (rnd() - 0.5) * 26} ${base - h + len}`);
+      if (h < 26) continue;
+      const len = 40 + rnd() * 150;
+      const spine: Pt[] = [];
+      let cx = x;
+      let cy = base - h + 8;
+      for (let k = 0; k < 4; k += 1) {
+        spine.push([cx, cy]);
+        cx += (rnd() - 0.5) * 34;
+        cy += len / 4;
+      }
+      out.push({ d: ribbon(spine, spine.map((_, k) => 3.4 - k * 0.6)), w: 1 });
     }
     return out;
   }, [from, to, base, profile, seed, detail]);
@@ -88,14 +123,14 @@ export const MountainWall: React.FC<{
   return (
     <g>
       <defs>
-        <linearGradient id={`rk${uid}`} x1="0%" y1="0%" x2="18%" y2="100%">
+        <linearGradient id={`rk${uid}`} x1="0%" y1="0%" x2="14%" y2="100%">
           <stop offset="0%" stopColor={rock[2]} />
-          <stop offset="28%" stopColor={rock[1]} />
-          <stop offset="66%" stopColor={rock[0]} />
-          <stop offset="100%" stopColor={shade(rock[0], -0.35)} />
+          <stop offset="26%" stopColor={rock[1]} />
+          <stop offset="62%" stopColor={rock[0]} />
+          <stop offset="100%" stopColor={shade(rock[0], -0.4)} />
         </linearGradient>
         <linearGradient id={`hz${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="35%" stopColor={haze} stopOpacity={hazeAmount * 0.15} />
+          <stop offset="30%" stopColor={haze} stopOpacity={hazeAmount * 0.1} />
           <stop offset="100%" stopColor={haze} stopOpacity={hazeAmount} />
         </linearGradient>
         <clipPath id={`cm${uid}`}>
@@ -104,11 +139,19 @@ export const MountainWall: React.FC<{
       </defs>
       <path d={path} fill={`url(#rk${uid})`} filter="url(#paint)" />
       <g clipPath={`url(#cm${uid})`}>
-        {gullies.map((g, i) => (
-          <path key={i} d={g} stroke="rgba(10,12,16,0.35)" strokeWidth={1.6} fill="none" opacity={0.7} />
+        {facets.map((f, i) => (
+          <path key={i} d={f.d} fill="#000" opacity={0.2 - f.lit * 0.14} />
         ))}
-        {snowCaps.map((c, i) => (
-          <path key={i} d={c} fill="#EAF1F7" opacity={0.9} filter="url(#paintFine)" />
+        {facets
+          .filter((f) => f.lit > 0.1)
+          .map((f, i) => (
+            <path key={`l${i}`} d={f.d} fill={rock[2]} opacity={f.lit * 0.1} />
+          ))}
+        {caps.map((c, i) => (
+          <path key={i} d={c} fill="#EEF4FA" opacity={0.92} filter="url(#paintFine)" />
+        ))}
+        {gullies.map((g, i) => (
+          <path key={i} d={g.d} fill="rgba(12,14,18,0.34)" />
         ))}
         <rect x={from} y={0} width={to - from} height={base + 200} fill={`url(#hz${uid})`} />
       </g>
@@ -116,7 +159,7 @@ export const MountainWall: React.FC<{
   );
 };
 
-/** Multi-branch conifer cluster: each tree is a stack of drooping bough fronds. */
+/** Multi-branch conifer cluster: drooping fronds, seeded so no two match. */
 export const Pines: React.FC<{ count: number; seed: number; y: number; spread?: number; height?: number; color?: string; opacity?: number }> = ({
   count,
   seed,
@@ -128,33 +171,40 @@ export const Pines: React.FC<{ count: number; seed: number; y: number; spread?: 
 }) => {
   const trees = useMemo(() => {
     const rnd = seeded(seed);
-    return Array.from({ length: count }, () => {
-      const h = height * (0.55 + rnd() * 0.75);
-      return {
-        x: rnd() * spread,
-        h,
-        lean: (rnd() - 0.5) * 0.16,
-        w: h * (0.26 + rnd() * 0.12),
-        tiers: 4 + Math.floor(rnd() * 3),
-      };
-    });
+    return Array.from({ length: count }, () => ({
+      x: rnd() * spread,
+      h: height * (0.5 + rnd() * 0.8),
+      lean: (rnd() - 0.5) * 0.18,
+      w: height * (0.2 + rnd() * 0.1),
+      fronds: 5 + Math.floor(rnd() * 3),
+      tone: rnd(),
+    }));
   }, [count, seed, spread, height]);
   return (
     <g opacity={opacity} filter="url(#paintFine)">
       {trees.map((t, i) => {
         const top: Pt = [t.x + t.lean * t.h, y - t.h];
-        const tiers = Array.from({ length: t.tiers }, (_, k) => {
-          const f = k / t.tiers;
-          const yy = top[1] + t.h * (0.16 + f * 0.78);
-          const w = t.w * (0.34 + f * 1.05);
-          return `M ${t.x + t.lean * t.h * (1 - f)} ${yy - t.h * 0.16} C ${t.x - w * 0.5} ${yy - t.h * 0.02}, ${t.x - w} ${yy + t.h * 0.06}, ${t.x - w * 1.05} ${yy + t.h * 0.1} C ${t.x - w * 0.4} ${yy + t.h * 0.02}, ${t.x - w * 0.2} ${yy + t.h * 0.04}, ${t.x + t.lean * t.h * (1 - f)} ${yy + t.h * 0.16} C ${t.x + w * 0.2} ${yy + t.h * 0.04}, ${t.x + w * 0.4} ${yy + t.h * 0.02}, ${t.x + w * 1.05} ${yy + t.h * 0.1} C ${t.x + w} ${yy + t.h * 0.06}, ${t.x + w * 0.5} ${yy - t.h * 0.02}, ${t.x + t.lean * t.h * (1 - f)} ${yy - t.h * 0.16} Z`;
-        });
         return (
           <g key={i}>
-            <path d={`M ${t.x} ${y} L ${top[0]} ${top[1]}`} stroke={shade(color, 0.12)} strokeWidth={Math.max(1, t.h * 0.022)} />
-            {tiers.map((d, k) => (
-              <path key={k} d={d} fill={k < 2 ? shade(color, 0.1) : color} />
-            ))}
+            <path d={`M ${t.x} ${y} C ${t.x + t.lean * t.h * 0.3} ${y - t.h * 0.4}, ${top[0] - 2} ${y - t.h * 0.7}, ${top[0]} ${top[1]}`} stroke={shade(color, 0.16)} strokeWidth={Math.max(1, t.h * 0.02)} fill="none" />
+            {Array.from({ length: t.fronds }, (_, k) => {
+              const f = k / (t.fronds - 1);
+              const yy = top[1] + t.h * (0.18 + f * 0.76);
+              const spreadW = t.w * (0.42 + f * 1.5);
+              const droop = t.h * (0.05 + f * 0.05);
+              const side = k % 2 === 0 ? -1 : 1;
+              const spine: Pt[] = [
+                [t.x + t.lean * t.h * (1 - f), yy - t.h * 0.06],
+                [t.x + side * spreadW * 0.5, yy + t.h * 0.02],
+                [t.x + side * spreadW, yy + droop],
+              ];
+              return (
+                <g key={k}>
+                  <path d={ribbon(spine, [t.h * 0.05, t.h * 0.036, t.h * 0.006])} fill={t.tone > 0.5 ? color : shade(color, 0.12)} />
+                  <path d={ribbon(spine, [t.h * 0.02, t.h * 0.014, t.h * 0.003])} fill={shade(color, 0.24)} opacity={0.5} />
+                </g>
+              );
+            })}
           </g>
         );
       })}
@@ -184,7 +234,7 @@ export const strataPath = (layer: StrataLayer, from: number, to: number, base: n
     top.push([x, base + layer.y + warp]);
     bottom.push([x, base + layer.y + layer.thickness + warp * 1.05]);
   }
-  return `${curve(top)} L ${to} ${bottom[bottom.length - 1][1]} ${curve(bottom.slice().reverse()).replace(/^M[^C]*/, 'L ')} Z`;
+  return `${curve(top)} L ${to} ${bottom[bottom.length - 1][1]} ${curve(bottom.slice().reverse()).replace(/^M/, 'L')} Z`;
 };
 
 /* ------------------------------------------------------------------------- */
@@ -206,25 +256,43 @@ export const WaterColumn: React.FC<{
   const uid = useId().replace(/[:]/g, '');
   const divide = useMemo(() => {
     const pts: Pt[] = [];
-    for (let y = -40; y <= height + 40; y += 30) {
-      const wob = Math.sin(y * 0.012 + frame / 90) * 16 + Math.sin(y * 0.031 - frame / 60) * 7;
+    for (let y = -40; y <= height + 40; y += 26) {
+      const wob = Math.sin(y * 0.011 + frame / 120) * 20 + Math.sin(y * 0.029 - frame / 80) * 9;
       pts.push([boundary(y) + wob, y]);
     }
     return curve(pts);
   }, [boundary, frame, height]);
 
+  const caustics = useMemo(() => {
+    const rnd = seeded(29);
+    return Array.from({ length: 22 }, (_, i) => ({
+      y: 90 + i * 78,
+      amp: 18 + rnd() * 26,
+      ph: rnd() * 6.28,
+      w: 2 + rnd() * 12,
+      o: 0.06 + rnd() * 0.16,
+    }));
+  }, []);
+
   return (
     <g>
       <defs>
-        <linearGradient id={`atl${uid}`} x1="0%" y1="0%" x2="70%" y2="100%">
+        <linearGradient id={`atl${uid}`} x1="10%" y1="0%" x2="70%" y2="100%">
           <stop offset="0%" stopColor={atlantic[2]} />
-          <stop offset="42%" stopColor={atlantic[1]} />
-          <stop offset="100%" stopColor={atlantic[0]} />
+          <stop offset="26%" stopColor={atlantic[1]} />
+          <stop offset="72%" stopColor={atlantic[0]} />
+          <stop offset="100%" stopColor={shade(atlantic[0], -0.55)} />
         </linearGradient>
-        <linearGradient id={`med${uid}`} x1="0%" y1="0%" x2="100%" y2="80%">
+        <linearGradient id={`med${uid}`} x1="40%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor={mediterranean[2]} />
-          <stop offset="46%" stopColor={mediterranean[1]} />
-          <stop offset="100%" stopColor={mediterranean[0]} />
+          <stop offset="30%" stopColor={mediterranean[1]} />
+          <stop offset="80%" stopColor={mediterranean[0]} />
+          <stop offset="100%" stopColor={shade(mediterranean[0], -0.6)} />
+        </linearGradient>
+        <linearGradient id={`ray${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#EAFBFE" stopOpacity={0.34} />
+          <stop offset="55%" stopColor="#CFF3F6" stopOpacity={0.12} />
+          <stop offset="100%" stopColor="#CFF3F6" stopOpacity={0} />
         </linearGradient>
         <clipPath id={`atlClip${uid}`}>
           <path d={`${divide} L ${-200} ${height + 80} L ${-200} ${-80} Z`} />
@@ -233,48 +301,59 @@ export const WaterColumn: React.FC<{
           <path d={`${divide} L ${width + 200} ${-80} L ${width + 200} ${height + 80} Z`} />
         </clipPath>
       </defs>
+
       <rect width={width} height={height} fill={`url(#atl${uid})`} />
-      <rect width={width} height={height} fill={`url(#med${uid})`} />
-      {/* caustics, one set per mass so the two waters read differently */}
-      <g clipPath={`url(#atlClip${uid})`} opacity={0.5} filter="url(#paintFine)">
-        {Array.from({ length: 26 }, (_, i) => {
-          const y = 120 + i * 62 + Math.sin(frame / 40 + i) * 14;
-          return (
-            <path
-              key={i}
-              d={`M ${-60} ${y} C 180 ${y - 26}, 320 ${y + 30}, 560 ${y - 6} C 760 ${y - 34}, 900 ${y + 18}, 1080 ${y - 12}`}
-              stroke="#DFF6FA"
-              strokeWidth={2.4}
-              fill="none"
-              opacity={0.16 + 0.14 * Math.sin(i * 1.7 + frame / 70)}
-            />
-          );
-        })}
+      <g clipPath={`url(#medClip${uid})`}>
+        <rect width={width} height={height} fill={`url(#med${uid})`} />
+        <rect width={width} height={height} fill="#02040A" opacity={0.24} />
       </g>
-      <g clipPath={`url(#medClip${uid})`} opacity={0.36}>
-        {Array.from({ length: 12 }, (_, i) => (
+
+      <g clipPath={`url(#atlClip${uid})`}>
+        {[140, 250, 360].map((x, i) => (
           <path
             key={i}
-            d={`M 560 ${260 + i * 130 + Math.sin(frame / 90 + i) * 18} C 760 ${240 + i * 130}, 900 ${300 + i * 130}, 1120 ${280 + i * 130}`}
-            stroke="#7FB6D8"
-            strokeWidth={2}
+            d={`M ${x - 40} -40 L ${x + 40} -40 L ${x + 210 + i * 40} 1200 L ${x + 40 + i * 30} 1200 Z`}
+            fill={`url(#ray${uid})`}
+            opacity={0.5 - i * 0.1}
+            filter="url(#soft)"
+          />
+        ))}
+        {caustics.map((c, i) => (
+          <path
+            key={i}
+            d={`M -60 ${c.y + Math.sin(frame / 90 + c.ph) * c.amp} C 200 ${c.y - 40 + Math.sin(frame / 70 + c.ph) * c.amp}, 380 ${c.y + 50}, 600 ${c.y + Math.sin(frame / 110 + c.ph) * c.amp}`}
+            stroke="#DFF8FA"
+            strokeWidth={c.w}
             fill="none"
-            opacity={0.1}
+            opacity={c.o}
+            filter="url(#paintFine)"
           />
         ))}
       </g>
-      {/* the front itself: a soft luminous refraction band */}
-      <path d={divide} stroke="#DCF3F8" strokeWidth={26} fill="none" opacity={0.1} filter="url(#soft)" />
-      <path d={divide} stroke="#BFE9F2" strokeWidth={5} fill="none" opacity={0.24} filter="url(#paintFine)" />
-      <path d={divide} stroke="#EAFBFE" strokeWidth={1.6} fill="none" opacity={0.4} />
+      <g clipPath={`url(#medClip${uid})`} opacity={0.5}>
+        {Array.from({ length: 9 }, (_, i) => (
+          <path
+            key={i}
+            d={`M 560 ${300 + i * 170 + Math.sin(frame / 140 + i) * 16} C 760 ${280 + i * 170}, 900 ${340 + i * 170}, 1120 ${300 + i * 170}`}
+            stroke="#6FA8D0"
+            strokeWidth={3}
+            fill="none"
+            opacity={0.09}
+          />
+        ))}
+      </g>
+
+      <g>
+        <path d={divide} stroke="#8FE0E6" strokeWidth={70} fill="none" opacity={0.1} filter="url(#soft)" />
+        <path d={divide} stroke="#CFF3F6" strokeWidth={22} fill="none" opacity={0.16} filter="url(#paintSoft)" />
+        <path d={divide} stroke="#EAFBFE" strokeWidth={5} fill="none" opacity={0.3} filter="url(#paintFine)" />
+        <path d={divide} stroke="#FFFFFF" strokeWidth={1.4} fill="none" opacity={0.24} />
+      </g>
     </g>
   );
 };
 
-/**
- * A fish as a spine-driven body: the outline is a ribbon along a curved spine,
- * so tail beat, body roll and fin flutter all come from the same curve.
- */
+/** A fish: ribbon body along a beating spine, graded back-to-belly, with fins. */
 export const Fish: React.FC<{
   x: number;
   y: number;
@@ -286,56 +365,53 @@ export const Fish: React.FC<{
   opacity?: number;
   detail?: number;
 }> = ({ x, y, len, phase, flip = false, body, fin = '#B9CBD6', opacity = 1, detail = 1 }) => {
-  const h = len * 0.24;
-  const amp = h * 0.34;
+  const uid = useId().replace(/[:]/g, '');
+  const h = len * 0.22;
+  const amp = h * 0.42;
   const spine: Pt[] = [];
   const widths: number[] = [];
-  const n = 10;
+  const n = 12;
   for (let i = 0; i <= n; i += 1) {
-    const t = i / n; // 0 tail → 1 head
-    const wave = Math.sin(phase - t * 2.4) * amp * Math.pow(1 - t, 1.5);
+    const t = i / n;
+    const wave = Math.sin(phase - t * 2.2) * amp * Math.pow(1 - t, 1.6);
     spine.push([-len * 0.5 + t * len, wave]);
-    widths.push(h * (0.22 + 0.78 * Math.sin(Math.PI * Math.pow(t, 0.72))) * (0.9 + 0.1 * Math.sin(phase)));
+    widths.push(h * (0.16 + 0.84 * Math.sin(Math.PI * Math.pow(t, 0.66))) * (0.94 + 0.06 * Math.sin(phase * 2)));
   }
-  const bodyD = ribbon(spine, widths, 0.7);
-  const tail: Pt = [-len * 0.52, Math.sin(phase - 2.6) * amp * 0.9];
+  const bodyD = ribbon(spine, widths, 0.55);
+  const tail: Pt = [-len * 0.5, Math.sin(phase - 2.4) * amp * 0.9];
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`} opacity={opacity}>
-      {/* caudal fin */}
+      <defs>
+        <linearGradient id={`fb${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={shade(body[0], -0.34)} />
+          <stop offset="34%" stopColor={body[0]} />
+          <stop offset="68%" stopColor={body[1]} />
+          <stop offset="100%" stopColor={shade(body[1], 0.34)} />
+        </linearGradient>
+        <linearGradient id={`ff${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor={fin} stopOpacity={0.25} />
+          <stop offset="100%" stopColor={fin} stopOpacity={0.7} />
+        </linearGradient>
+      </defs>
       <path
-        d={`M ${tail[0] + len * 0.03} ${tail[1]} C ${tail[0] - len * 0.1} ${tail[1] - h * 0.55}, ${tail[0] - len * 0.16} ${tail[1] - h * 0.3}, ${tail[0] - len * 0.14} ${tail[1]} C ${tail[0] - len * 0.16} ${tail[1] + h * 0.3}, ${tail[0] - len * 0.1} ${tail[1] + h * 0.55}, ${tail[0] + len * 0.03} ${tail[1]} Z`}
-        fill={fin}
-        opacity={0.9}
+        d={`M ${tail[0] + len * 0.04} ${tail[1]} C ${tail[0] - len * 0.1} ${tail[1] - h * 0.7}, ${tail[0] - len * 0.17} ${tail[1] - h * 0.36}, ${tail[0] - len * 0.15} ${tail[1]} C ${tail[0] - len * 0.17} ${tail[1] + h * 0.36}, ${tail[0] - len * 0.1} ${tail[1] + h * 0.7}, ${tail[0] + len * 0.04} ${tail[1]} Z`}
+        fill={`url(#ff${uid})`}
       />
-      {/* pectoral fin */}
-      <path
-        d={`M ${len * 0.06} ${h * 0.28} C ${len * 0.02} ${h * 0.82}, ${-len * 0.05} ${h * 0.7}, ${-len * 0.03} ${h * 0.3} Z`}
-        fill={fin}
-        opacity={0.75}
-      />
-      <path d={bodyD} fill={body[0]} />
+      <path d={`M ${len * 0.08} ${h * 0.3} C ${len * 0.03} ${h * 0.9}, ${-len * 0.06} ${h * 0.86}, ${-len * 0.03} ${h * 0.32} Z`} fill={`url(#ff${uid})`} />
+      <path d={`M ${-len * 0.16} ${-h * 0.5} C ${len * 0.0} ${-h * 1.0}, ${len * 0.1} ${-h * 0.92}, ${len * 0.19} ${-h * 0.56} Z`} fill={`url(#ff${uid})`} opacity={0.7} />
+      <path d={bodyD} fill={`url(#fb${uid})`} />
       {detail > 0.5 ? (
         <g>
           <path
-            d={ribbon(spine.slice(2, 9), widths.slice(2, 9).map((w) => w * 0.42), 0.4)}
-            fill={body[1]}
-            opacity={0.55}
-            transform={`translate(0 ${-h * 0.18})`}
-          />
-          <path
-            d={spine.slice(3, 9).map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ')}
-            stroke="rgba(255,255,255,0.5)"
-            strokeWidth={1.2}
+            d={spine.slice(2, 11).map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1] - h * 0.04}`).join(' ')}
+            stroke="rgba(255,255,255,0.42)"
+            strokeWidth={1.1}
             fill="none"
           />
-          {/* dorsal */}
-          <path
-            d={`M ${-len * 0.14} ${-h * 0.55} C ${len * 0.02} ${-h * 1.05}, ${len * 0.12} ${-h * 0.95}, ${len * 0.2} ${-h * 0.6} Z`}
-            fill={fin}
-            opacity={0.5}
-          />
-          <circle cx={len * 0.38} cy={-h * 0.16} r={Math.max(1.6, h * 0.13)} fill="#0A1218" />
-          <circle cx={len * 0.38} cy={-h * 0.16} r={Math.max(0.8, h * 0.06)} fill="#EFF7FA" opacity={0.8} />
+          <path d={`M ${len * 0.24} ${-h * 0.34} C ${len * 0.2} ${-h * 0.05}, ${len * 0.2} ${h * 0.2}, ${len * 0.24} ${h * 0.34}`} stroke="rgba(20,30,40,0.4)" strokeWidth={1.4} fill="none" />
+          <circle cx={len * 0.37} cy={-h * 0.2} r={Math.max(1.6, h * 0.15)} fill="#0A1218" />
+          <circle cx={len * 0.37} cy={-h * 0.2} r={Math.max(0.7, h * 0.06)} fill="#F2FAFC" opacity={0.9} />
+          <path d={ribbon(spine.slice(4, 10), widths.slice(4, 10).map((w) => w * 0.2), 0.4)} fill="#FFFFFF" opacity={0.1} transform={`translate(0 ${h * 0.1})`} />
         </g>
       ) : null}
     </g>
@@ -359,28 +435,43 @@ export const CloudBank: React.FC<{
   drift?: number;
 }> = ({ y, width = 1080, height = 220, seed = 5, lit = '#C9D6E4', belly = '#5A6B80', opacity = 0.95, count = 7, drift = 0 }) => {
   const uid = useId().replace(/[:]/g, '');
-  const blobs = useMemo(() => {
+  const puffs = useMemo(() => {
     const rnd = seeded(seed);
     return Array.from({ length: count }, (_, i) => ({
-      x: (i / (count - 1)) * width * 1.2 - width * 0.1 + (rnd() - 0.5) * 90,
-      y: y + (rnd() - 0.5) * height * 0.3,
-      rx: width * (0.12 + rnd() * 0.14),
-      ry: height * (0.4 + rnd() * 0.5),
-      o: 0.7 + rnd() * 0.3,
+      x: (i / Math.max(1, count - 1)) * width * 1.3 - width * 0.15 + (rnd() - 0.5) * 110,
+      y: y + (rnd() - 0.5) * height * 0.36,
+      rx: width * (0.13 + rnd() * 0.16),
+      ry: height * (0.42 + rnd() * 0.55),
+      o: 0.62 + rnd() * 0.38,
+      k: rnd(),
     }));
   }, [count, seed, width, height, y]);
   return (
-    <g opacity={opacity} filter="url(#paintSoft)" style={{ transform: `translateX(${drift}px)` }}>
+    <g opacity={opacity} style={{ transform: `translateX(${drift}px)` }}>
       <defs>
         <linearGradient id={`cb${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor={lit} />
-          <stop offset="48%" stopColor={shade(lit, -0.28)} />
-          <stop offset="100%" stopColor={belly} />
+          <stop offset="34%" stopColor={shade(lit, -0.18)} />
+          <stop offset="72%" stopColor={shade(belly, 0.12)} />
+          <stop offset="100%" stopColor={shade(belly, -0.24)} />
+        </linearGradient>
+        <linearGradient id={`cbt${uid}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor={shade(lit, 0.22)} stopOpacity={0.85} />
+          <stop offset="100%" stopColor={lit} stopOpacity={0} />
         </linearGradient>
       </defs>
-      {blobs.map((b, i) => (
-        <path key={i} d={blob(b.x, b.y, b.rx, b.ry, i + seed, 0.14, 16)} fill={`url(#cb${uid})`} opacity={b.o} />
-      ))}
+      {/* soft body pass */}
+      <g filter="url(#paintSoft)" opacity={0.98}>
+        {puffs.map((b, i) => (
+          <path key={i} d={blob(b.x, b.y, b.rx, b.ry, i + seed, 0.22, 18)} fill={`url(#cb${uid})`} opacity={b.o} />
+        ))}
+      </g>
+      {/* lit crown on the upper third of the deck */}
+      <g filter="url(#paintSoft)" opacity={0.55}>
+        {puffs.map((b, i) => (
+          <ellipse key={i} cx={b.x} cy={b.y - b.ry * 0.42} rx={b.rx * 0.72} ry={b.ry * 0.3} fill={`url(#cbt${uid})`} />
+        ))}
+      </g>
     </g>
   );
 };

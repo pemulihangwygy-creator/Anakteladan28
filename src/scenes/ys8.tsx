@@ -16,11 +16,11 @@ import type { SceneProps } from './types';
  * card lifts on the exact frame its noun is spoken.
  */
 
-const CARD_W = 430;
-const CARD_H = 400;
-const GAP = 26;
-const LEFT = 84;
-const TOP = 322;
+const CARD_W = 440;
+const CARD_H = 330;
+const GAP = 22;
+const LEFT = 80;
+const TOP = 352;
 
 const mountPeak = peakProfile({
   seed: 21,
@@ -65,10 +65,10 @@ const Tile: React.FC<{
         {/* frost: a translucent pane over the art, so text always reads */}
         <rect width={CARD_W} height={CARD_H} fill="#0C1018" opacity={0.24} />
         <rect x={0} y={CARD_H - 96} width={CARD_W} height={96} fill="url(#frostFade)" opacity={0.55} />
-        <text x={26} y={CARD_H - 40} fill="rgba(255,246,232,0.96)" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={30} fontWeight={800} letterSpacing={0.6}>
+        <text x={24} y={CARD_H - 36} fill="rgba(255,246,232,0.96)" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={27} fontWeight={800} letterSpacing={0.6}>
           {label}
         </text>
-        <text x={27} y={CARD_H - 16} fill={`rgba(255,214,160,${0.5 + lift * 0.4})`} fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={15} letterSpacing={3.2}>
+        <text x={25} y={CARD_H - 12} fill={`rgba(255,214,160,${0.5 + lift * 0.4})`} fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize={15} letterSpacing={3.2}>
           {sub}
         </text>
       </g>

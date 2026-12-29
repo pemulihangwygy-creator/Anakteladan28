@@ -136,9 +136,9 @@ export const Supernova: React.FC<{ cx: number; cy: number; r: number; t: number 
         y += Math.sin(ang) * (len / 8);
       }
       out.push({
-        d: ribbon(spine, spine.map((_, k) => r * 0.016 * (1 - k / 9))),
+        d: ribbon(spine, spine.map((_, k) => r * (0.011 + 0.006 * Math.sin(k)))),
         w: 1,
-        hot: len > r * 0.7,
+        hot: len > r * 0.62,
       });
     }
     return out;
@@ -159,10 +159,11 @@ export const Supernova: React.FC<{ cx: number; cy: number; r: number; t: number 
           <stop offset="100%" stopColor="#7FB6D6" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <circle cx={cx} cy={cy} r={r * 1.35} fill={`url(#core${uid})`} opacity={0.9} />
-      <g filter="url(#paintFine)" opacity={0.92}>
+      <circle cx={cx} cy={cy} r={r * 1.15} fill={`url(#core${uid})`} opacity={0.95} />
+      <circle cx={cx} cy={cy} r={r * 0.36} fill="#FFFDF2" opacity={0.9} filter="url(#bloomTight)" />
+      <g filter="url(#paintFine)" opacity={0.95}>
         {filaments.map((f, i) => (
-          <path key={i} d={f.d} fill={f.hot ? '#FFCFA0' : '#E88B62'} opacity={0.5 + 0.25 * Math.sin(i + t * 2)} />
+          <path key={i} d={f.d} fill={f.hot ? '#FFD9AE' : i % 3 === 0 ? '#8E3B2A' : '#C4663A'} opacity={0.28 + 0.5 * Math.abs(Math.sin(i * 1.7 + t * 2))} />
         ))}
       </g>
       {[0.5, 0.78, 1.02].map((k, i) => (

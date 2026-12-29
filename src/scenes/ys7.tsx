@@ -184,77 +184,119 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
       </Layer>
 
       {/* --- landscape --------------------------------------------------- */}
-      <Layer p={1} dof={0.4}>
+      <Layer p={0.9} dof={0.6}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           <defs>
             <linearGradient id="soilG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#4A3A26" />
-              <stop offset="26%" stopColor="#3A2C1C" />
-              <stop offset="100%" stopColor="#191108" />
+              <stop offset="0%" stopColor="#4E3A22" />
+              <stop offset="18%" stopColor="#3A2A18" />
+              <stop offset="56%" stopColor="#251809" />
+              <stop offset="100%" stopColor="#120B05" />
             </linearGradient>
             <linearGradient id="seaG" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#2E6E7E" />
-              <stop offset="100%" stopColor="#123A4A" />
+              <stop offset="0%" stopColor="#3E8494" />
+              <stop offset="60%" stopColor="#1E5468" />
+              <stop offset="100%" stopColor="#0C2A38" />
             </linearGradient>
-            <linearGradient id="greenG" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#4A3A22" />
-              <stop offset="46%" stopColor="#3E5230" />
-              <stop offset="100%" stopColor="#26381E" />
+            <linearGradient id="landG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#6A5A32" />
+              <stop offset="34%" stopColor="#4A5A30" />
+              <stop offset="100%" stopColor="#2E4622" />
             </linearGradient>
+            <clipPath id="landClip">
+              <path d={curve([[-60, GROUND - 28], [220, GROUND - 54], [420, GROUND - 22], [700, GROUND - 40], [1140, GROUND - 16], [1140, 1980], [-60, 1980]], true)} />
+            </clipPath>
           </defs>
-          {/* far ridge */}
-          <path d={curve([[-60, GROUND - 150], [180, GROUND - 250], [420, GROUND - 170], [700, GROUND - 250], [1140, GROUND - 150], [1140, GROUND], [-60, GROUND]], true)} fill="#2A3A44" opacity={0.9} />
-          {/* sea in the middle distance */}
-          <path d={curve([[380, GROUND - 10], [700, GROUND - 34], [1140, GROUND - 14], [1140, GROUND + 6], [380, GROUND + 6]], true)} fill="url(#seaG)" />
-          {Array.from({ length: 7 }, (_, i) => (
+
+          {/* far ridge, veiled */}
+          <g opacity={0.9}>
+            <path d={curve([[-60, GROUND - 120], [140, GROUND - 236], [340, GROUND - 150], [560, GROUND - 240], [800, GROUND - 140], [1140, GROUND - 200], [1140, GROUND], [-60, GROUND]], true)} fill="#38424E" />
+            <path d={curve([[-60, GROUND - 60], [200, GROUND - 150], [460, GROUND - 86], [760, GROUND - 160], [1140, GROUND - 90], [1140, GROUND], [-60, GROUND]], true)} fill="#2A3540" />
+          </g>
+
+          {/* the sea, right half */}
+          <path d={curve([[560, GROUND - 22], [860, GROUND - 30], [1140, GROUND - 20], [1140, GROUND + 8], [560, GROUND + 8]], true)} fill="url(#seaG)" />
+          {Array.from({ length: 12 }, (_, i) => (
             <path
               key={i}
-              d={curve([[400 + i * 6, GROUND - 14 + i * 2], [700, GROUND - 26 + i * 3], [1120, GROUND - 8 + i * 2]], false)}
-              stroke="#9FE0E8"
-              strokeWidth={1.6}
+              d={curve([[560 + i * 10, GROUND - 16 + i * 2.2], [820, GROUND - 24 + i * 2.4], [1140, GROUND - 14 + i * 2]], false)}
+              stroke="#A8E6EC"
+              strokeWidth={1.4}
               fill="none"
-              opacity={0.18}
+              opacity={0.1 + i * 0.012}
             />
           ))}
-          {/* land */}
-          <path d={curve([[-60, GROUND - 20], [200, GROUND - 40], [380, GROUND - 18], [380, GROUND + 10], [-60, GROUND + 10]], true)} fill="url(#greenG)" />
-          <path d={curve([[-60, GROUND], [1140, GROUND], [1140, 1980], [-60, 1980]], true)} fill="url(#soilG)" />
-          {/* river cutting back to the sea */}
+          {/* sun glitter */}
+          <path d={curve([[900, GROUND - 24], [1000, GROUND - 26], [1080, GROUND - 22]], false)} stroke="#FFF0CE" strokeWidth={3} fill="none" opacity={0.5} filter="url(#bloomTight)" />
+
+          {/* the land mass: dry earth turning green, with the river cut into it */}
           <path
-            d={curve([[240, GROUND], [300, GROUND + 40], [420, GROUND + 20], [520, GROUND + 60], [620, GROUND + 30], [700, GROUND + 10], [700, GROUND - 10]], false)}
-            stroke="#2E6E7E"
-            strokeWidth={26}
+            d={curve([[-60, GROUND - 28], [220, GROUND - 54], [420, GROUND - 22], [700, GROUND - 40], [1140, GROUND - 16], [1140, 1980], [-60, 1980]], true)}
+            fill="url(#landG)"
+          />
+          <path d={curve([[-60, GROUND - 28], [220, GROUND - 54], [420, GROUND - 22], [700, GROUND - 40], [1140, GROUND - 16]], false)} stroke="#8FA05A" strokeWidth={5} fill="none" opacity={0.4} />
+          {/* the river: a band with banks, running from the hills into the sea */}
+          <path
+            d={curve([[-40, GROUND - 46], [180, GROUND - 40], [330, GROUND - 14], [470, GROUND - 18], [560, GROUND - 26], [620, GROUND - 22]], false)}
+            stroke="#0C2A38"
+            strokeWidth={30}
             fill="none"
-            opacity={0.9}
             strokeLinecap="round"
+            opacity={0.9}
           />
           <path
-            d={curve([[240, GROUND], [300, GROUND + 40], [420, GROUND + 20], [520, GROUND + 60], [620, GROUND + 30], [700, GROUND + 10]], false)}
-            stroke="#8FD8E0"
-            strokeWidth={3}
+            d={curve([[-40, GROUND - 46], [180, GROUND - 40], [330, GROUND - 14], [470, GROUND - 18], [560, GROUND - 26], [620, GROUND - 22]], false)}
+            stroke="#5FA8B8"
+            strokeWidth={18}
             fill="none"
-            opacity={0.4}
+            strokeLinecap="round"
+            opacity={0.7}
           />
-          {/* cracked earth */}
-          {cracks.map((c, i) => (
-            <path key={i} d={c} fill="#1A120A" opacity={0.6} />
-          ))}
-          {/* aquifer: strata and percolation */}
+          <path
+            d={curve([[-40, GROUND - 46], [180, GROUND - 40], [330, GROUND - 14], [470, GROUND - 18], [560, GROUND - 26], [620, GROUND - 22]], false)}
+            stroke="#CFEFF4"
+            strokeWidth={2.4}
+            fill="none"
+            opacity={0.45}
+          />
+
+          {/* soil cutaway below the ground line */}
+          <path d={curve([[-60, GROUND], [1140, GROUND], [1140, 1980], [-60, 1980]], true)} fill="url(#soilG)" />
+          <g clipPath="url(#landClip)">
+            {cracks.map((c, i) => (
+              <path key={i} d={c} fill="#120A04" opacity={0.45} />
+            ))}
+          </g>
+          {/* strata + aquifer */}
           {[0, 1, 2, 3].map((i) => (
             <path
               key={i}
-              d={curve([[-60, GROUND + 120 + i * 78], [300, GROUND + 108 + i * 78], [700, GROUND + 132 + i * 78], [1140, GROUND + 116 + i * 78]], false)}
-              stroke={i === 1 ? '#7FB6C4' : '#2A1E12'}
-              strokeWidth={i === 1 ? 10 : 16}
+              d={curve([[-60, GROUND + 96 + i * 84], [300, GROUND + 84 + i * 84], [700, GROUND + 108 + i * 84], [1140, GROUND + 92 + i * 84]], false)}
+              stroke="#2A1D10"
+              strokeWidth={18}
               fill="none"
-              opacity={i === 1 ? 0.4 : 0.7}
+              opacity={0.6}
             />
           ))}
+          <path
+            d={curve([[-60, GROUND + 180], [300, GROUND + 168], [700, GROUND + 192], [1140, GROUND + 176]], false)}
+            stroke="#4A8494"
+            strokeWidth={26}
+            fill="none"
+            opacity={0.35}
+          />
+          <path
+            d={curve([[-60, GROUND + 180], [300, GROUND + 168], [700, GROUND + 192], [1140, GROUND + 176]], false)}
+            stroke="#BFE9F0"
+            strokeWidth={3}
+            fill="none"
+            opacity={0.3}
+          />
           {aquifer.map((a, i) => {
-            const p = (frame / 90 + i * 0.4) % 1;
+            const p = (frame / 110 + i * 0.4) % 1;
             return (
-              <g key={i} opacity={0.5 * (1 - p)}>
-                <ellipse cx={a.x} cy={a.y + p * 60} rx={a.d} ry={a.d * 0.34} fill="none" stroke="#9FE0E8" strokeWidth={2} />
+              <g key={i} opacity={0.55 * (1 - p)}>
+                <ellipse cx={a.x} cy={a.y + p * 70} rx={a.d} ry={a.d * 0.3} fill="none" stroke="#9FE0E8" strokeWidth={2} />
               </g>
             );
           })}

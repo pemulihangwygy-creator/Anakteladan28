@@ -65,12 +65,12 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
       [140, 1300],
       [-80, HORIZON],
     ]);
-    return `${curve(top)} L ${top[top.length - 1][0]} ${top[top.length - 1][1]} ${root.replace(/^M[^CL]*/, 'L ')} Z`;
+    return `${curve(top)} L ${top[top.length - 1][0]} ${top[top.length - 1][1]} ${root.replace(/^M/, 'L')} Z`;
   }, []);
 
   const layers: StrataLayer[] = useMemo(
     () => [
-      { y: 30, thickness: 46, tint: ['#8A7048', '#C0A472'], fold: 26, seed: 1 },
+      { y: 22, thickness: 44, tint: ['#9A7E52', '#C6AA78'], fold: 26, seed: 1 },
       { y: 84, thickness: 62, tint: ['#6A4F35', '#9A7A50'], fold: 34, seed: 2.4 },
       { y: 152, thickness: 54, tint: ['#4E3A28', '#7A5C3C'], fold: 42, seed: 3.7 },
       { y: 214, thickness: 74, tint: ['#7C6142', '#B08F62'], fold: 50, seed: 5.1 },
@@ -153,6 +153,12 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="82%" stopColor="#8A3A14" />
               <stop offset="100%" stopColor="#2A1208" />
             </linearGradient>
+            <linearGradient id="crustG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#6A5238" />
+              <stop offset="26%" stopColor="#4A3626" />
+              <stop offset="64%" stopColor="#2E2018" />
+              <stop offset="100%" stopColor="#1A120C" />
+            </linearGradient>
             <radialGradient id="mantleGlow" cx="50%" cy="62%" r="60%">
               <stop offset="0%" stopColor="#FFB25C" stopOpacity={0.55} />
               <stop offset="60%" stopColor="#E07A2A" stopOpacity={0.2} />
@@ -160,15 +166,18 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
             </radialGradient>
           </defs>
 
-          {/* mantle bath */}
-          <rect x={-80} y={HORIZON - 40} width={1240} height={1000} fill="url(#mantleG)" />
-          <rect x={-80} y={HORIZON - 40} width={1240} height={1000} fill="url(#mantleGlow)" />
+          {/* mantle bath: crushed to near-black just under the crust so the
+              silhouette of the continent reads before any warm detail */}
+          <rect x={-80} y={HORIZON - 40} width={1240} height={1100} fill="url(#mantleG)" />
+          <rect x={-80} y={HORIZON - 40} width={1240} height={1100} fill="url(#mantleGlow)" />
+          <rect x={-80} y={HORIZON - 40} width={1240} height={210} fill="#12080A" opacity={0.55} />
           {convection.map((c, i) => (
-            <ellipse key={i} cx={c.x} cy={c.y + Math.sin(frame / 90 + i) * 14} rx={c.r} ry={c.r * 0.5} fill="#FFC27A" opacity={c.o} filter="url(#soft)" />
+            <ellipse key={i} cx={c.x} cy={c.y + Math.sin(frame / 90 + i) * 14} rx={c.r} ry={c.r * 0.5} fill="#FFC27A" opacity={c.o * 0.8} filter="url(#soft)" />
           ))}
 
-          {/* crust body */}
-          <path d={crust} fill="#3A2A1E" />
+          {/* the continent: crust, folded strata, and the root that floats in the mantle */}
+          <path d={crust} fill="url(#crustG)" />
+          <path d={crust} fill="none" stroke="#FFB066" strokeWidth={26} opacity={0.35} filter="url(#soft)" />
           <g clipPath="url(#crustClip)">
             {layers.map((l, i) => (
               <path
@@ -188,8 +197,8 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
                 opacity={0.5}
               />
             ))}
-            {/* the root is hotter as it goes down */}
-            <path d={crust} fill="url(#mantleGlow)" opacity={0.5} />
+            {/* heat bleeds into the deepest part of the root */}
+            <ellipse cx={560} cy={1690} rx={300} ry={190} fill="#FF9A4A" opacity={0.28} filter="url(#bloomSoft)" />
             {/* surface vegetation line stays inside the crust */}
             <path d={curve([[-80, HORIZON - 30], [300, HORIZON - 26], [700, HORIZON - 34], [1160, HORIZON - 26]], false)} stroke="#16202A" strokeWidth={16} fill="none" />
           </g>

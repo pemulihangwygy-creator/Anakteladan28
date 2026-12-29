@@ -20,7 +20,7 @@ export const Fingertip: React.FC<{
   frame?: number;
   sheen?: number;
   poreReveal?: number;
-}> = ({ scale = 2.4, ridgeDensity = 46, frame = 0, sheen = 1, poreReveal = 1 }) => {
+}> = ({ scale = 2.4, ridgeDensity = 64, frame = 0, sheen = 1, poreReveal = 1 }) => {
   const uid = useId().replace(/[:]/g, '');
 
   // finger silhouette: a tapered column with a rounded pad at the top
@@ -78,7 +78,7 @@ export const Fingertip: React.FC<{
     const out: { x: number; y: number; r: number }[] = [];
     ridges.forEach((line) => {
       for (let i = 2; i < line.length - 2; i += 2) {
-        if (rnd() > 0.45) out.push({ x: line[i][0] + (rnd() - 0.5) * 10, y: line[i][1] + (rnd() - 0.5) * 10, r: 1.6 + rnd() * 2.6 });
+        if (rnd() > 0.84) out.push({ x: line[i][0] + (rnd() - 0.5) * 8, y: line[i][1] + (rnd() - 0.5) * 8, r: 1.1 + rnd() * 1.6 });
       }
     });
     return out;
@@ -163,17 +163,17 @@ export const Fingertip: React.FC<{
           {ridges.map((line, i) => (
             <g key={i}>
               <path
-                d={ribbon(line, line.map(() => 5.4))}
-                fill="rgba(58,26,16,0.5)"
+                d={ribbon(line, line.map(() => 3.1))}
+                fill="rgba(52,22,14,0.62)"
                 opacity={ridgeShade(i)}
               />
               <path
                 d={ribbon(
                   line.map(([x, y]) => [x + 2.2, y - 2.2] as Pt),
-                  line.map(() => 2.1),
+                  line.map(() => 1.3),
                 )}
-                fill="rgba(255,214,178,0.42)"
-                opacity={0.5}
+                fill="rgba(255,222,190,0.5)"
+                opacity={0.55}
               />
             </g>
           ))}
