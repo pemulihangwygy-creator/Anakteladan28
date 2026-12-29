@@ -222,12 +222,12 @@ const S1: Scene = {
       tl, { t0: 2.4, align: 'center', per: 0.07, dur: 0.6 });
     const big = 'DI MANA LETAK KITA?';
     x.save();
-    x.font = F(800, 92, 'PJS');
+    x.font = F(800, 76, 'PJS');
     const wTotal = x.measureText(big).width;
     x.restore();
-    kline(x, big, 540, 1090, F(800, 92, 'PJS'), T.INK,
+    kline(x, big, 540, 1080, F(800, 76, 'PJS'), T.INK,
       tl, { t0: 3.8, align: 'center', per: 0.08, dur: 0.6, rise: 34 });
-    underline(x, 540 - wTotal / 2, 1128, wTotal, tl, 5.2, 0.7);
+    underline(x, 540 - wTotal / 2, 1118, wTotal, tl, 5.2, 0.7);
     kline(x, 'jawabannya akan mengubah cara pandangmu malam ini', 540, 1240, F(400, 38, 'Inter'), T.SUB2,
       tl, { t0: 6.0, align: 'center', per: 0.05, dur: 0.6 });
   },
@@ -405,7 +405,7 @@ const S4: Scene = {
     const cg = seg(tl, 14.6, 0.25);
     if (cg > 0) {
       x.save(); x.globalAlpha = cg;
-      counter(x, 540, 1510, 13800000000, F(800, 78, 'PJS'), T.INK, tl, 14.6, 2.2, '', ' TAHUN');
+      counter(x, 540, 1508, 13800000000, F(800, 56, 'PJS'), T.INK, tl, 14.6, 2.2, '', ' TAHUN');
       x.restore();
     }
 

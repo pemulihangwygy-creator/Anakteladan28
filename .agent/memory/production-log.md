@@ -24,3 +24,16 @@ Skill reference: `.agent/skills/shorts-video-production/SKILL.md`
 - VO: no Indonesian TTS available offline (piper releases unreachable) — score
   only; full narration script included in the YouTube package for future
   VO-overlay versions.
+
+## EP.01 final QA round (same day)
+- Found in final MP4 QA (always QA on the rendered MP4, not only probes):
+  1) 92 px 800-weight headline "DI MANA LETAK KITA?" wrapped to 2 lines and the
+     underline (measured at 92 px) sliced through line two → measure with the
+     ACTUAL font+size; 76 px fits one line (803 px < 840 usable).
+  2) 13.8-miliar counter at 78 px overflowed safe margins mid-animation
+     ("11.145.755.071 TAHUN") → dropped to 56 px (677 px final width).
+- Rule added: before render, run `measureText` width checks for every
+  counter target value and single-line headline at its exact size.
+- Final verified output: render/build/episode.mp4 — 2:54.00, 1080x1920,
+  60 fps h264 High CRF18 + AAC 192k, 44.8 MB, faststart. Uploaded to Drive
+  together with deliverables/YouTube_Package.md.

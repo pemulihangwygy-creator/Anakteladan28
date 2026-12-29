@@ -68,8 +68,10 @@ VO script lives in the episode's YouTube package; record it there when available
 - [ ] 1080x1920, 60 fps, h264 high, yuv420p, aac 48 kHz, +faststart.
 - [ ] No text overlap at any probe time (run probe at dense times incl. t+0.3 offsets).
 - [ ] No element crosses 1080-120 px safe margins; watermark always visible.
+- [ ] measureText width check for EVERY single-line headline and counter at its
+      exact font+size (both slipped through probe QA in EP.01 — verify on the
+      rendered MP4 too, extract frames with ffmpeg at 5-8 beat times).
 - [ ] No progress bars / page-progress UI.
-- [ ] Title/subtitle wrap intentionally (check measureText overflow).
 - [ ] Audio peak ≤ -1 dBFS, no clipping, bed ducks under VO if present.
 
 ## Episode production loop (next episodes)
