@@ -1,6 +1,6 @@
 # Episode 001 — YouTube package (@Anakteladan28)
 
-**File:** `Anakteladan28_1080p60.mp4` — 1080×1920, 60 fps, H.264 High, AAC 48 kHz 256 kbps, faststart, 10 666 frames, 2:57.8; master −14.5 LUFS / −1.5 dBTP
+**File in Drive:** `Anakteladan28_EP-001_6-fakta-sains_1080x1920_60fps_FINAL.mp4` (build copy: `Anakteladan28_1080p60.mp4`) — 1080×1920, 60 fps, H.264 High, AAC 48 kHz 256 kbps, faststart, 10 666 frames, 2:57.8; master −14.5 LUFS / −1.5 dBTP, sha256 `063e436c7c57f738080f39f918dd8b8859bc90e3e1b980189da769deb8278a8e`
 
 **Visual method:** every frame is drawn in code (SVG geometry, gradients, procedural noise, masks, particles) — no generated or stock imagery anywhere in the build. `node tools/qa.mjs` fails the publish if any raster art appears.
 
