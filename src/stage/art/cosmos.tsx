@@ -51,11 +51,12 @@ export const StarCutaway: React.FC<{
   ];
   const grain = useMemo(() => {
     const rnd = seeded(17);
-    return Array.from({ length: 220 }, () => ({
+    return Array.from({ length: 420 }, () => ({
       a: rnd() * Math.PI * 2,
       d: Math.sqrt(rnd()) * 0.97,
-      s: 0.6 + rnd() * 2.2,
-      o: 0.05 + rnd() * 0.14,
+      s: 1.2 + rnd() * 3.6,
+      o: 0.08 + rnd() * 0.2,
+      hot: rnd() > 0.42,
     }));
   }, []);
   const cells = useMemo(() => {
@@ -115,7 +116,7 @@ export const StarCutaway: React.FC<{
           const start = pol(cx, cy, r * 0.99, a);
           const mid = pol(cx, cy, r * 1.12, a + 0.14);
           const out = pol(cx, cy, r * (1.2 + 0.06 * Math.sin(i * 2.1 + frame / 70)), a + 0.05);
-          return <path key={i} d={ribbon([start, mid, out], [r * 0.03, r * 0.018, r * 0.003])} fill="#B7D2F4" opacity={0.5} />;
+          return <path key={i} d={ribbon([start, mid, out], [r * 0.014, r * 0.008, r * 0.0015])} fill="#FFB894" opacity={0.34} />;
         })}
       </g>
 
@@ -125,7 +126,16 @@ export const StarCutaway: React.FC<{
         <circle cx={cx} cy={cy} r={r} fill={`url(#limb${uid})`} />
         {grain.map((g, i) => {
           const p = pol(cx, cy, r * g.d, g.a);
-          return <circle key={i} cx={p[0]} cy={p[1]} r={g.s * (r / 430)} fill="#FFF0D0" opacity={g.o} />;
+          return (
+            <circle
+              key={i}
+              cx={p[0]}
+              cy={p[1]}
+              r={g.s * (r / 430)}
+              fill={g.hot ? '#FFF4D8' : '#8E3A1E'}
+              opacity={g.o * (g.hot ? 1 : 0.8)}
+            />
+          );
         })}
         {cells.map((c, i) => {
           const a = c.a + Math.sin(frame / 140 + i) * 0.02;
@@ -141,6 +151,8 @@ export const StarCutaway: React.FC<{
           );
         })}
       </g>
+
+      <circle cx={cx} cy={cy} r={r - 1.5} fill="none" stroke="#FFE2B4" strokeWidth={2.6} opacity={0.45} />
 
       {/* the section: nested shells in the upper-left quadrant */}
       {shells.map((sh, i) => {
@@ -181,8 +193,9 @@ export const StarCutaway: React.FC<{
 
       {/* the iron core, faceted rather than lumpy */}
       <g opacity={Math.max(0, Math.min(1, (reveal - 0.55) / 0.4))}>
-        <circle cx={cx} cy={cy} r={r * 0.2} fill="#FFF8E6" />
-        <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFC98A" strokeWidth={3} opacity={0.7} />
+        <circle cx={cx} cy={cy} r={r * 0.26} fill="#FFE8BE" opacity={0.28} />
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="#FFF3D6" />
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="none" stroke="#FFB877" strokeWidth={2.6} opacity={0.6} />
         {Array.from({ length: 9 }, (_, i) => {
           const a = (i / 9) * Math.PI * 2 + 0.3;
           const d = r * 0.115;
@@ -200,10 +213,10 @@ export const StarCutaway: React.FC<{
                 ],
                 true,
               )}
-              fill={i % 3 === 0 ? '#C8B79A' : i % 3 === 1 ? '#9E9384' : '#E4D6B8'}
-              opacity={0.85}
-              stroke="#5A4632"
-              strokeWidth={1}
+              fill={i % 3 === 0 ? '#EDE0C6' : i % 3 === 1 ? '#BFAE8E' : '#FBF2DC'}
+              opacity={0.95}
+              stroke="#7A6244"
+              strokeWidth={1.1}
             />
           );
         })}
