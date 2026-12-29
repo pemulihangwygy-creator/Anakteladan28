@@ -3,10 +3,6 @@ name: VO Generation
 on:
   workflow_dispatch:
     inputs:
-      drive_id:
-        description: Google Drive file id of the reference video
-        required: false
-        default: "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
       speed:
         description: TTS speed multiplier
         required: false
@@ -15,6 +11,14 @@ on:
         description: Flow-matching steps (quality)
         required: false
         default: "32"
+  push:
+    branches: ['arena/e62f1bf1-anakteladan28']
+    paths:
+      - '.github/workflows/vo.yml'
+      - 'scripts/**'
+      - 'audio/**'
+      - 'voicebank/**'
+      - 'requirements.txt'
 
 jobs:
   generate-vo:
@@ -32,16 +36,6 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: Fetch reference video
-        run: |
-          set -e
-          ID="${{ github.event.inputs.drive_id }}"
-          mkdir -p /tmp/ref
-          curl -sL --fail --retry 3 -o /tmp/ref/reference.mp4 \
-            "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t"
-          ls -la /tmp/ref/reference.mp4
-          head -c 16 /tmp/ref/reference.mp4 | xxd | head -1
-
       - name: Python dependencies
         run: |
           python -m pip install --upgrade pip
@@ -51,11 +45,11 @@ jobs:
       - name: Generate voice-over
         run: |
           python scripts/generate_vo.py \
-            --ref /tmp/ref/reference.mp4 \
+            --ref voicebank/anakteladan28-voice-00-sample.mp3 \
             --script audio/script.txt \
             --out /tmp/vo.wav \
-            --speed "${{ github.event.inputs.speed }}" \
-            --nfe-step "${{ github.event.inputs.nfe_step }}"
+            --speed "${{ github.event.inputs.speed || '1.0' }}" \
+            --nfe-step "${{ github.event.inputs.nfe_step || '32' }}"
 
       - name: Encode MP3
         run: |
