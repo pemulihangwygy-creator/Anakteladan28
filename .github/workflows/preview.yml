@@ -124,7 +124,7 @@ jobs:
           cat filelist.txt
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4
           ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i out/mix.m4a \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -shortest -movflags +faststart \
             out/Anakteladan28_1080p60.mp4
           ffprobe -v error -select_streams v:0 -count_frames \
             -show_entries stream=nb_read_frames,width,height,r_frame_rate \

@@ -37,3 +37,30 @@ Remotion + TypeScript only. Everything renders on GitHub Actions.
 - Visual review workflow: render stills for every scene, check margins, overlap, safe areas.
 - Watermark legible on both tones; nothing critical below y=1620 (Shorts UI).
 - Audio: VO intelligible, music at -22-ish dB under VO, SFX sparse (one accent per 5-6 s).
+
+## CI audio: the ffmpeg trap
+`ubuntu-latest` runners ship without `ffmpeg`. Remotion's renderer uses a bundled binary, so video jobs pass
+while `npm run mix` throws `spawnSync ffmpeg ENOENT`. Guard every audio/assembly step:
+
+```yaml
+- name: Install ffmpeg
+  run: |
+    if ! command -v ffmpeg >/dev/null; then
+      sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+    fi
+```
+
+Then mux with `-shortest -movflags +faststart`; a longer music bed otherwise extends the container past the picture.
+
+## Rescuing a run whose audio job failed
+Chunk artifacts survive for days. Do not re-render: dispatch the assembly lane with the failed run id,
+
+```bash
+gh workflow run preview.yml -f frames=assemble -f scale=<run-id>
+```
+
+and it will `gh run download <run-id>`, mix fresh audio, concat, mux and commit `delivery/`.
+
+## Reading failures without logs
+Step conclusions via `gh api repos/:o/:r/actions/runs/:id/jobs --jq '.jobs[].steps[]'` localise the fault;
+for the message itself, dispatch a lane that pipes the command into `qc/debug.log` and commits it.
