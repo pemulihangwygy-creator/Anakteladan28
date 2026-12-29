@@ -1,0 +1,45 @@
+name: Visual review
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: Comma separated frame numbers
+        default: '40,120,260,420,600,780'
+        required: false
+      scale:
+        description: Output scale
+        default: '0.5'
+        required: false
+
+env:
+  REMOTION_TELEMETRY_DISABLED: '1'
+  CI: '1'
+
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run vo
+      - run: npm run score
+      - run: npx remotion browser ensure
+      - name: Render stills
+        run: |
+          mkdir -p out/review
+          IFS=',' read -ra LIST <<< "${{ inputs.frames }}"
+          for f in "${LIST[@]}"; do
+            echo "frame $f"
+            npx remotion still src/index.ts Anakteladan28 "out/review/frame-$f.png" --frame="$f" --scale=${{ inputs.scale }} --gl=swangle
+          done
+          ls -la out/review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills
+          path: out/review/*.png
+          retention-days: 5

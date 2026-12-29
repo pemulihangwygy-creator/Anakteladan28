@@ -1,0 +1,146 @@
+name: Episode render
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: Parallel video chunks (2-12)
+        default: '6'
+        required: false
+      crf:
+        description: x264 quality (lower is better)
+        default: '17'
+        required: false
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REMOTION_TELEMETRY_DISABLED: '1'
+  CI: '1'
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.plan.outputs.total }}
+      seconds: ${{ steps.plan.outputs.seconds }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run vo
+      - run: npm run score
+      - id: plan
+        run: |
+          TOTAL=$(node -e "import('./out/score.mjs').then(m=>console.log(m.TOTAL_FRAMES))")
+          SECONDS_TOTAL=$(node -e "import('./out/score.mjs').then(m=>console.log(m.TOTAL_SECONDS.toFixed(2)))")
+          echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
+          echo "seconds=$SECONDS_TOTAL" >> "$GITHUB_OUTPUT"
+          node -e '
+            const total = Number(process.argv[1]);
+            const n = Math.max(2, Math.min(12, Number(process.argv[2])));
+            const size = Math.ceil(total / n);
+            const out = [];
+            for (let i = 0; i < n; i += 1) {
+              const s = i * size;
+              const e = Math.min(total - 1, s + size - 1);
+              if (s > e) break;
+              out.push({ i, s, e });
+            }
+            console.log("matrix=" + JSON.stringify(out));
+          ' "$TOTAL" "${{ inputs.chunks }}" >> "$GITHUB_OUTPUT"
+          echo "total frames: $TOTAL / $SECONDS_TOTAL s"
+
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run vo
+      - run: npm run score
+      - run: npx remotion browser ensure
+      - name: Render frames ${{ matrix.chunk.s }}-${{ matrix.chunk.e }}
+        run: |
+          npx remotion render src/index.ts Anakteladan28 out/chunk-${{ matrix.chunk.i }}.mp4 \
+            --frames=${{ matrix.chunk.s }}-${{ matrix.chunk.e }} \
+            --muted \
+            --codec=h264 \
+            --crf=${{ inputs.crf }} \
+            --x264-preset=medium \
+            --pixel-format=yuv420p \
+            --concurrency=2 \
+            --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk.i }}
+          path: out/chunk-${{ matrix.chunk.i }}.mp4
+          retention-days: 3
+
+  audio:
+    needs: prep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run vo
+      - run: npm run audio
+      - run: npm run mix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master-audio
+          path: out/mix.m4a
+          retention-days: 3
+
+  assemble:
+    needs: [prep, chunk, audio]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Concatenate and mux
+        run: |
+          set -euo pipefail
+          ls -R artifacts | head -40
+          rm -f filelist.txt
+          for f in $(ls -d artifacts/chunk-* | sort -t- -k2 -n); do
+            echo "file '$(pwd)/$f/chunk-$(basename $f | sed 's/chunk-//').mp4'" >> filelist.txt
+          done
+          cat filelist.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i filelist.txt -c copy out/video-mute.mp4
+          ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a copy -movflags +faststart \
+            out/Anakteladan28_1080p60.mp4
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=nb_read_frames,width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 out/Anakteladan28_1080p60.mp4
+          echo "expected frames: ${{ needs.prep.outputs.total }} (${{ needs.prep.outputs.seconds }} s)"
+      - run: |
+          ls -lh out/Anakteladan28_1080p60.mp4
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/Anakteladan28_1080p60.mp4)
+          echo "final duration: $DUR"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: out/Anakteladan28_1080p60.mp4
+          retention-days: 7
