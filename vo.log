@@ -1,0 +1,144 @@
+[vo] 9 paragraphs, 349 words
+[vo] decoding reference ...
+[vo] + ffmpeg -y -i voicebank/anakteladan28-voice-00-sample.mp3 -vn -ac 1 -ar 24000 /tmp/tmp3ja7gz1j.wav
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+  built with gcc 15 (Ubuntu 15.2.0-13ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, mp3, from 'voicebank/anakteladan28-voice-00-sample.mp3':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Duration: 00:00:14.64, start: 0.023021, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 48000 Hz, stereo, fltp, 192 kb/s, start 0.023021
+    Metadata:
+      encoder         : Lavc63.1.
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to '/tmp/tmp3ja7gz1j.wav':
+  Metadata:
+    ISFT            : Lavf62.3.100
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+    Metadata:
+      encoder         : Lavc62.11.100 pcm_s16le
+[out#0/wav @ 0x56516b05bf80] video:0KiB audio:686KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.011100%
+size=     686KiB time=00:00:14.64 bitrate= 384.0kbits/s speed= 810x elapsed=0:00:00.01    
+[vo] reference clip: 14.20s -> /tmp/tmpg7pfg_si.wav
+[vo] trying checkpoint VesperGrovemane/f5_indo :: f5_indo/f5_indo.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[vo] checkpoint: /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/f5_indo.pt
+[vo] vocab: /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/vocab.txt
+[vo] device: cpu
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--VesperGrovemane--f5_indo/snapshots/5fea73c6f61fc8ffb992f5606e032e65e0f5ee5f/f5_indo/f5_indo.pt 
+
+[vo] synthesizing paragraph 1/9 (42 words)
+[vo] Converting audio...
+[vo] Audio is over 12s, clipping short. (2)
+[vo] No reference text provided, transcribing reference audio...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 169/587 [00:00<00:00, 1575.68it/s]Loading weights:  56%|█████▌    | 327/587 [00:00<00:00, 1538.31it/s]Loading weights:  82%|████████▏ | 481/587 [00:00<00:00, 1473.42it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1296.33it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Sebelum kamu lanjut scroll, berhenti sebentar. Lima pertanyaan sederhana ini, kalau dijawab dengan jujur, bisa mengubah cara kamu memandang hidupmu malam ini. Tidak perlu jawaban yang sempurna. Cukup jawaban yang jujur.
+gen_text 1 Mulai dari yang paling mudah, dan berhenti di yang paling jujur.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [14:26<14:26, 866.36s/it]100%|██████████| 2/2 [14:26<00:00, 433.18s/it]
+[vo] synthesizing paragraph 2/9 (41 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Bukan soal seberapa pintar kamu, atau seberapa sukses kamu. Ini soal seberapa sadar kamu. Siapa pun bisa menjawab dengan cepat. Tapi jawaban yang jujur, biasanya baru keluar kalau kita berani diam sejenak, dan mendengarkan diri sendiri. Jadi,
+gen_text 1 tarik napas. Kita mulai.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [14:53<14:53, 893.55s/it]100%|██████████| 2/2 [14:53<00:00, 446.77s/it]
+[vo] synthesizing paragraph 3/9 (54 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Pertanyaan pertama. Berapa banyak nikmat yang sudah kamu hitung hari ini? Bukan yang besar-besar. Nafas yang masih lancar tanpa kamu minta. Makanan yang masih ada di meja. Orang tua yang masih bisa kamu sapa.
+gen_text 1 Teman yang masih ingat untuk menelepon. Kalau kamu mau menghitungnya satu per satu, kamu akan berhenti mengeluh, dan mulai bersyukur.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [15:53<15:53, 953.12s/it]100%|██████████| 2/2 [15:53<00:00, 476.56s/it]
+[vo] synthesizing paragraph 4/9 (44 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Pertanyaan kedua. Kapan terakhir kali kamu benar-benar hadir? Bukan badanmu yang ada di tempat, tapi hatimu ikut di sana. Kebanyakan dari kita melewati hari ini sambil menunggu hari besok. Kita makan tanpa menikmati. Kita bicara tanpa mendengar.
+gen_text 1 Perlahan, hari ini hilang, tanpa kita rasakan.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [15:12<15:12, 912.19s/it]100%|██████████| 2/2 [15:12<00:00, 456.09s/it]
+[vo] synthesizing paragraph 5/9 (39 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Pertanyaan ketiga. Apa satu hal yang masih kamu simpan, padahal sudah lama membusuk di dada? Mungkin dendam pada seseorang. Mungkin perbandingan dengan orang lain. Mungkin kata yang tidak pernah kamu ucapkan. Hatimu tidak butuh lama-lama.
+gen_text 1 Ia hanya butuh kejujuran.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [14:46<14:46, 886.14s/it]100%|██████████| 2/2 [14:46<00:00, 443.07s/it]
+[vo] synthesizing paragraph 6/9 (37 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Pertanyaan keempat. Siapa orang yang paling kamu rindukan, tapi paling malas kamu hubungi? Kadang orang yang paling dekat, justru paling jarang disapa. Kita sibuk menunggu, padahal waktu tidak menunggu kita. Jangan tunggu kabar duka,
+gen_text 1 baru mulai menghubunginya.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [14:15<14:15, 855.34s/it]100%|██████████| 2/2 [14:15<00:00, 427.67s/it]
+[vo] synthesizing paragraph 7/9 (36 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Pertanyaan kelima. Kalau malam ini adalah malam terakhirmu, apa satu hal yang akan kamu sesali? Dan pertanyaan paling penting: kenapa kamu masih menundanya? Bukan untuk menakut-nakuti, tapi untuk mengingatkan,
+gen_text 1 bahwa hari ini masih bisa kamu gunakan.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [13:56<13:56, 836.37s/it]100%|██████████| 2/2 [13:56<00:00, 418.18s/it]
+[vo] synthesizing paragraph 8/9 (37 words)
+[vo] Converting audio...
+[vo] Using cached preprocessed reference audio...
+[vo] Using cached reference text...
+
+ref_text   Salam hangat dari Anak Teladan 28. Ini adalah arsip suara resmi narator utama pria berbahasa Indonesia untuk produksi video pengetahuan, sejarah,. 
+gen_text 0 Lima pertanyaan. Tidak ada yang mudah. Tapi justru di situlah letak tenangmu. Kalau salah satu pertanyaan tadi membuat dadamu terasa sempit, itu bukan kabar buruk. Itu undangan, untuk berhenti sejenak,
+gen_text 1 dan memperbaiki apa yang masih bisa diperbaiki.
+
+
+[vo] Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s]
