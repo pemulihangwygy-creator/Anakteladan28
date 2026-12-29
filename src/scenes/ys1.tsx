@@ -118,9 +118,9 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
   const cam = drift(
     camPath(frame, [
-      { at: 0, px: 0, py: 26, zoom: 1.02, rot: 0.1 },
-      { at: D * 0.55, px: -16, py: -10, zoom: 1.07, rot: 0 },
-      { at: D, px: -30, py: -34, zoom: 1.12, rot: -0.1 },
+      { at: 0, px: 0, py: 10, zoom: 1.0, rot: 0.1 },
+      { at: D * 0.55, px: -10, py: -16, zoom: 1.09, rot: 0 },
+      { at: D, px: -18, py: -46, zoom: 1.18, rot: -0.1 },
     ]),
     frame,
     2.6,
@@ -129,7 +129,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
   const breath = Math.sin(frame / 42) * 2.6;
   const gesture = 0.35 + 0.65 * smooth(clamp01((frame - D * 0.18) / (D * 0.34)));
-  const pose = professorPose({ crown: [452, 742], height: 700, breath, gesture, facing: 1 });
+  const pose = professorPose({ crown: [520, 806], height: 300, breath: breath * 0.4, gesture, facing: 1 });
 
   return (
     <Stage cam={cam} background="#0A0705">
@@ -180,11 +180,10 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <rect x={-40} y={1140} width={1160} height={800} fill="#150F09" />
           <Audience
             rows={[
-              { y: 906, scale: 0.5, count: 16, seed: 4, haze: 0.52 },
-              { y: 1004, scale: 0.58, count: 14, seed: 12, haze: 0.4 },
-              { y: 1112, scale: 0.68, count: 12, seed: 21, haze: 0.28 },
-              { y: 1244, scale: 0.8, count: 10, seed: 33, haze: 0.16 },
-              { y: 1400, scale: 0.94, count: 8, seed: 47, haze: 0.06 },
+              { y: 900, scale: 0.46, count: 17, seed: 4, haze: 0.52 },
+              { y: 990, scale: 0.54, count: 15, seed: 12, haze: 0.4 },
+              { y: 1086, scale: 0.62, count: 13, seed: 21, haze: 0.28 },
+              { y: 1190, scale: 0.7, count: 1, seed: 33, haze: 0.16 },
             ]}
           />
           {/* riser nosings between the rows */}
@@ -228,6 +227,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="100%" stopColor="#241407" />
             </linearGradient>
           </defs>
+          <g transform="translate(401 620) scale(0.3)">
           <path d={curve([[96, 1290], [330, 1306], [322, 1668], [104, 1656]], true)} fill="url(#wood1)" />
           <path d={curve([[88, 1268], [338, 1284], [348, 1318], [94, 1302]], true)} fill="#9A6A36" />
           <path d={curve([[88, 1318], [348, 1332], [346, 1350], [90, 1336]], true)} fill="#1A1008" opacity={0.6} />
@@ -237,6 +237,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
           {/* microphone */}
           <path d={ribbon([[318, 1290], [336, 1246], [344, 1216], [328, 1198]], [4, 3.4, 3, 2.4])} fill="#17171B" />
           <path d={curve([[322, 1196], [336, 1190], [344, 1202], [330, 1210]], true)} fill="#3A3A42" />
+          </g>
         </svg>
       </Layer>
 
@@ -256,6 +257,18 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
             hairStyle="short"
             keyLight={1.9}
             groundY={1442}
+          />
+        </svg>
+      </Layer>
+
+      {/* --- the row we are standing behind -------------------------------- */}
+      <Layer p={1.55} dof={7}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <Audience
+            rows={[
+              { y: 1500, scale: 1.15, count: 5, seed: 71, haze: 0.02 },
+              { y: 1740, scale: 1.5, count: 4, seed: 83, haze: 0 },
+            ]}
           />
         </svg>
       </Layer>
