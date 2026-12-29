@@ -4,15 +4,13 @@ import { C, M } from '../theme';
 import { SANS } from '../fonts';
 import {
   ChapterTag,
-  DiagramLabel,
   FooterMark,
   MaskText,
-  NoteLine,
   Paper,
   StatStrip,
   Watermark,
 } from '../primitives';
-import { Callout, FactNumeral, MountainPlate, VersePlate } from './visuals';
+import { FactNumeral, MountainPlate, VersePlate } from './visuals';
 import { useScene } from './beats';
 
 export const Y4: React.FC = () => {
@@ -56,30 +54,7 @@ export const Y4: React.FC = () => {
           <MountainPlate tone="light" delay={2} width={790} />
         </div>
 
-        <svg viewBox="0 0 1080 640" width={1080} height={640} style={{ position: 'absolute', top: 660, left: 0 }}>
-          <Callout
-            x={520}
-            y={286}
-            tx={1002}
-            ty={150}
-            label="Beban"
-            sub="massa gunung"
-            progress={Math.min(1, frame / (D * 0.44))}
-            align="right"
-            size={23}
-          />
-          <Callout
-            x={470}
-            y={496}
-            tx={1002}
-            ty={596}
-            label="Daya apung"
-            sub="menahan akar"
-            progress={Math.min(1, (frame - D * 0.2) / (D * 0.34))}
-            align="right"
-            size={23}
-          />
-        </svg>
+
       </AbsoluteFill>
 
       <div style={{ position: 'absolute', top: 1300, left: M.side, opacity: stats }}>
@@ -94,11 +69,12 @@ export const Y4: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1420, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1392, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. An-Naba · 78:6–7"
           quote="Bukankah Kami telah menjadikan bumi sebagai hamparan, dan gunung-gunung sebagai pasak?"
-          quoteSize={33}
+          note="Isostasi: akar yang dalam menahan beban gunung di atasnya."
+          quoteSize={32}
           delay={2}
           width={904}
         />

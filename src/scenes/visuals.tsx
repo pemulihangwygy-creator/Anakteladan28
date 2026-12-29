@@ -810,6 +810,9 @@ export const MountainPlate: React.FC<{
         </linearGradient>
         <Hatch id="mp-hatch" color={tone === 'ink' ? 'rgba(244,236,224,0.16)' : 'rgba(20,29,38,0.15)'} gap={12} width={1.1} angle={38} />
         <Hatch id="mp-hatch2" color={tone === 'ink' ? 'rgba(244,236,224,0.1)' : 'rgba(20,29,38,0.09)'} gap={16} width={1} angle={-32} />
+        <clipPath id="mp-clip">
+          <path d={`${mountainPath} Z`} />
+        </clipPath>
       </defs>
 
       {/* mantle */}
@@ -830,7 +833,7 @@ export const MountainPlate: React.FC<{
       <path d="M 470 176 L 512 214 L 486 222 L 470 208 L 452 226 L 432 268 Z" fill={tone === 'ink' ? 'rgba(255,244,216,0.5)' : '#FFFDF6'} opacity={surface} stroke={ink} strokeOpacity={0.3} strokeWidth={1.2} />
 
       {/* contour hairlines */}
-      <g opacity={0.28 * surface}>
+      <g opacity={0.28 * surface} clipPath="url(#mp-clip)">
         {[0, 1, 2, 3, 4].map((k) => (
           <path
             key={k}
@@ -863,17 +866,17 @@ export const MountainPlate: React.FC<{
       {showNumbers ? (
         <g opacity={dims}>
           <g stroke={C.gold} strokeWidth={1.6} strokeOpacity={0.85}>
-            <line x1={880} y1={crustY} x2={880} y2={176} />
-            <line x1={868} y1={crustY} x2={892} y2={crustY} />
-            <line x1={868} y1={176} x2={892} y2={176} />
-            <line x1={924} y1={crustY} x2={924} y2={826} />
-            <line x1={912} y1={826} x2={936} y2={826} />
-            <line x1={912} y1={crustY} x2={936} y2={crustY} />
+            <line x1={58} y1={crustY} x2={58} y2={176} />
+            <line x1={46} y1={crustY} x2={70} y2={crustY} />
+            <line x1={46} y1={176} x2={70} y2={176} />
+            <line x1={104} y1={crustY} x2={104} y2={826} />
+            <line x1={92} y1={826} x2={116} y2={826} />
+            <line x1={92} y1={crustY} x2={116} y2={crustY} />
           </g>
-          <text x={902} y={300} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
+          <text x={82} y={300} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
             h
           </text>
-          <text x={946} y={620} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
+          <text x={128} y={640} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.gold} textAnchor="middle">
             10h
           </text>
         </g>
@@ -881,14 +884,11 @@ export const MountainPlate: React.FC<{
 
       {/* internal labels */}
       <g opacity={clamp01(surface * 1.2)}>
-        <text x={16} y={crustY - 14} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
-          PERMUKAAN
-        </text>
-        <text x={742} y={790} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute} textAnchor="end">
-          AKAR GUNUNG
-        </text>
-        <text x={16} y={800} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
+        <text x={196} y={782} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
           MANTEL
+        </text>
+        <text x={940} y={crustY - 16} textAnchor="end" fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
+          KERAK BENUA
         </text>
       </g>
     </svg>
@@ -898,7 +898,7 @@ export const MountainPlate: React.FC<{
 export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: number }> = ({
   tone = 'light',
   delay = 0,
-  width = 780,
+  width = 900,
 }) => {
   const frame = useCurrentFrame();
   const water = seg(frame, delay, 36, EASE.soft);
@@ -911,9 +911,9 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
 
   return (
     <svg
-      viewBox="0 0 1040 820"
+      viewBox="0 0 1040 640"
       width={width}
-      height={width * (820 / 1040)}
+      height={width * (640 / 1040)}
       style={{ overflow: 'visible', display: 'block' }}
     >
       <defs>
@@ -1014,13 +1014,13 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
           MEDITERANIA
         </text>
         <text x={22} y={surfaceY + 108} fontFamily={SANS} fontSize={18} fontWeight={500} letterSpacing={0.4} fill={C.gold}>
-          lebih asin · lebih padat
+          lebih asin · 38,5 ‰
         </text>
-        <text x={1018} y={surfaceY + 76} textAnchor="end" fontFamily={SANS} fontSize={20} fontWeight={700} letterSpacing={2.6} fill={mute}>
+        <text x={1018} y={surfaceY + 240} textAnchor="end" fontFamily={SANS} fontSize={20} fontWeight={700} letterSpacing={2.6} fill={mute}>
           ATLANTIK
         </text>
-        <text x={1018} y={surfaceY + 108} textAnchor="end" fontFamily={SANS} fontSize={18} fontWeight={500} letterSpacing={0.4} fill={C.gold}>
-          lebih ringan
+        <text x={1018} y={surfaceY + 272} textAnchor="end" fontFamily={SANS} fontSize={18} fontWeight={500} letterSpacing={0.4} fill={C.gold}>
+          lebih ringan · 35 ‰
         </text>
         <text x={split + 106} y={452} fontFamily={SANS} fontSize={18} fontWeight={700} letterSpacing={2.4} fill={mute}>
           BATAS
@@ -1034,13 +1034,13 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
 /* Expanding universe — galaxies receding from the observer                   */
 /* ------------------------------------------------------------------------- */
 
-const galaxies = Array.from({ length: 46 }).map((_, i) => {
+const galaxies = Array.from({ length: 44 }).map((_, i) => {
   const a = rnd(i * 3.77) * Math.PI * 2;
-  const base = 90 + rnd(i * 7.13 + 2) * 400;
+  const base = 54 + rnd(i * 7.13 + 2) * 380;
   return {
     a,
     base,
-    size: 2.6 + rnd(i * 2.31 + 5) * 5.4,
+    size: 2.2 + rnd(i * 2.31 + 5) * 4.4,
     tilt: rnd(i * 5.19) * Math.PI,
   };
 });
@@ -1066,6 +1066,9 @@ export const ExpandingUniverse: React.FC<{ tone?: Tone; delay?: number; size?: n
           <stop offset="60%" stopColor={C.gold} stopOpacity={0.06} />
           <stop offset="100%" stopColor={C.gold} stopOpacity={0} />
         </radialGradient>
+        <clipPath id="uni-clip">
+          <circle cx={c} cy={c} r={s * 0.5} />
+        </clipPath>
       </defs>
 
       <circle cx={c} cy={c} r={s * 0.5} fill="url(#uni-core)" opacity={grid} />
@@ -1093,7 +1096,7 @@ export const ExpandingUniverse: React.FC<{ tone?: Tone; delay?: number; size?: n
       </g>
 
       {/* galaxies */}
-      <g>
+      <g clipPath="url(#uni-clip)">
         {galaxies.map((g, i) => {
           const r = g.base * (0.62 + drift * 0.62);
           const x = c + Math.cos(g.a) * r;
@@ -1105,18 +1108,15 @@ export const ExpandingUniverse: React.FC<{ tone?: Tone; delay?: number; size?: n
               <ellipse
                 cx={x}
                 cy={y}
-                rx={g.size * 3.4 * stretch}
-                ry={g.size * 1.9}
+                rx={g.size * 2.6 * stretch}
+                ry={g.size * 1.5}
                 transform={`rotate(${(g.tilt * 180) / Math.PI} ${x} ${y})`}
-                fill={i % 7 === 0 ? C.goldLight : '#DCE7E4'}
-                opacity={0.14}
+                fill={i % 7 === 0 ? C.goldLight : '#BFD4CF'}
+                opacity={0.1}
               />
-              <circle cx={x} cy={y} r={g.size} fill={i % 5 === 0 ? C.goldLight : '#FFF6DF'} opacity={0.92} />
-              {g.size > 5.2 ? (
-                <g opacity={0.5}>
-                  <path d={`M${x - g.size * 3} ${y} Q ${x} ${y - g.size * 1.4} ${x + g.size * 3} ${y}`} fill="none" stroke="#FFF6DF" strokeWidth={1.1} />
-                  <path d={`M${x - g.size * 3} ${y} Q ${x} ${y + g.size * 1.4} ${x + g.size * 3} ${y}`} fill="none" stroke="#FFF6DF" strokeWidth={1.1} />
-                </g>
+              <circle cx={x} cy={y} r={g.size} fill={i % 5 === 0 ? C.goldLight : '#FFF6DF'} opacity={0.9} />
+              {g.size > 4.6 ? (
+                <circle cx={x} cy={y} r={g.size * 2.1} fill="none" stroke={i % 5 === 0 ? C.goldLight : '#FFF6DF'} strokeWidth={1} opacity={0.28} />
               ) : null}
             </g>
           );

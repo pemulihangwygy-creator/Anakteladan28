@@ -318,6 +318,9 @@ export const PushIn: React.FC<{
   return (
     <AbsoluteFill
       style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         transform: `scale(${from + (to - from) * p})`,
         transformOrigin: origin,
         willChange: 'transform',

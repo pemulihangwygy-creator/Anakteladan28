@@ -4,10 +4,8 @@ import { C, M } from '../theme';
 import { SANS } from '../fonts';
 import {
   ChapterTag,
-  DiagramLabel,
   FooterMark,
   MaskText,
-  NoteLine,
   Paper,
   PushIn,
   StatStrip,
@@ -88,14 +86,14 @@ export const Y2: React.FC = () => {
           width={904}
           delay={0}
           items={[
-            { value: '1 : 64 milyar', label: 'peluang dua sidik jari sama' },
+            { value: '1 : 64 M', label: 'peluang dua sidik jari identik' },
             { value: '> 50', label: 'ciri khas per ujung jari' },
             { value: '1880', label: 'diakui ilmu forensik' },
           ]}
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1420, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1430, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Al-Qiyamah · 75:3–4"
           quote="Apakah manusia mengira Kami tidak akan mengumpulkan tulang belulangnya? Bahkan Kami mampu menyusun kembali ujung jarinya."

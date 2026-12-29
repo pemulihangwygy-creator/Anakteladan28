@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate } from 'remotion';
 import { C, M } from '../theme';
 import { SANS } from '../fonts';
 import { ChapterTag, FooterMark, MaskText, NoteLine, Paper, Watermark } from '../primitives';
-import { Callout, FactNumeral, VersePlate, WaterCyclePlate } from './visuals';
+import { FactNumeral, VersePlate, WaterCyclePlate } from './visuals';
 import { useScene } from './beats';
 
 const STEPS = [
@@ -41,32 +41,20 @@ export const Y7: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 660,
+            top: 636,
             left: 0,
             right: 0,
             display: 'flex',
             justifyContent: 'center',
           }}
         >
-          <WaterCyclePlate tone="light" delay={2} width={790} />
+          <WaterCyclePlate tone="light" delay={2} width={840} />
         </div>
 
-        <svg viewBox="0 0 1080 620" width={1080} height={620} style={{ position: 'absolute', top: 660, left: 0 }}>
-          <Callout
-            x={470}
-            y={470}
-            tx={1002}
-            ty={548}
-            label="Hujan"
-            sub="butir air turun"
-            progress={Math.min(1, (frame - D * 0.24) / (D * 0.34))}
-            align="right"
-            size={22}
-          />
-        </svg>
+
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1276, left: M.side, right: M.side, opacity: steps }}>
+      <div style={{ position: 'absolute', top: 1296, left: M.side, right: M.side, opacity: steps }}>
         <div style={{ display: 'flex', gap: 12 }}>
           {STEPS.map((s, i) => {
             const on = frame > 14 + i * (D * 0.12);
@@ -124,7 +112,7 @@ export const Y7: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: 'absolute', top: 1380, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1392, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Az-Zumar · 39:21"
           quote="Allah menurunkan air dari langit, lalu mengalirkannya menjadi mata air di bumi."

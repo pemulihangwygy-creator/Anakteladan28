@@ -3,7 +3,7 @@ import { AbsoluteFill } from 'remotion';
 import { C, M } from '../theme';
 import { SANS } from '../fonts';
 import { ChapterTag, FooterMark, MaskText, NoteLine, Paper, StatStrip, Watermark } from '../primitives';
-import { Callout, FactNumeral, TwoSeasPlate, VersePlate } from './visuals';
+import { FactNumeral, TwoSeasPlate, VersePlate } from './visuals';
 import { useScene } from './beats';
 
 export const Y5: React.FC = () => {
@@ -34,43 +34,20 @@ export const Y5: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 660,
+            top: 700,
             left: 0,
             right: 0,
             display: 'flex',
             justifyContent: 'center',
           }}
         >
-          <TwoSeasPlate tone="light" delay={2} width={790} />
+          <TwoSeasPlate tone="light" delay={2} width={900} />
         </div>
 
-        <svg viewBox="0 0 1080 620" width={1080} height={620} style={{ position: 'absolute', top: 660, left: 0 }}>
-          <Callout
-            x={470}
-            y={352}
-            tx={992}
-            ty={196}
-            label="Haloklin"
-            sub="lapisan batas · 1873"
-            progress={Math.min(1, (frame - D * 0.24) / (D * 0.34))}
-            align="right"
-            size={22}
-          />
-          <Callout
-            x={318}
-            y={480}
-            tx={1004}
-            ty={544}
-            label="Arus"
-            sub="densitas berbeda"
-            progress={Math.min(1, (frame - D * 0.3) / (D * 0.3))}
-            align="right"
-            size={22}
-          />
-        </svg>
+
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1300, left: M.side, opacity: stats }}>
+      <div style={{ position: 'absolute', top: 1288, left: M.side, opacity: stats }}>
         <StatStrip
           width={904}
           delay={0}
@@ -82,11 +59,12 @@ export const Y5: React.FC = () => {
         />
       </div>
 
-      <div style={{ position: 'absolute', top: 1410, left: M.side, opacity: plate }}>
+      <div style={{ position: 'absolute', top: 1380, left: M.side, opacity: plate }}>
         <VersePlate
           reference="QS. Ar-Rahman · 55:19–20"
           quote="Dia membiarkan dua laut mengalir, keduanya bertemu. Di antara keduanya ada batas yang tidak dilampaui."
-          quoteSize={32}
+          note="Batasnya bukan dinding: selisih suhu, kadar garam dan massa jenis."
+          quoteSize={31}
           delay={2}
           width={904}
         />
