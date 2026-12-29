@@ -238,7 +238,11 @@ export const SpeakerFigure: React.FC<{
 /* Lecture hall — one point perspective, ink lines on paper                   */
 /* ------------------------------------------------------------------------- */
 
-export const LectureHall: React.FC<{ tone?: Tone; intro?: number }> = ({ tone = 'light' }) => {
+export const LectureHall: React.FC<{ tone?: Tone; width?: number; height?: number }> = ({
+  tone = 'light',
+  width = 1080,
+  height = 760,
+}) => {
   const frame = useCurrentFrame();
   const build = seg(frame, 0, 46);
   const light = seg(frame, 26, 40);
@@ -258,7 +262,7 @@ export const LectureHall: React.FC<{ tone?: Tone; intro?: number }> = ({ tone = 
   });
 
   return (
-    <svg viewBox="0 0 1080 760" width="100%" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 1080 760" width={width} height={height} style={{ overflow: 'visible', display: 'block' }}>
       <defs>
         <linearGradient id="hall-beam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={tone === 'ink' ? '#F6EFDF' : '#FFFFFF'} stopOpacity={0.85} />
@@ -408,66 +412,76 @@ export const SealMark: React.FC<{ size?: number; progress?: number; tone?: Tone;
 /* Fingerprint — procedural ridge field revealed by a growing clip circle     */
 /* ------------------------------------------------------------------------- */
 
-const ridgePath = (cx: number, cy: number, radius: number, seed: number, squash = 1.06) => {
-  const steps = 74;
-  let d = '';
-  for (let i = 0; i <= steps; i += 1) {
-    const a = (i / steps) * Math.PI * 2;
-    const wob = Math.sin(a * 3 + seed * 0.7) * radius * 0.052 + Math.sin(a * 7 - seed * 1.31) * radius * 0.028 + Math.sin(a * 11 + seed * 0.4) * radius * 0.012;
-    const r = radius + wob;
-    const x = cx + Math.cos(a) * r;
-    const y = cy + Math.sin(a) * r * squash + Math.sin(a * 2 + seed) * radius * 0.03;
-    d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)} `;
-  }
-  return `${d}Z`;
-};
-
+/**
+ * Fingerprint ridges. Every ridge shares one wobble field, so neighbours stay
+ * nested instead of crossing; random dash gaps read as ridge endings.
+ */
 export const FingerprintDial: React.FC<{
   size?: number;
   tone?: Tone;
   accent?: string;
   ridges?: number;
   delay?: number;
-}> = ({ size = 720, tone = 'light', accent = C.gold, ridges = 24, delay = 0 }) => {
+}> = ({ size = 720, tone = 'light', accent = C.gold, ridges = 26, delay = 0 }) => {
   const frame = useCurrentFrame();
-  const print = seg(frame, delay, 54, EASE.soft);
-  const core = seg(frame, delay + 26, 34);
-  const scan = seg(frame, delay + 36, 44);
+  const print = seg(frame, delay, 52, EASE.soft);
+  const core = seg(frame, delay + 22, 30);
+  const sweep = seg(frame, delay + 34, 46);
   const ink = inkOf(tone);
-  const s = size;
-  const cx = s / 2;
-  const cy = s / 2 + s * 0.02;
-  const maxR = s * 0.4;
-  const clipR = maxR * 1.06 * print;
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = size * 0.34;
+  const spacing = maxR / (ridges + 2);
+
+  const wobble = (th: number) =>
+    spacing *
+    0.32 *
+    (Math.sin(3 * th + 0.9) * 0.62 + Math.sin(7 * th + 2.4) * 0.3 + Math.sin(11 * th + 5.1) * 0.16);
+
+  const ridgePathFor = (idx: number) => {
+    const base = spacing * (idx + 1);
+    const steps = 108;
+    let d = '';
+    for (let k = 0; k <= steps; k += 1) {
+      const th = (k / steps) * Math.PI * 2;
+      const r = base + wobble(th) * (0.55 + 0.45 * (base / maxR));
+      const x = cx + Math.cos(th) * r * 1.03;
+      const y = cy + Math.sin(th) * r * 1.16;
+      d += `${k === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)} `;
+    }
+    return `${d}Z`;
+  };
 
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${s} ${s}`} style={{ overflow: 'visible' }}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ overflow: 'visible' }}>
       <defs>
         <clipPath id="fp-clip">
-          <circle cx={cx} cy={cy} r={clipR} />
+          <circle cx={cx} cy={cy} r={maxR * 1.16 * print} />
         </clipPath>
-        <radialGradient id="fp-glow" cx="50%" cy="42%" r="60%">
-          <stop offset="0%" stopColor={accent} stopOpacity={0.18} />
+        <radialGradient id="fp-glow" cx="50%" cy="45%" r="58%">
+          <stop offset="0%" stopColor={accent} stopOpacity={0.16} />
           <stop offset="100%" stopColor={accent} stopOpacity={0} />
         </radialGradient>
       </defs>
 
-      <circle cx={cx} cy={cy} r={maxR * 1.18} fill="url(#fp-glow)" opacity={print} />
+      <circle cx={cx} cy={cy} r={maxR * 1.2} fill="url(#fp-glow)" opacity={print} />
 
       <g clipPath="url(#fp-clip)">
         {Array.from({ length: ridges }).map((_, i) => {
-          const idx = ridges - i;
-          const r = maxR * (0.1 + (idx / ridges) * 0.92);
-          const op = 0.42 + 0.5 * (i / ridges);
+          const len = 2 * Math.PI * spacing * (i + 1) * 1.1;
+          const gap = 10 + rnd(i * 3.3) * 54;
+          const weight = 0.34 + 0.42 * (i / ridges);
           return (
             <path
               key={i}
-              d={ridgePath(cx, cy, r, i * 1.37)}
+              d={ridgePathFor(i)}
               fill="none"
               stroke={ink}
-              strokeWidth={s * 0.0072}
-              strokeOpacity={op}
+              strokeOpacity={weight}
+              strokeWidth={size * 0.0058}
               strokeLinecap="round"
+              strokeDasharray={`${Math.max(20, len - gap)} ${gap}`}
+              strokeDashoffset={rnd(i * 9.7) * len}
             />
           );
         })}
@@ -477,47 +491,65 @@ export const FingerprintDial: React.FC<{
             <ellipse
               key={k}
               cx={cx}
-              cy={cy - s * 0.024}
-              rx={maxR * (0.055 + k * 0.033)}
-              ry={maxR * (0.085 + k * 0.05)}
+              cy={cy + size * 0.012}
+              rx={spacing * (1.1 - k * 0.22)}
+              ry={spacing * (1.5 - k * 0.3)}
               fill="none"
               stroke={ink}
-              strokeWidth={s * 0.006}
-              strokeOpacity={0.72}
+              strokeWidth={size * 0.0052}
+              strokeOpacity={0.75}
             />
           ))}
+          <circle cx={cx} cy={cy + size * 0.012} r={size * 0.005} fill={accent} />
         </g>
-        {/* minutiae */}
-        {Array.from({ length: 12 }).map((_, i) => {
+        {/* minutiae marks */}
+        {Array.from({ length: 10 }).map((_, i) => {
           const a = rnd(i * 4.3) * Math.PI * 2;
-          const r = maxR * (0.36 + rnd(i * 9.1) * 0.56);
-          const x = cx + Math.cos(a) * r;
-          const y = cy + Math.sin(a) * r * 1.06;
-          const vis = clamp01((print - 0.55) * 3);
-          return <circle key={i} cx={x} cy={y} r={s * 0.0075} fill={accent} opacity={vis * (0.5 + 0.5 * rnd(i))} />;
+          const r = maxR * (0.44 + rnd(i * 9.1) * 0.5);
+          const vis = clamp01((print - 0.5) * 2.6);
+          return (
+            <circle
+              key={i}
+              cx={cx + Math.cos(a) * r * 1.03}
+              cy={cy + Math.sin(a) * r * 1.16}
+              r={size * 0.0068}
+              fill={accent}
+              opacity={vis * (0.4 + 0.5 * rnd(i))}
+            />
+          );
         })}
       </g>
 
-      {/* rim */}
-      <circle cx={cx} cy={cy} r={maxR * 1.06} fill="none" stroke={ink} strokeOpacity={0.22} strokeWidth={1.4} {...dashProps(maxR * 6.8, print)} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={maxR * 1.16}
+        fill="none"
+        stroke={ink}
+        strokeOpacity={0.18}
+        strokeWidth={1.4}
+        {...dashProps(maxR * 7.4, print)}
+      />
 
-      {/* magnifier sweep */}
-      <g opacity={clamp01(scan * 2) * (1 - clamp01((scan - 0.86) * 7))}>
+      {/* evidence sweep */}
+      <g opacity={clamp01(sweep * 2) * (1 - clamp01((sweep - 0.88) * 8))}>
         <circle
-          cx={cx + Math.cos(scan * 5.4) * maxR * 0.52}
-          cy={cy + Math.sin(scan * 4.1) * maxR * 0.42}
-          r={s * 0.13}
+          cx={cx + Math.cos(sweep * 4.6) * maxR * 0.5}
+          cy={cy + Math.sin(sweep * 3.7) * maxR * 0.44}
+          r={size * 0.115}
           fill="none"
           stroke={accent}
-          strokeWidth={2.6}
-          strokeOpacity={0.85}
+          strokeWidth={2.4}
+          strokeOpacity={0.8}
         />
-        <circle
-          cx={cx + Math.cos(scan * 5.4) * maxR * 0.52}
-          cy={cy + Math.sin(scan * 4.1) * maxR * 0.42}
-          r={s * 0.13}
-          fill={accent}
-          fillOpacity={0.05}
+        <line
+          x1={cx + Math.cos(sweep * 4.6) * maxR * 0.5 - size * 0.17}
+          y1={cy + Math.sin(sweep * 3.7) * maxR * 0.44 + size * 0.16}
+          x2={cx + Math.cos(sweep * 4.6) * maxR * 0.5 - size * 0.09}
+          y2={cy + Math.sin(sweep * 3.7) * maxR * 0.44 + size * 0.23}
+          stroke={accent}
+          strokeWidth={3.4}
+          strokeLinecap="round"
         />
       </g>
     </svg>
@@ -747,7 +779,8 @@ export const MountainPlate: React.FC<{
   tone?: Tone;
   delay?: number;
   showNumbers?: boolean;
-}> = ({ tone = 'light', delay = 0, showNumbers = true }) => {
+  width?: number;
+}> = ({ tone = 'light', delay = 0, showNumbers = true, width = 980 }) => {
   const frame = useCurrentFrame();
   const surface = seg(frame, delay, 44, EASE.soft);
   const root = seg(frame, delay + 16, 50, EASE.soft);
@@ -762,7 +795,7 @@ export const MountainPlate: React.FC<{
     'M 210 402 C 246 470 268 566 300 646 C 336 736 392 806 468 826 C 546 806 596 736 630 646 C 662 566 686 470 720 402';
 
   return (
-    <svg viewBox="0 0 980 900" width="100%" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 980 900" width={width} height={width * (900 / 980)} style={{ overflow: 'visible', display: 'block' }}>
       <defs>
         <linearGradient id="mp-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={tone === 'ink' ? '#16222D' : C.paper} stopOpacity={1} />
@@ -853,7 +886,11 @@ export const MountainPlate: React.FC<{
 /* Two seas with an unseen barrier                                            */
 /* ------------------------------------------------------------------------- */
 
-export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number }> = ({ tone = 'light', delay = 0 }) => {
+export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: number }> = ({
+  tone = 'light',
+  delay = 0,
+  width = 1040,
+}) => {
   const frame = useCurrentFrame();
   const water = seg(frame, delay, 40, EASE.soft);
   const barrier = seg(frame, delay + 22, 40);
@@ -863,7 +900,7 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number }> = ({ tone =
   const split = 512;
 
   return (
-    <svg viewBox="0 0 1040 820" width="100%" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 1040 820" width={width} height={width * (820 / 1040)} style={{ overflow: 'visible', display: 'block' }}>
       <defs>
         <linearGradient id="ts-left" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.36} />
@@ -1097,7 +1134,11 @@ export const ExpandingUniverse: React.FC<{ tone?: Tone; delay?: number; size?: n
 /* Water cycle                                                               */
 /* ------------------------------------------------------------------------- */
 
-export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number }> = ({ tone = 'light', delay = 0 }) => {
+export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: number }> = ({
+  tone = 'light',
+  delay = 0,
+  width = 1080,
+}) => {
   const frame = useCurrentFrame();
   const sea = seg(frame, delay, 34);
   const sun = seg(frame, delay + 6, 34);
@@ -1129,7 +1170,7 @@ export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number }> = ({ ton
   });
 
   return (
-    <svg viewBox="0 0 1080 960" width="100%" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 1080 960" width={width} height={width * (960 / 1080)} style={{ overflow: 'visible', display: 'block' }}>
       <defs>
         <linearGradient id="wc-sea" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={C.tealLight} stopOpacity={0.4} />

@@ -662,3 +662,94 @@ export const GoldDot: React.FC<{ size?: number; color?: string; opacity?: number
     }}
   />
 );
+
+/** Compact three-up data strip used under diagram plates. */
+export const StatStrip: React.FC<{
+  items: { value: string; label: string }[];
+  delay?: number;
+  tone?: 'light' | 'ink';
+  width?: number;
+}> = ({ items, delay = 0, tone = 'light', width = 904 }) => {
+  const p = useProgress(delay, 30);
+  const ink = tone === 'light' ? C.ink : C.paper;
+  const mute = tone === 'light' ? C.inkMute : 'rgba(244,236,224,0.56)';
+  return (
+    <div style={{ width, opacity: p, transform: `translateY(${(1 - p) * 16}px)` }}>
+      <div style={{ display: 'flex', alignItems: 'stretch', gap: 0 }}>
+        {items.map((it, i) => (
+          <div
+            key={it.label}
+            style={{
+              flex: 1,
+              paddingLeft: i === 0 ? 0 : 22,
+              borderLeft: i === 0 ? 'none' : `1px solid ${tone === 'light' ? 'rgba(20,29,38,0.16)' : 'rgba(244,236,224,0.18)'}`,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: SERIF,
+                fontSize: 42,
+                fontWeight: 700,
+                letterSpacing: -1,
+                color: ink,
+                fontVariantNumeric: 'tabular-nums',
+                lineHeight: 1,
+              }}
+            >
+              {it.value}
+            </div>
+            <div
+              style={{
+                fontFamily: SANS,
+                fontSize: 17,
+                fontWeight: 700,
+                letterSpacing: 1.8,
+                textTransform: 'uppercase',
+                color: mute,
+                marginTop: 10,
+                lineHeight: 1.3,
+              }}
+            >
+              {it.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+/** One line footnote with a gold tick. */
+export const NoteLine: React.FC<{ children: ReactNode; delay?: number; tone?: 'light' | 'ink'; width?: number }> = ({
+  children,
+  delay = 0,
+  tone = 'light',
+  width = 904,
+}) => {
+  const p = useProgress(delay, 28);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        gap: 12,
+        width,
+        opacity: p * 0.92,
+        transform: `translateY(${(1 - p) * 10}px)`,
+      }}
+    >
+      <span style={{ display: 'block', width: 7, height: 7, borderRadius: 7, backgroundColor: C.gold, marginTop: 9 }} />
+      <span
+        style={{
+          fontFamily: SANS,
+          fontSize: 22,
+          fontWeight: 500,
+          lineHeight: 1.45,
+          color: tone === 'light' ? C.inkMute : 'rgba(244,236,224,0.58)',
+        }}
+      >
+        {children}
+      </span>
+    </div>
+  );
+};
