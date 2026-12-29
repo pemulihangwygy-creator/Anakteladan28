@@ -9,3 +9,5 @@ __pycache__/
 .venv/
 frames_ref/
 google_drive/
+!voicebank/
+!voicebank/*.mp3
