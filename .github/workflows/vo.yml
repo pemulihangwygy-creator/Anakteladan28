@@ -20,6 +20,9 @@ on:
       - 'voicebank/**'
       - 'requirements.txt'
 
+permissions:
+  contents: write
+
 jobs:
   generate-vo:
     runs-on: ubuntu-latest
@@ -57,13 +60,16 @@ jobs:
           ffmpeg -y -i /tmp/vo.wav -c:a libmp3lame -b:a 192k -ar 48000 vo.mp3
           ffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 vo.mp3
 
-      - uses: actions/upload-artifact@v4
+      - name: Publish log as git ref (always)
         if: always()
-        with:
-          name: vo-log
-          path: /tmp/vo.log
-          if-no-files-found: ignore
-          retention-days: 14
+        run: |
+          set +e
+          [ -f /tmp/vo.log ] || echo "no log produced" > /tmp/vo.log
+          BLOB=$(git hash-object -w /tmp/vo.log)
+          TREE=$(printf "100644 blob %s\tvo.log\n" "$BLOB" | git mktree)
+          COMMIT=$(git commit-tree "$TREE" -m "VO log run ${GITHUB_RUN_ID}")
+          git push -f origin "$COMMIT:refs/vo-logs/${GITHUB_RUN_ID}" && echo "log pushed to refs/vo-logs/${GITHUB_RUN_ID}"
+          exit 0
 
       - uses: actions/upload-artifact@v4
         with:
