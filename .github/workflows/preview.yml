@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   stills:
+    if: ${{ !contains(inputs.frames, 'mixdebug') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,3 +57,27 @@ jobs:
           name: stills
           path: out/review/*.png
           retention-days: 5
+
+  mixdebug:
+    if: ${{ contains(inputs.frames, 'mixdebug') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Mix with full log
+        run: |
+          set +e
+          rm -f debug.log
+          { echo "== ffmpeg =="; ffmpeg -version | head -2; echo "== audio =="; npm run audio; echo "audio exit: $?"; echo "== mix =="; npm run mix; echo "mix exit: $?"; echo "== cues =="; node -e "const c=require('./src/audio/cues.json');console.log(c.length,'cues');console.log(JSON.stringify(c.slice(0,3)))"; } > debug.log 2>&1
+          tail -40 debug.log
+          mkdir -p qc && cp debug.log qc/mix-debug.log
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f qc
+          git commit -m "qc: mix debug ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          git pull --rebase -q origin ${GITHUB_REF_NAME} || true
+          git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
