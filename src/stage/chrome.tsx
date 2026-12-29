@@ -89,6 +89,18 @@ const schedule = (words: string[], start: number, end: number): Timed[] => {
   });
 };
 
+/**
+ * Frame at which a given word is spoken, using exactly the same schedule the
+ * captions use. Callouts and recap tiles lock to this, so picture and subtitle
+ * can never drift apart.
+ */
+export const wordAt = (narration: NarrationKey, target: string, lead: number, voFrames: number): number => {
+  const timed = schedule(wordsOf(narration), lead, lead + voFrames);
+  const needle = target.toLowerCase();
+  const hit = timed.find((w) => w.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').startsWith(needle));
+  return hit ? hit.from : lead;
+};
+
 /** Groups words into caption lines of at most `maxChars` characters. */
 const lineLength = (line: Timed[]) => line.reduce((n, w) => n + w.text.length + 1, 0);
 
@@ -128,7 +140,7 @@ export const Captions: React.FC<{
   voFrames: number;
   bottom?: number;
   size?: number;
-}> = ({ narration, lead, voFrames, bottom = 262, size = 46 }) => {
+}> = ({ narration, lead, voFrames, bottom = 350, size = 44 }) => {
   const frame = useCurrentFrame();
   const words = wordsOf(narration);
   const timed = schedule(words, lead, lead + voFrames);
@@ -140,7 +152,17 @@ export const Captions: React.FC<{
   );
 
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom, height: size * 2.8, pointerEvents: 'none' }}>
+    <div
+      style={{
+        position: 'absolute',
+        // bottom safe zone: the lowest caption pixel never drops below 18% of frame height
+        left: '8%',
+        right: '8%',
+        bottom,
+        height: size * 2.8,
+        pointerEvents: 'none',
+      }}
+    >
       {lines.map((line, i) => {
         if (i !== activeIndex && !(activeIndex === -1 && i === lines.length - 1)) return null;
         const from = line[0].from;

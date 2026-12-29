@@ -1,224 +1,318 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
 import { Stage, Layer, camPath, drift } from '../stage/rig';
-import { Dust, Mist, Rain, Shaft } from '../stage/atmosphere';
-import { CloudBank, Leaf, Pines, Ridge } from '../stage/scenery';
-import { Waterfall } from '../stage/figures';
-import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
-import { clamp01, noise, smooth } from '../stage/motion';
+import { CaptionScrim, Captions, Vignette, wordAt } from '../stage/chrome';
+import { Badge } from '../stage/art/surface';
+import { CloudBank } from '../stage/art/nature';
+import { blob, curve, Pt, ribbon } from '../stage/art/ink';
+import { clamp01, seeded, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
 /**
- * Shot 07 — a rainy valley at the end of the day. The cycle happens at a
- * distance: cloud on the ridge, water leaving the rock, a river reaching the
- * sea, vapour lifting back into the light. The camera cranes up out of the mist.
+ * Shot 07 — the water cycle, one continuous cutaway: cracked earth, the river,
+ * the sea, vapour rising off it, the cloud deck, rain falling in three depths,
+ * and the aquifer taking the water back underground. Four callouts land on the
+ * exact frames the narration says their words.
  */
+
+const GROUND = 1500;
+
+const Callout: React.FC<{
+  x: number;
+  y: number;
+  n: number;
+  label: string;
+  at: number;
+  frame: number;
+  icon: 'sun' | 'cloud' | 'rain' | 'soil';
+  tint?: string;
+}> = ({ x, y, n, label, at, frame, icon, tint = '#FFE0B4' }) => {
+  const t = smooth(clamp01((frame - at) / 14));
+  if (t <= 0.001) return null;
+  return (
+    <g opacity={t} transform={`translate(${x} ${y}) translate(${(1 - t) * 14} 0)`}>
+      <circle cx={0} cy={0} r={23} fill="rgba(8,10,14,0.5)" stroke={tint} strokeWidth={1.3} opacity={0.95} />
+      <g stroke={tint} strokeWidth={1.7} fill="none" strokeLinecap="round">
+        {icon === 'sun' ? (
+          <>
+            <circle cx={0} cy={0} r={7} />
+            {[-1, 0, 1].map((i) => (
+              <path key={i} d={`M ${-13} ${i * 8 + 2} L ${-9} ${i * 5 + 1}`} />
+            ))}
+            <path d="M 9 -6 L 15 -11" />
+          </>
+        ) : null}
+        {icon === 'cloud' ? (
+          <path d={curve([[-12, 4], [-8, -6], [0, -7], [6, -4], [12, 2], [7, 7], [-7, 7]], true)} />
+        ) : null}
+        {icon === 'rain' ? (
+          <>
+            <path d="M -9 -6 L -12 4" />
+            <path d="M 0 -8 L -3 4" />
+            <path d="M 9 -6 L 6 4" />
+          </>
+        ) : null}
+        {icon === 'soil' ? (
+          <>
+            <path d="M -10 -6 L 0 -1 L 10 -8" />
+            <path d="M -10 2 L 0 7 L 10 0" opacity={0.7} />
+          </>
+        ) : null}
+      </g>
+      <text
+        x={38}
+        y={2}
+        fill={tint}
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+        fontSize={23}
+        fontWeight={700}
+        letterSpacing={1.2}
+        style={{ textShadow: '0 2px 10px rgba(0,0,0,0.85)' }}
+      >
+        {n}. {label}
+      </text>
+    </g>
+  );
+};
+
 export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
-  const base = camPath(frame, [
-    { at: 0, px: 0, py: 210, zoom: 1.07, rot: 0.18 },
-    { at: D * 0.46, px: 0, py: 20, zoom: 1.02, rot: 0 },
-    { at: D * 0.82, px: -12, py: -170, zoom: 0.99, rot: -0.2 },
-    { at: D, px: -18, py: -280, zoom: 0.97, rot: -0.32 },
-  ]);
-  const cam = drift(base, frame, 7.1, 3);
+  const cam = drift(
+    camPath(frame, [
+      { at: 0, px: 26, py: 40, zoom: 1.08, rot: 0.15 },
+      { at: D * 0.5, px: 0, py: 0, zoom: 1.02, rot: 0 },
+      { at: D, px: -26, py: -36, zoom: 0.98, rot: -0.2 },
+    ]),
+    frame,
+    4.6,
+    3,
+  );
 
-  const rainOn = smooth(clamp01((frame - D * 0.05) / (D * 0.24)));
-  const sunBreak = smooth(clamp01((frame - D * 0.44) / (D * 0.42)));
+  const t = frame / 60;
+  const rise = clamp01(frame / D);
+
+  const drops = useMemo(() => {
+    const rnd = seeded(17);
+    return Array.from({ length: 3 }, (_, depth) =>
+      Array.from({ length: 26 - depth * 6 }, () => ({
+        x: rnd() * 1220 - 70,
+        y: rnd() * 900,
+        len: 26 + depth * 34 + rnd() * 26,
+        speed: 7 + depth * 7 + rnd() * 5,
+        o: 0.22 + depth * 0.2 + rnd() * 0.14,
+        w: 1 + depth * 0.8,
+      })),
+    );
+  }, []);
+
+  const cracks = useMemo(() => {
+    const rnd = seeded(31);
+    const out: string[] = [];
+    for (let i = 0; i < 26; i += 1) {
+      const x = rnd() * 700;
+      const y = GROUND + 30 + rnd() * 300;
+      const spine: Pt[] = [[x, y]];
+      let cx = x;
+      let cy = y;
+      for (let k = 0; k < 4; k += 1) {
+        cx += (rnd() - 0.5) * 70;
+        cy += 18 + rnd() * 26;
+        spine.push([cx, cy]);
+      }
+      out.push(ribbon(spine, spine.map((_, k) => 2.4 - k * 0.4)));
+    }
+    return out;
+  }, []);
+
+  const aquifer = useMemo(() => {
+    const rnd = seeded(43);
+    return Array.from({ length: 9 }, (_, i) => ({
+      x: 120 + i * 110,
+      y: GROUND + 150 + rnd() * 120,
+      d: 20 + rnd() * 40,
+    }));
+  }, []);
+
+  const at = (w: string) => wordAt('y7', w, lead, vo);
 
   return (
-    <Stage cam={cam} background="#0A1218">
-      {/* ---- storm sky --------------------------------------------------- */}
-      <Layer p={0.14} dof={2.5} style={{ inset: -60 }}>
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, #111B25 0%, #1E2A35 22%, #3F4D57 42%, #6E7375 56%, #9C866D 68%, #3A3438 82%, #0C141A 100%)',
-          }}
-        />
-        <CloudBank y={260} seed={4} tint="#5E6A73" scale={1.8} opacity={0.95} speed={0.5} count={10} />
-        <CloudBank y={140} seed={9} tint="#7B858C" scale={1.3} opacity={0.5} speed={0.9} count={7} />
-        <div
-          style={{
-            position: 'absolute',
-            left: 560,
-            top: 150,
-            width: 480,
-            height: 480,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, #FFEFCC 0%, #FFC987 24%, rgba(255,180,110,0.16) 54%, transparent 74%)',
-            opacity: 0.14 + sunBreak * 0.62,
-            filter: 'blur(20px)',
-          }}
-        />
-        <Shaft x={430} y={190} width={420} height={1500} angle={13} strength={0.09 + sunBreak * 0.15} seed={2} color="#FFE0B0" />
-        <Rain count={140} seed={13} speed={1.05} intensity={rainOn} area={[0, 90, 1220, 1360]} tilt={8} />
-      </Layer>
-
-      {/* ---- ranges, deep and pale --------------------------------------- */}
-      <Layer p={0.28} dof={4}>
-        <Ridge seed={41} y={1010} amp={300} color="#3B4750" peaks={3} jagged={0.6} opacity={0.85} />
-        <Mist y={900} height={360} opacity={0.6} tint="#C4D0D6" />
-      </Layer>
-      <Layer p={0.5} dof={1.8}>
-        <Ridge seed={23} y={1090} amp={280} color="#243038" peaks={2} jagged={0.9} />
-        <Ridge seed={11} y={1160} amp={200} color="#1A242B" peaks={4} jagged={1.2} />
-        <Mist y={1060} height={300} opacity={0.5} tint="#BFCBD1" />
-        <Rain count={70} seed={27} speed={0.9} intensity={rainOn * 0.8} area={[0, 420, 1100, 760]} tilt={6} />
-      </Layer>
-
-      {/* ---- the valley: one continuous landform, water cut into it -------- */}
-      <Layer p={1}>
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
+    <Stage cam={cam} background="#0A1016">
+      {/* --- sky and cloud deck ----------------------------------------- */}
+      <Layer p={0.16} dof={2.4}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           <defs>
-            <linearGradient id="land7" x1="0.15" y1="0" x2="0.55" y2="1">
-              <stop offset="0%" stopColor="#2E3E3A" />
-              <stop offset="34%" stopColor="#1F2C29" />
-              <stop offset="72%" stopColor="#131E1C" />
-              <stop offset="100%" stopColor="#0A1211" />
+            <linearGradient id="sky7" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#101C2C" />
+              <stop offset="38%" stopColor="#2A3A50" />
+              <stop offset="66%" stopColor="#6A6472" />
+              <stop offset="86%" stopColor="#A98A78" />
+              <stop offset="100%" stopColor="#C79A74" />
             </linearGradient>
-            <linearGradient id="pool7" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2F6E78" />
-              <stop offset="55%" stopColor="#1B4E58" />
-              <stop offset="100%" stopColor="#0E333B" />
-            </linearGradient>
-            <linearGradient id="sea7" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#215860" />
-              <stop offset="38%" stopColor="#123842" />
-              <stop offset="100%" stopColor="#061A22" />
-            </linearGradient>
-            <clipPath id="land7clip">
-              <path d="M -80 1210 Q 120 1150 330 1172 Q 520 1192 690 1244 Q 812 1284 892 1364 Q 958 1432 1000 1502 L 1046 1712 L -80 1712 Z" />
-            </clipPath>
           </defs>
+          <rect width={1080} height={GROUND + 40} fill="url(#sky7)" />
+          <circle cx={250} cy={640} r={90} fill="#FFE1B0" opacity={0.4} filter="url(#bloomSoft)" />
+        </svg>
+      </Layer>
 
-          {/* the land, one mass */}
+      <Layer p={0.3} dof={1.6}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <CloudBank y={620} height={200} seed={4} lit="#C9D4E2" belly="#54627A" count={6} drift={Math.sin(t * 0.1) * 18} opacity={0.75} />
+          <CloudBank y={520} height={240} seed={9} lit="#DDE6F0" belly="#68758C" count={5} drift={Math.cos(t * 0.08) * 26} opacity={0.9} />
+        </svg>
+      </Layer>
+
+      {/* --- rain, three depths ----------------------------------------- */}
+      <Layer p={0.5} blend="screen">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          {drops.map((layer, di) =>
+            layer.map((d, i) => {
+              const fall = ((t * d.speed + d.y) % 1000) + 260;
+              const x = d.x + fall * 0.16;
+              return (
+                <path
+                  key={`${di}-${i}`}
+                  d={`M ${x} ${fall} L ${x - d.len * 0.16} ${fall + d.len}`}
+                  stroke="#CFE6F4"
+                  strokeWidth={d.w}
+                  strokeLinecap="round"
+                  opacity={d.o * (0.6 + 0.4 * rise)}
+                />
+              );
+            }),
+          )}
+        </svg>
+      </Layer>
+
+      {/* --- landscape --------------------------------------------------- */}
+      <Layer p={1} dof={0.4}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <defs>
+            <linearGradient id="soilG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#4A3A26" />
+              <stop offset="26%" stopColor="#3A2C1C" />
+              <stop offset="100%" stopColor="#191108" />
+            </linearGradient>
+            <linearGradient id="seaG" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#2E6E7E" />
+              <stop offset="100%" stopColor="#123A4A" />
+            </linearGradient>
+            <linearGradient id="greenG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#4A3A22" />
+              <stop offset="46%" stopColor="#3E5230" />
+              <stop offset="100%" stopColor="#26381E" />
+            </linearGradient>
+          </defs>
+          {/* far ridge */}
+          <path d={curve([[-60, GROUND - 150], [180, GROUND - 250], [420, GROUND - 170], [700, GROUND - 250], [1140, GROUND - 150], [1140, GROUND], [-60, GROUND]], true)} fill="#2A3A44" opacity={0.9} />
+          {/* sea in the middle distance */}
+          <path d={curve([[380, GROUND - 10], [700, GROUND - 34], [1140, GROUND - 14], [1140, GROUND + 6], [380, GROUND + 6]], true)} fill="url(#seaG)" />
+          {Array.from({ length: 7 }, (_, i) => (
+            <path
+              key={i}
+              d={curve([[400 + i * 6, GROUND - 14 + i * 2], [700, GROUND - 26 + i * 3], [1120, GROUND - 8 + i * 2]], false)}
+              stroke="#9FE0E8"
+              strokeWidth={1.6}
+              fill="none"
+              opacity={0.18}
+            />
+          ))}
+          {/* land */}
+          <path d={curve([[-60, GROUND - 20], [200, GROUND - 40], [380, GROUND - 18], [380, GROUND + 10], [-60, GROUND + 10]], true)} fill="url(#greenG)" />
+          <path d={curve([[-60, GROUND], [1140, GROUND], [1140, 1980], [-60, 1980]], true)} fill="url(#soilG)" />
+          {/* river cutting back to the sea */}
           <path
-            d="M -80 1210 Q 120 1150 330 1172 Q 520 1192 690 1244 Q 812 1284 892 1364 Q 958 1432 1000 1502 L 1046 1712 L -80 1712 Z"
-            fill="url(#land7)"
+            d={curve([[240, GROUND], [300, GROUND + 40], [420, GROUND + 20], [520, GROUND + 60], [620, GROUND + 30], [700, GROUND + 10], [700, GROUND - 10]], false)}
+            stroke="#2E6E7E"
+            strokeWidth={26}
+            fill="none"
+            opacity={0.9}
+            strokeLinecap="round"
           />
-          <g clipPath="url(#land7clip)">
-            {/* ground grain following the slope */}
-            {Array.from({ length: 14 }, (_, i) => (
+          <path
+            d={curve([[240, GROUND], [300, GROUND + 40], [420, GROUND + 20], [520, GROUND + 60], [620, GROUND + 30], [700, GROUND + 10]], false)}
+            stroke="#8FD8E0"
+            strokeWidth={3}
+            fill="none"
+            opacity={0.4}
+          />
+          {/* cracked earth */}
+          {cracks.map((c, i) => (
+            <path key={i} d={c} fill="#1A120A" opacity={0.6} />
+          ))}
+          {/* aquifer: strata and percolation */}
+          {[0, 1, 2, 3].map((i) => (
+            <path
+              key={i}
+              d={curve([[-60, GROUND + 120 + i * 78], [300, GROUND + 108 + i * 78], [700, GROUND + 132 + i * 78], [1140, GROUND + 116 + i * 78]], false)}
+              stroke={i === 1 ? '#7FB6C4' : '#2A1E12'}
+              strokeWidth={i === 1 ? 10 : 16}
+              fill="none"
+              opacity={i === 1 ? 0.4 : 0.7}
+            />
+          ))}
+          {aquifer.map((a, i) => {
+            const p = (frame / 90 + i * 0.4) % 1;
+            return (
+              <g key={i} opacity={0.5 * (1 - p)}>
+                <ellipse cx={a.x} cy={a.y + p * 60} rx={a.d} ry={a.d * 0.34} fill="none" stroke="#9FE0E8" strokeWidth={2} />
+              </g>
+            );
+          })}
+        </svg>
+      </Layer>
+
+      {/* --- vapour curls ------------------------------------------------ */}
+      <Layer p={1.1} dof={1.4}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          {Array.from({ length: 7 }, (_, i) => {
+            const rnd = seeded(i + 51);
+            const x0 = 420 + i * 90 + rnd() * 30;
+            const t0 = (frame / 120 + i * 0.15) % 1;
+            const y = GROUND - 40 - t0 * 520;
+            const amp = 26 + i * 4;
+            const spine: Pt[] = Array.from({ length: 6 }, (_, k) => [
+              x0 + Math.sin(t0 * 5 + k * 0.8 + i) * amp,
+              y - k * 34,
+            ] as Pt);
+            return (
               <path
                 key={i}
-                d={`M -60 ${1250 + i * 32} Q 300 ${1290 + i * 32} 700 ${1250 + i * 30} T 1060 ${1290 + i * 32}`}
-                stroke="#FFFFFF"
-                strokeOpacity={0.028}
-                strokeWidth={2 + (i % 3)}
-                fill="none"
-              />
-            ))}
-            {/* boulders: soft shading only, never holes */}
-            {[
-              { x: 210, y: 1330, r: 46 },
-              { x: 400, y: 1470, r: 58 },
-              { x: 120, y: 1560, r: 70 },
-              { x: 860, y: 1480, r: 40 },
-            ].map((b, i) => (
-              <g key={i}>
-                <ellipse cx={b.x} cy={b.y + b.r * 0.3} rx={b.r * 0.9} ry={b.r * 0.3} fill="#050B0A" opacity={0.32} />
-                <ellipse cx={b.x} cy={b.y} rx={b.r * 0.8} ry={b.r * 0.5} fill="#141F1D" opacity={0.8} />
-                <path
-                  d={`M ${b.x - b.r * 0.9} ${b.y + b.r * 0.1} Q ${b.x - b.r * 0.3} ${b.y - b.r * 0.72} ${b.x + b.r * 0.7} ${b.y - b.r * 0.34}`}
-                  stroke="#93AEA8"
-                  strokeOpacity={0.14}
-                  strokeWidth={2.2}
-                  fill="none"
-                />
-              </g>
-            ))}
-            {/* the river channel cut into the land */}
-            <path
-              d="M 690 1392 Q 730 1470 706 1560 Q 682 1650 640 1712 L 872 1712 Q 900 1600 906 1500 Q 912 1428 872 1388 Z"
-              fill="#12333B"
-            />
-            <path d="M 690 1392 Q 730 1470 706 1560 Q 682 1650 640 1712" stroke="#CFEDF2" strokeOpacity={0.18} strokeWidth={2.4} fill="none" />
-            <path d="M 872 1388 Q 912 1428 906 1500 Q 900 1600 872 1712" stroke="#0A1A1E" strokeOpacity={0.5} strokeWidth={4} fill="none" />
-          </g>
-
-          {/* the pool basin the cascade lands in */}
-          <ellipse cx={762} cy={1402} rx={110} ry={28} fill="#0B1A1C" opacity={0.9} />
-          <ellipse cx={762} cy={1398} rx={94} ry={20} fill="url(#pool7)" />
-          <ellipse cx={762} cy={1396} rx={94} ry={20} fill="#05171B" opacity={0.35} />
-          <ellipse cx={762} cy={1394} rx={94} ry={19} fill="none" stroke="#BFE4EA" strokeOpacity={0.14} strokeWidth={1.6} />
-          {Array.from({ length: 5 }, (_, i) => {
-            const p = (frame / 80 + i * 0.34) % 1;
-            return (
-              <ellipse
-                key={i}
-                cx={762}
-                cy={1396}
-                rx={16 + p * 84}
-                ry={4 + p * 16}
-                fill="none"
-                stroke="#DFF4F8"
-                strokeOpacity={(1 - p) * 0.15}
-                strokeWidth={1.8}
+                d={ribbon(spine, spine.map((_, k) => 16 - k * 2.4))}
+                fill="#DDEBF2"
+                opacity={0.16 * (1 - t0)}
+                filter="url(#soft)"
               />
             );
           })}
-
-          {/* the sea, in front of the land */}
-          <path d="M -80 1712 Q 300 1690 660 1706 Q 920 1718 1160 1700 L 1160 1920 L -80 1920 Z" fill="url(#sea7)" />
-          <path d="M -80 1712 Q 300 1690 660 1706 Q 920 1718 1160 1700" stroke="#CFECF2" strokeOpacity={0.24} strokeWidth={2.6} fill="none" />
-          {Array.from({ length: 12 }, (_, i) => (
-            <path
-              key={`se-${i}`}
-              d={`M ${-60 + i * 96 + Math.sin(frame / 60 + i) * 8} ${1736 + i * 20} Q ${80 + i * 96} ${1726 + i * 20} ${216 + i * 96} ${1738 + i * 20}`}
-              stroke="#BFE6EE"
-              strokeOpacity={0.06}
-              strokeWidth={2}
-              fill="none"
-            />
-          ))}
-          {/* foam at the waterline */}
-          <path d="M 560 1708 Q 660 1696 780 1706" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={4} fill="none" style={{ filter: 'blur(3px)' }} />
         </svg>
-
-        <Waterfall x={762} lipY={1262} floorY={1396} width={56} spray={0.85} tint="#DDEEF2" />
-        <Pines count={7} seed={3} y={1176} scale={0.62} color="#0A1412" spread={640} />
       </Layer>
 
-      {/* ---- mist over the valley floor ------------------------------------ */}
-      <Layer p={1.15} dof={4}>
-        <Mist y={1420} height={420} opacity={0.62} tint="#DCE6E8" seed={4} />
-      </Layer>
-
-      {/* ---- vapour lifting into the dark ---------------------------------- */}
-      <Layer p={1.25} dof={3}>
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }} opacity={0.45}>
-          {Array.from({ length: 18 }, (_, i) => {
-            const p = (frame / 300 + i * 0.16) % 1;
-            const x = 220 + i * 44 + Math.sin(frame / 90 + i) * 22;
-            const y = 1480 - p * 1100;
-            const o = Math.sin(p * Math.PI) * (0.09 + 0.08 * Math.abs(noise(i + frame / 70, i)));
-            return <ellipse key={i} cx={x} cy={y} rx={18 + (i % 4) * 8} ry={10 + (i % 3) * 5} fill="#E8F6F8" opacity={o} style={{ filter: 'blur(7px)' }} />;
+      {/* --- splash ripples on the ground -------------------------------- */}
+      <Layer p={1.12} blend="screen">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          {Array.from({ length: 14 }, (_, i) => {
+            const rnd = seeded(i + 71);
+            const p = (frame / 46 + rnd()) % 1;
+            const x = 60 + rnd() * 980;
+            const y = GROUND + 6 + rnd() * 40;
+            return <ellipse key={i} cx={x} cy={y} rx={6 + p * 34} ry={2 + p * 10} fill="none" stroke="#CFEAF2" strokeWidth={1.5} opacity={0.34 * (1 - p)} />;
           })}
         </svg>
       </Layer>
 
-      {/* ---- foreground: wet shore, ferns, stone --------------------------- */}
-      <Layer p={1.5} dof={7}>
-        <Leaf x={30} y={1560} size={160} rot={-34} tint="#0B1A16" droop={0.3} />
-        <Leaf x={1040} y={1500} size={180} rot={194} tint="#091612" droop={0.14} />
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-          <path d="M -60 1920 Q 140 1840 360 1880 L 380 1920 Z" fill="#06100E" />
-          <path d="M 1140 1920 Q 960 1850 760 1892 L 740 1920 Z" fill="#050D0B" />
-          <path d="M 150 1876 Q 240 1810 330 1830 Q 300 1868 210 1884 Z" fill="#0A1613" />
-          {Array.from({ length: 6 }, (_, i) => {
-            const y = 1600 + i * 30 + Math.sin(frame / 34 + i) * 4;
-            return <ellipse key={i} cx={104 + i * 11} cy={y} rx={5} ry={8} fill="#CFE8EE" opacity={0.35} />;
-          })}
+      {/* --- callouts ---------------------------------------------------- */}
+      <Layer p={1.02}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <Callout x={92} y={620} n={1} label="Penguapan" at={at('penguapan')} frame={frame} icon="sun" />
+          <Callout x={92} y={780} n={2} label="Kondensasi" at={at('kondensasi')} frame={frame} icon="cloud" />
+          <Callout x={92} y={980} n={3} label="Presipitasi" at={at('presipitasi')} frame={frame} icon="rain" tint="#CDE9F4" />
+          <Callout x={92} y={1250} n={4} label="Penyerapan" at={at('penyerapan')} frame={frame} icon="soil" tint="#BFE6D2" />
         </svg>
-        <Dust count={22} seed={81} width={1080} height={800} size={2.2} tint="#E8F2F4" speed={0.5} top={520} opacity={0.45} />
-        <Rain count={44} seed={55} speed={1.5} intensity={rainOn * 0.5} area={[0, 1200, 1100, 700]} tilt={4} />
       </Layer>
 
+      <Badge label="Siklus air" sub="EMPAT LANGKAH" side="right" top={250} at={D * 0.12} />
       <CaptionScrim />
-      <Vignette strength={0.62} />
+      <Vignette strength={0.4} />
       <Captions narration="y7" lead={lead} voFrames={vo} />
     </Stage>
   );

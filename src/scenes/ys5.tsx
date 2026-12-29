@@ -1,128 +1,179 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { Stage, camPath, drift } from '../stage/rig';
-import { Dust, Bubbles } from '../stage/atmosphere';
+import { Stage, Layer, Plane, camPath, drift } from '../stage/rig';
+import { Bubbles, Dust } from '../stage/atmosphere';
 import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
-import { Badge, Halation, Plate, Subject, rack } from '../stage/plate';
-import { clamp01, seeded, smooth } from '../stage/motion';
+import { Badge, Halation } from '../stage/art/surface';
+import { Fish, WaterColumn } from '../stage/art/nature';
+import { curve } from '../stage/art/ink';
+import { seeded, clamp01, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
 /**
- * Shot 05 — the strait. A painted cross-section of two water masses; the fish
- * are cut-out plates on constrained paths that turn away from the density front
- * instead of swimming through it. Their swim cycle alternates two painted poses.
+ * Shot 05 — the strait. Two water masses meet along a tilted, breathing front.
+ * The fish are spine-driven bodies steered by a soft boundary field: they turn
+ * off the front, never through it, and the front itself is a refraction band.
  */
-
-const SCHOOLS = [
-  { count: 8, seed: 3, cx: 268, cy: 1010, ax: 120, ay: 120, size: 36, side: -1 as const, speed: 0.5 },
-  { count: 6, seed: 8, cx: 812, cy: 1210, ax: 104, ay: 150, size: 32, side: 1 as const, speed: 0.42 },
-  { count: 5, seed: 14, cx: 330, cy: 700, ax: 150, ay: 90, size: 25, side: -1 as const, speed: 0.62 },
-];
-
 export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
-
+  const t = frame / 60;
   const cam = drift(
     camPath(frame, [
-      { at: 0, px: -20, py: 10, zoom: 1.06, rot: 0.12 },
-      { at: D * 0.5, px: 10, py: -6, zoom: 1.12, rot: 0 },
-      { at: D, px: 34, py: -22, zoom: 1.18, rot: -0.12 },
+      { at: 0, px: -30, py: 40, zoom: 1.14, rot: 0.2 },
+      { at: D * 0.5, px: 8, py: -10, zoom: 1.08, rot: 0 },
+      { at: D, px: 26, py: -46, zoom: 1.02, rot: -0.24 },
     ]),
     frame,
-    2.4,
+    3.4,
     3,
   );
 
-  const t = frame / 60;
-  const focus = rack(frame, 2.4, 0.3, D * 0.1, D * 0.36);
+  // the boundary leans as it descends and undulates at two scales
+  const boundary = (y: number) => 470 + (y - 200) * 0.13 + Math.sin(y * 0.004) * 26;
 
-  // the front is not vertical: it leans back as it descends
-  const front = (y: number) => 470 + (y - 300) * 0.11;
+  const schools = useMemo(
+    () => [
+      { seed: 3, cx: 236, cy: 800, ax: 108, ay: 96, len: 64, count: 7, side: -1, speed: 0.42 },
+      { seed: 8, cx: 244, cy: 1180, ax: 96, ay: 120, len: 78, count: 6, side: -1, speed: 0.36 },
+      { seed: 14, cx: 796, cy: 1020, ax: 92, ay: 110, len: 70, count: 6, side: 1, speed: 0.4 },
+      { seed: 21, cx: 828, cy: 1430, ax: 80, ay: 96, len: 58, count: 5, side: 1, speed: 0.48 },
+    ],
+    [],
+  );
+
+  const fish = useMemo(
+    () =>
+      schools.flatMap((s, si) => {
+        const rnd = seeded(s.seed);
+        return Array.from({ length: s.count }, (_, i) => ({
+          ...s,
+          si,
+          i,
+          ph: rnd() * Math.PI * 2,
+          amp: 0.55 + rnd() * 0.7,
+          off: (rnd() - 0.5) * 90,
+          bob: (rnd() - 0.5) * 60,
+          scale: 0.7 + rnd() * 0.6,
+          p: 0.9 + rnd() * 0.22,
+        }));
+      }),
+    [schools],
+  );
 
   return (
-    <Stage cam={cam} background="#04141A">
-      <Plate scene="y5" name="plate" p={0.96} dof={focus} drift={{ x: 0.1, y: -0.04, zoom: 0.00025 }} />
-
-      {/* suspended sediment, heaviest along the boundary */}
-      <Dust count={38} seed={22} width={1080} height={1500} size={1.7} tint="#BFE6EE" speed={0.18} top={200} opacity={0.34} />
-      <Bubbles count={14} seed={5} area={[80, 1300, 900, 520]} tint="#CFEFF6" />
-
-      {SCHOOLS.map((school, si) => {
-        const rnd = seeded(school.seed);
-        const fish = Array.from({ length: school.count }, (_, i) => ({
-          ph: rnd() * Math.PI * 2,
-          amp: 0.6 + rnd() * 0.7,
-          off: (rnd() - 0.5) * 120,
-          bob: rnd() * 40,
-          scale: 0.72 + rnd() * 0.55,
-          lag: rnd() * 2.4,
-        }));
-        return (
-          <React.Fragment key={si}>
-            {fish.map((f, i) => {
-              const phase = t * school.speed + f.ph;
-              const x = school.cx + Math.sin(phase) * school.ax * f.amp + f.off * 0.5;
-              const y = school.cy + Math.sin(phase * 0.7 + f.ph * 1.3) * school.ay * f.amp * 0.6 + f.bob;
-              // steering: they are held inside their own mass, and ease off the front
-              const limit = front(y) - 46 * school.side;
-              const held = school.side < 0 ? Math.min(x, limit) : Math.max(x, limit);
-              const squeeze = clamp01((Math.abs(held - limit) - 20) / 60);
-              const drift2 = school.side * (1 - squeeze) * 26;
-              const px = Math.min(1010, Math.max(70, held + drift2));
-              const dx = Math.cos(phase) * school.ax * f.amp;
-              const flip = dx + drift2 > 0 ? 1 : -1;
-              const stroke = Math.floor((phase * 2.4) % 2) === 0;
-              const wave = Math.sin(phase * 3.1 + f.lag) * 4.2;
-              const size = school.size * f.scale;
-              return (
-                <Subject
-                  key={i}
-                  scene="y5"
-                  name={stroke ? 'fish_a' : 'fish_b'}
-                  x={px}
-                  y={y}
-                  height={size}
-                  anchorX={0.5}
-                  anchorY={0.5}
-                  p={0.99 + i * 0.004}
-                  dof={0.5}
-                  rot={wave + (flip > 0 ? 0 : 180) + Math.sin(phase) * 3}
-                  flip={flip < 0}
-                  opacity={0.94}
-                  filter="drop-shadow(0 6px 14px rgba(0,12,16,0.55))"
-                />
-              );
-            })}
-          </React.Fragment>
-        );
-      })}
-
-      {/* the hero fish, nearer the lens and slightly ahead of the school */}
-      {(() => {
-        const phase = t * 0.55 + 1.2;
-        const x = 430 + Math.sin(phase) * 150;
-        const y = 1130 + Math.sin(phase * 0.7) * 60;
-        const flip = Math.cos(phase) > 0 ? 1 : -1;
-        return (
-          <Subject
-            scene="y5"
-            name={Math.floor((phase * 2.4) % 2) === 0 ? 'fish_a' : 'fish_b'}
-            x={x}
-            y={y}
-            height={92}
-            p={1.08}
-            dof={1.2}
-            rot={Math.sin(phase * 3.1) * 3}
-            flip={flip < 0}
-            filter="drop-shadow(0 10px 20px rgba(0,10,14,0.6))"
+    <Stage cam={cam} background="#03131A">
+      {/* --- water masses ------------------------------------------------ */}
+      <Layer p={0.94} dof={0.6}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <WaterColumn
+            frame={frame}
+            boundary={boundary}
+            atlantic={['#0D5C63', '#1E8F94', '#5FC4C0']}
+            mediterranean={['#061A3A', '#0B2C5E', '#1E5A96']}
           />
-        );
-      })()}
+          {/* surface, seen from below */}
+          <path d={curve([[-40, 60], [300, 30], [700, 74], [1120, 40]], false)} stroke="#CFEFF7" strokeWidth={9} fill="none" opacity={0.3} filter="url(#paintFine)" />
+          <path d={curve([[-40, 96], [400, 60], [760, 110], [1120, 76]], false)} stroke="#A8E4EE" strokeWidth={16} fill="none" opacity={0.14} filter="url(#soft)" />
+          {/* rock ledge, bottom-left */}
+          <path
+            d={curve([[-60, 1920], [-40, 1560], [80, 1500], [220, 1520], [300, 1600], [340, 1920]], true)}
+            fill="#0A1519"
+          />
+          <path
+            d={curve([[-60, 1920], [-40, 1560], [80, 1500], [220, 1520], [300, 1600], [340, 1920]], true)}
+            fill="none"
+            stroke="#1E3A3A"
+            strokeWidth={3}
+            opacity={0.6}
+          />
+        </svg>
+      </Layer>
 
-      <Badge label="1873 · Challenger" sub="EKSPEDISI PENGUKURAN LAUT" side="right" top={232} at={D * 0.62} />
-      <Halation amount={0.12} tint="#9FD8E4" blur={40} />
+      {/* --- fish, steered off the front --------------------------------- */}
+      {[0.98, 1.06].map((layerP, li) => (
+        <Layer key={li} p={layerP} dof={li === 0 ? 1.6 : 0.4}>
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+            {fish
+              .filter((f) => (li === 0 ? f.p < 1.02 : f.p >= 1.02))
+              .map((f) => {
+                const phase = t * f.speed + f.ph;
+                const rawX = f.cx + Math.sin(phase) * f.ax * f.amp + f.off;
+                const y = f.cy + Math.sin(phase * 0.68 + f.ph * 1.3) * f.ay * f.amp * 0.55 + f.bob;
+                // soft repulsion keeps every body on its own side of the front
+                const gap = 52;
+                const limit = boundary(y) - gap * f.side;
+                const pushed = f.side < 0 ? Math.min(rawX, limit) : Math.max(rawX, limit);
+                const squeeze = clamp01((Math.abs(rawX - limit) - 10) / 70);
+                const x = Math.min(1030, Math.max(50, pushed - f.side * (1 - squeeze) * 18));
+                const vx = Math.cos(phase) * f.ax * f.amp + (rawX - pushed);
+                const flip = vx < 0;
+                return (
+                  <Fish
+                    key={`${f.si}-${f.i}`}
+                    x={x}
+                    y={y}
+                    len={f.len * f.scale}
+                    phase={phase * 2.6}
+                    flip={f.side > 0 ? !flip : flip}
+                    body={f.side > 0 ? ['#7E93A6', '#B9CBD6'] : ['#9FB6A6', '#D6E6D2']}
+                    fin={f.side > 0 ? '#93A9BC' : '#B2C8B8'}
+                    opacity={0.9}
+                    detail={f.scale > 0.86 ? 1 : 0.5}
+                  />
+                );
+              })}
+          </svg>
+        </Layer>
+      ))}
+
+      {/* --- suspended matter and bubbles -------------------------------- */}
+      <Layer p={1.2} dof={2}>
+        <Bubbles count={18} seed={11} area={[70, 1500, 940, 380]} tint="#D6F2F8" />
+        <Dust count={30} seed={23} width={1080} height={1700} size={1.8} tint="#CFEFF6" speed={0.16} top={80} opacity={0.3} />
+      </Layer>
+
+      {/* --- archival ship card ----------------------------------------- */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 72,
+          top: 232,
+          padding: '18px 22px',
+          border: '1px solid rgba(236,214,176,0.45)',
+          background: 'rgba(10,14,18,0.34)',
+          opacity: smooth(clamp01((frame - D * 0.5) / 22)),
+          transform: `translateY(${(1 - smooth(clamp01((frame - D * 0.5) / 22))) * 10}px)`,
+        }}
+      >
+        <svg width={168} height={76} viewBox="0 0 168 76" style={{ display: 'block', marginBottom: 10 }}>
+          <g stroke="#E8D6B4" strokeWidth={1.2} fill="none" opacity={0.9}>
+            <path d={curve([[6, 54], [40, 52], [120, 52], [160, 54], [150, 62], [20, 62]], true)} />
+            <path d={curve([[52, 52], [56, 30], [110, 28], [116, 52]], false)} />
+            <path d="M 84 28 L 84 8" />
+            <path d={curve([[84, 10], [110, 16], [84, 22]], false)} />
+            <path d="M 20 66 L 160 66" strokeDasharray="4 6" opacity={0.6} />
+          </g>
+        </svg>
+        <div
+          style={{
+            fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+            fontSize: 16,
+            letterSpacing: 4.4,
+            color: 'rgba(244,226,196,0.92)',
+            textTransform: 'uppercase',
+          }}
+        >
+          1873 · Challenger
+        </div>
+        <div style={{ marginTop: 6, fontSize: 12.5, letterSpacing: 2.6, color: 'rgba(238,220,190,0.6)' }}>
+          EKSPEDISI PENGUKURAN LAUT
+        </div>
+      </div>
+
+      <Badge label="Selat Gibraltar" sub="DUA LAUT, SATU AMBANG" side="right" top={250} at={D * 0.2} />
+      <Halation x={520} y={420} r={760} color="#9FE0E8" strength={0.12} />
       <CaptionScrim />
-      <Vignette strength={0.34} />
+      <Vignette strength={0.38} />
       <Captions narration="y5" lead={lead} voFrames={vo} />
     </Stage>
   );

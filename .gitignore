@@ -2,5 +2,6 @@ node_modules
 out
 .vercel
 
-# generated plate sources stay out of git; the render-ready webp set is committed
-assets/plates/**/*.png
+# the film is drawn entirely in code: no generated raster plates are kept
+assets/plates/
+*.plate.webp

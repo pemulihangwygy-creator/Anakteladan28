@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { Soundtrack } from '../audio/soundtrack';
 import { FPS, SceneId, scenes, TOTAL_FRAMES } from '../score';
 import { FilmGrain, Watermark } from '../stage/chrome';
+import { ArtDefs } from '../stage/art/surface';
 import { smooth } from '../stage/motion';
 import { Y1 } from './ys1';
 import { Y2 } from './ys2';
@@ -86,6 +87,7 @@ const ShotSlot: React.FC<{ id: SceneId; index: number }> = ({ id, index }) => {
 
 export const Main: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#04050A' }}>
+    <ArtDefs />
     {scenes.map((s) => (
       <ShotSlot key={s.id} id={s.id} index={s.index} />
     ))}
