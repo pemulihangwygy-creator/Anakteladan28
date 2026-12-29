@@ -118,6 +118,27 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
             opacity: 0.85,
           }}
         />
+        {/* two masses: heavier, greener water on the left, paler on the right */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: boundary + 30,
+            height: 1920,
+            background: 'linear-gradient(90deg, rgba(4,32,30,0.55) 0%, rgba(6,40,38,0.28) 62%, rgba(6,40,38,0) 100%)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: boundary - 20,
+            top: 0,
+            width: 1080 - boundary + 20,
+            height: 1920,
+            background: 'linear-gradient(90deg, rgba(150,205,215,0.05) 0%, rgba(160,215,225,0.16) 100%)',
+          }}
+        />
         <Halocline x={boundary} top={60} height={1700} strength={1.15} />
         <FishSchool count={9} seed={4} y={560} x={250} size={11} direction={1} speed={0.35} tint="#0A2A30" />
         <FishSchool count={7} seed={8} y={1260} x={900} size={10} direction={-1} speed={0.3} tint="#14454C" />
@@ -139,11 +160,13 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
         {/* a bigger individual at the front, rim-lit */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           <g transform={`translate(${schoolX + 74} ${schoolY - 34}) scale(${2.1 * (1 - recede * 0.18)}) rotate(${-4 + cross * 5})`} opacity={0.9}>
-            <path d="M -34 4 Q -6 -16 26 2 Q 4 20 -34 4 Z" fill="#06222A" />
-            <path d="M 26 2 L 44 -8 L 38 4 L 44 12 Z" fill="#08262C" />
-            <path d="M -30 2 L -46 -8 L -40 4 L -46 12 Z" fill="#08262C" />
-            <path d="M -26 -2 Q -2 -12 22 0" stroke="#BFE6EE" strokeOpacity={0.3} strokeWidth={1.4} fill="none" />
-            <circle cx={16} cy={0} r={2} fill="#EAF9FF" opacity={0.55} />
+            <path d="M 30 0 Q 16 -15 -4 -16 Q -24 -16 -32 -5 Q -36 3 -30 8 Q -18 17 -2 15 Q 18 13 30 0 Z" fill="#06222A" />
+            <path d="M 30 0 Q 16 -15 -4 -16 Q -24 -16 -32 -5" stroke="#CFEAF2" strokeOpacity={0.42} strokeWidth={2} fill="none" />
+            <path d="M -30 2 L -52 -12 Q -43 1 -52 15 Z" fill="#08262C" />
+            <path d="M -2 -15 Q 4 -29 18 -16 Z" fill="#08262C" opacity={0.95} />
+            <path d="M 6 6 Q 12 18 -1 15 Q 3 10 6 6 Z" fill="#08262C" opacity={0.9} />
+            <path d="M 8 -10 Q 16 -8 24 -9" stroke="#BFE6EE" strokeOpacity={0.22} strokeWidth={1.4} fill="none" />
+            <circle cx={19} cy={-4} r={2.4} fill="#EAF9FF" opacity={0.7} />
           </g>
         </svg>
         {/* suspended silt catching the light */}

@@ -431,6 +431,18 @@ export const Halocline: React.FC<{ x: number; top: number; height: number; tint?
   const t = frame / 60;
   return (
     <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }}>
+      <defs>
+        <linearGradient id="halo-fade" x1="0" y1={top} x2="0" y2={top + height} gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#000" />
+          <stop offset="16%" stopColor="#fff" />
+          <stop offset="84%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#000" />
+        </linearGradient>
+        <mask id="halo-mask">
+          <rect x={0} y={top} width={1080} height={height} fill="url(#halo-fade)" />
+        </mask>
+      </defs>
+      <g mask="url(#halo-mask)">
       {range(9).map((i) => {
         const k = i / 9;
         const wob = Math.sin(t * 0.55 + i * 0.9) * 16;
@@ -453,6 +465,7 @@ export const Halocline: React.FC<{ x: number; top: number; height: number; tint?
           />
         );
       })}
+      </g>
     </svg>
   );
 };
@@ -487,10 +500,21 @@ export const FishSchool: React.FC<{
         const flip = direction * Math.cos(turn + f.lag) >= 0 ? 1 : -1;
         const s = size * f.s * 0.08;
         return (
-          <g key={i} transform={`translate(${px} ${py}) scale(${flip * s} ${s})`} opacity={0.82}>
-            <path d="M -26 0 Q -6 -13 18 0 Q -6 13 -26 0 Z" fill={tint} />
-            <path d="M -26 0 L -40 -9 L -34 0 L -40 9 Z" fill={tint} opacity={0.9} />
-            <circle cx={10} cy={-1.5} r={1.8} fill="#EAF6FA" opacity={0.5} />
+          <g key={i} transform={`translate(${px} ${py}) scale(${flip * s} ${s})`} opacity={0.86}>
+            {/* body: fuller belly, tapered snout, gentle spine curve */}
+            <path
+              d="M 24 -1 Q 12 -12 -4 -13 Q -20 -13 -26 -4 Q -28 2 -24 6 Q -14 13 -2 12 Q 14 11 24 -1 Z"
+              fill={tint}
+            />
+            {/* lit crown edge so the silhouette is not a blob */}
+            <path d="M 24 -1 Q 12 -12 -4 -13 Q -20 -13 -26 -4" stroke="#CFEAF2" strokeOpacity={0.22} strokeWidth={1.6} fill="none" />
+            {/* forked tail */}
+            <path d="M -25 1 L -42 -11 Q -35 1 -42 13 Z" fill={tint} opacity={0.94} />
+            {/* dorsal + pectoral fins */}
+            <path d="M -2 -12 Q 2 -22 12 -13 Z" fill={tint} opacity={0.9} />
+            <path d="M 6 4 Q 10 13 0 11 Q 2 7 6 4 Z" fill={tint} opacity={0.85} />
+            <circle cx={16} cy={-3} r={1.9} fill="#EAF6FA" opacity={0.62} />
+            <path d="M 8 -8 Q 14 -6 20 -7" stroke="#EAF6FA" strokeOpacity={0.16} strokeWidth={1.2} fill="none" />
           </g>
         );
       })}
