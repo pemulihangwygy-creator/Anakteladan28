@@ -123,7 +123,7 @@ export const Y7: React.FC = () => {
       </div>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Fakta 06 · Air" right="7 / 9" delay={22} />
+      <FooterMark left="Fakta 06 · Air" delay={22} />
     </AbsoluteFill>
   );
 };

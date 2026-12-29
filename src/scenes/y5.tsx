@@ -71,7 +71,7 @@ export const Y5: React.FC = () => {
       </div>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Fakta 04 · Dua laut" right="5 / 9" delay={22} />
+      <FooterMark left="Fakta 04 · Dua laut" delay={22} />
     </AbsoluteFill>
   );
 };

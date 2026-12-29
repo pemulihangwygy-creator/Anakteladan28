@@ -57,7 +57,7 @@ export const Y4: React.FC = () => {
 
       </AbsoluteFill>
 
-      <div style={{ position: 'absolute', top: 1300, left: M.side, opacity: stats }}>
+      <div style={{ position: 'absolute', top: 1308, left: M.side, opacity: stats }}>
         <StatStrip
           width={904}
           delay={0}
@@ -81,7 +81,7 @@ export const Y4: React.FC = () => {
       </div>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Fakta 03 · Gunung" right="4 / 9" delay={22} />
+      <FooterMark left="Fakta 03 · Gunung" delay={22} />
     </AbsoluteFill>
   );
 };

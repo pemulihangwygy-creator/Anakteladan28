@@ -104,7 +104,7 @@ export const Y2: React.FC = () => {
       </div>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Fakta 01 · Sidik jari" right="2 / 9" delay={22} />
+      <FooterMark left="Fakta 01 · Sidik jari" delay={22} />
     </AbsoluteFill>
   );
 };

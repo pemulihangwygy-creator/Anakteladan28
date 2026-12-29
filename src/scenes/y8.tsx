@@ -136,7 +136,7 @@ export const Y8: React.FC = () => {
       </AbsoluteFill>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Rangkuman · 6 fakta" right="8 / 9" delay={22} />
+      <FooterMark left="Rangkuman · 6 fakta" delay={22} />
     </AbsoluteFill>
   );
 };

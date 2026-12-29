@@ -99,7 +99,7 @@ export const Y6: React.FC = () => {
       </div>
 
       <Watermark tone="ink" opacity={0.6} />
-      <FooterMark left="Fakta 05 · Langit" right="6 / 9" tone="ink" delay={22} />
+      <FooterMark left="Fakta 05 · Langit" tone="ink" delay={22} />
     </AbsoluteFill>
   );
 };

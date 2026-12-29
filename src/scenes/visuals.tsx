@@ -801,7 +801,7 @@ export const MountainPlate: React.FC<{
       viewBox="0 60 980 780"
       width={width}
       height={width * (780 / 980)}
-      style={{ overflow: 'visible', display: 'block' }}
+      style={{ display: 'block' }}
     >
       <defs>
         <linearGradient id="mp-mantle" x1="0" y1="0" x2="0" y2="1">
@@ -887,9 +887,6 @@ export const MountainPlate: React.FC<{
         <text x={196} y={782} fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
           MANTEL
         </text>
-        <text x={940} y={crustY - 16} textAnchor="end" fontFamily={SANS} fontSize={19} fontWeight={700} letterSpacing={2.4} fill={mute}>
-          KERAK BENUA
-        </text>
       </g>
     </svg>
   );
@@ -914,7 +911,7 @@ export const TwoSeasPlate: React.FC<{ tone?: Tone; delay?: number; width?: numbe
       viewBox="0 0 1040 640"
       width={width}
       height={width * (640 / 1040)}
-      style={{ overflow: 'visible', display: 'block' }}
+      style={{ display: 'block' }}
     >
       <defs>
         <linearGradient id="ts-left" x1="0" y1="0" x2="0" y2="1">
@@ -1202,10 +1199,10 @@ export const WaterCyclePlate: React.FC<{ tone?: Tone; delay?: number; width?: nu
 
   return (
     <svg
-      viewBox="0 130 1080 830"
+      viewBox="0 140 1080 780"
       width={width}
-      height={width * (830 / 1080)}
-      style={{ overflow: 'visible', display: 'block' }}
+      height={width * (780 / 1080)}
+      style={{ display: 'block' }}
     >
       <defs>
         <linearGradient id="wc-sea" x1="0" y1="0" x2="0" y2="1">

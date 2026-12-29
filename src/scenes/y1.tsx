@@ -194,33 +194,15 @@ export const Y1: React.FC = () => {
           <FingerprintDial size={520} ridges={20} delay={4} />
         </div>
 
-        <div style={{ position: 'absolute', top: 1470, left: M.side, right: M.side, display: 'flex', gap: 16 }}>
-          {['Sidik jari', 'Besi', 'Gunung', 'Dua laut', 'Langit', 'Air'].map((t, i) => (
-            <div
-              key={t}
-              style={{
-                flex: 1,
-                borderTop: `2.4px solid ${C.gold}`,
-                paddingTop: 10,
-                fontFamily: SANS,
-                fontSize: 18,
-                fontWeight: 700,
-                letterSpacing: 0.4,
-                color: C.inkSoft,
-                opacity: interpolate(frame, [D * 0.85 + i * 4, D * 0.85 + 10 + i * 4], [0, 1], {
-                  extrapolateLeft: 'clamp',
-                  extrapolateRight: 'clamp',
-                }),
-              }}
-            >
-              0{i + 1}
-            </div>
-          ))}
+        <div style={{ position: 'absolute', top: 1520, left: M.side, right: M.side }}>
+          <div style={{ fontFamily: SANS, fontSize: 21, fontWeight: 700, letterSpacing: 3.4, textTransform: 'uppercase', color: C.inkMute, textAlign: 'center' }}>
+            Sidik jari · besi · gunung · laut · langit · air
+          </div>
         </div>
       </AbsoluteFill>
 
       <Watermark tone="light" opacity={0.55} />
-      <FooterMark left="Anakteladan28" right="Bagian 1 dari 9" delay={18} />
+      <FooterMark left="Anakteladan28" delay={18} />
     </AbsoluteFill>
   );
 };
