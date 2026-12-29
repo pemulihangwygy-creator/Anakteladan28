@@ -482,20 +482,23 @@ export const Audience: React.FC<{
   rows: { y: number; scale: number; count: number; seed: number; haze: number }[];
   warm?: string;
   tint?: string;
-}> = ({ rows, warm = '#FFB877', tint = '#0C0A08' }) => (
+  /** collapse every garment to the tint, for the row we are standing behind */
+  silhouette?: boolean;
+}> = ({ rows, warm = '#FFB877', tint = '#0C0A08', silhouette = false }) => (
   <g>
     {rows.map((row, ri) => {
       const rnd = seeded(row.seed);
       const seats = Array.from({ length: row.count }, (_, i) => {
         const kind = rnd();
         return {
-          x: 20 + i * (1060 / row.count) + (rnd() - 0.5) * 34 * row.scale,
-          sc: row.scale * (0.88 + rnd() * 0.26),
-          lean: (rnd() - 0.5) * 0.26,
-          white: kind > 0.46,
-          dark: kind > 0.8,
-          armUp: rnd() > 0.9,
-          hairTone: ['#141316', '#20191A', '#0F0E11', '#2A2422'][Math.floor(rnd() * 4)],
+          x: 10 + i * (1060 / row.count) + (rnd() - 0.5) * 30 * row.scale,
+          sc: row.scale * (0.9 + rnd() * 0.22),
+          lean: (rnd() - 0.5) * 0.24,
+          thobe: kind > 0.54,
+          dark: kind < 0.22,
+          armUp: rnd() > 0.93,
+          ghutra: rnd() > 0.7,
+          hair: ['#131215', '#1D1717', '#0E0D10', '#241F1B'][Math.floor(rnd() * 4)],
         };
       });
       return (
@@ -503,85 +506,216 @@ export const Audience: React.FC<{
           {seats.map((s, i) => {
             const sc = s.sc;
             const y = row.y;
-            const tilt = s.lean * 18;
-            const body = curve(
+            const tilt = s.lean * 15;
+            const cx = s.x;
+            const shY = y + 16 * sc;
+            const hemY = y + 112 * sc;
+            const top = 26 * sc;
+            const hem = 33 * sc;
+            const robe = silhouette ? shade(tint, 0.07) : s.thobe ? '#6B6454' : s.dark ? '#12151A' : '#1C2127';
+            const deep = silhouette ? shade(tint, 0.01) : s.thobe ? '#453F33' : s.dark ? '#080A0D' : '#0F1115';
+            const collar = silhouette ? shade(tint, 0.03) : s.thobe ? '#8B8271' : '#2B3038';
+            const flesh = silhouette ? shade(tint, 0.06) : s.thobe ? '#6C5340' : '#584437';
+            const rimA = silhouette ? 0.1 : 0.4 * (1 - row.haze);
+            const headX = cx + tilt * 0.6;
+            const headY = shY - 17 * sc;
+            const torso = curve(
               [
-                [s.x - 32 * sc, y + 108 * sc],
-                [s.x - 36 * sc, y + 54 * sc],
-                [s.x - 22 * sc, y + 12 * sc],
-                [s.x - 10 * sc, y + 2 * sc],
-                [s.x + 11 * sc, y + 2 * sc],
-                [s.x + 24 * sc, y + 14 * sc],
-                [s.x + 36 * sc, y + 56 * sc],
-                [s.x + 32 * sc, y + 108 * sc],
+                [cx - top, shY + 9 * sc],
+                [cx - top - 4 * sc, shY + 36 * sc],
+                [cx - hem, hemY - 26 * sc],
+                [cx - hem - 2 * sc, hemY],
+                [cx + hem + 2 * sc, hemY],
+                [cx + hem, hemY - 26 * sc],
+                [cx + top + 4 * sc, shY + 36 * sc],
+                [cx + top, shY + 9 * sc],
+                [cx + top * 0.6, shY - 1 * sc],
+                [cx, shY + 3 * sc],
+                [cx - top * 0.6, shY - 1 * sc],
               ],
               true,
             );
-            const headX = s.x + tilt * 0.5;
-            const headY = y - 12 * sc;
-            const robe = s.white ? '#CFC8B8' : s.dark ? '#171A21' : '#20262F';
             return (
-              <g key={i} transform={`rotate(${tilt * 0.4} ${s.x} ${y + 60 * sc})`}>
-                {/* seat back */}
+              <g key={i} transform={`rotate(${tilt * 0.35} ${cx} ${hemY - 20 * sc})`}>
+                {/* the seat back we see over */}
                 <path
                   d={curve(
                     [
-                      [s.x - 40 * sc, y + 116 * sc],
-                      [s.x - 42 * sc, y + 34 * sc],
-                      [s.x, y + 20 * sc],
-                      [s.x + 42 * sc, y + 34 * sc],
-                      [s.x + 40 * sc, y + 116 * sc],
+                      [cx - 42 * sc, hemY - 4 * sc],
+                      [cx - 44 * sc, shY + 40 * sc],
+                      [cx - 30 * sc, shY + 26 * sc],
+                      [cx, shY + 20 * sc],
+                      [cx + 30 * sc, shY + 26 * sc],
+                      [cx + 44 * sc, shY + 40 * sc],
+                      [cx + 42 * sc, hemY - 4 * sc],
                     ],
                     true,
                   )}
-                  fill={shade(tint, 0.1)}
+                  fill={shade(tint, 0.07)}
                 />
-                <path d={body} fill={robe} />
-                {/* shoulder rim from the windows */}
                 <path
                   d={curve(
                     [
-                      [s.x + 12 * sc, y + 6 * sc],
-                      [s.x + 26 * sc, y + 16 * sc],
-                      [s.x + 37 * sc, y + 58 * sc],
-                      [s.x + 33 * sc, y + 106 * sc],
+                      [cx - 30 * sc, shY + 26 * sc],
+                      [cx, shY + 20 * sc],
+                      [cx + 30 * sc, shY + 26 * sc],
                     ],
                     false,
                   )}
                   stroke={warm}
-                  strokeWidth={2.2 * sc}
+                  strokeWidth={1.6 * sc}
                   fill="none"
-                  opacity={0.35 * (1 - row.haze)}
+                  opacity={0.22 * (1 - row.haze)}
                 />
-                {/* neck */}
-                <path d={curve([[headX - 6 * sc, headY + 14 * sc], [headX + 6 * sc, headY + 14 * sc], [headX + 7 * sc, headY + 24 * sc], [headX - 7 * sc, headY + 24 * sc]], true)} fill={s.white ? '#B9B2A2' : '#6A5040'} />
-                {/* head */}
-                <path d={blob(headX, headY, 14 * sc, 17 * sc, i + ri * 13, 0.07, 12)} fill={s.white ? '#8A6A50' : '#7A5A44'} />
-                {/* headwear / hair */}
+                {/* shoulders and body */}
+                <path d={torso} fill={robe} />
                 <path
                   d={curve(
                     [
-                      [headX - 15 * sc, headY + 1 * sc],
-                      [headX - 13 * sc, headY - 15 * sc],
-                      [headX + 2 * sc, headY - 20 * sc],
-                      [headX + 14 * sc, headY - 9 * sc],
-                      [headX + 15 * sc, headY + 2 * sc],
-                      [headX + 4 * sc, headY - 6 * sc],
-                      [headX - 6 * sc, headY - 7 * sc],
+                      [cx + top * 0.15, shY + 4 * sc],
+                      [cx + top + 2 * sc, shY + 14 * sc],
+                      [cx + hem + 1 * sc, hemY - 22 * sc],
+                      [cx + hem + 2 * sc, hemY],
+                      [cx + hem * 0.3, hemY],
+                      [cx + top * 0.2, shY + 30 * sc],
                     ],
                     true,
                   )}
-                  fill={s.white ? '#EDE6D8' : s.hairTone}
+                  fill={deep}
+                  opacity={0.55}
+                />
+                {/* arms: one tucked, one resting on the arm of the seat */}
+                <path
+                  d={ribbon(
+                    [
+                      [cx - top * 0.9, shY + 12 * sc],
+                      [cx - hem * 1.0, shY + 44 * sc],
+                      [cx - hem * 0.86, hemY - 22 * sc],
+                    ],
+                    [9 * sc, 7.6 * sc, 6 * sc],
+                  )}
+                  fill={deep}
+                  opacity={0.9}
+                />
+                <path
+                  d={ribbon(
+                    [
+                      [cx + top * 0.92, shY + 12 * sc],
+                      [cx + hem * 1.02, shY + 46 * sc],
+                      [cx + hem * 0.82, hemY - 24 * sc],
+                    ],
+                    [9 * sc, 7.4 * sc, 5.8 * sc],
+                  )}
+                  fill={deep}
+                  opacity={0.9}
+                />
+                {/* collar */}
+                <path
+                  d={curve(
+                    [
+                      [cx - 9 * sc, shY + 3 * sc],
+                      [cx - 2 * sc, shY + 15 * sc],
+                      [cx + 2 * sc, shY + 15 * sc],
+                      [cx + 9 * sc, shY + 3 * sc],
+                      [cx + 1 * sc, shY + 8 * sc],
+                      [cx - 1 * sc, shY + 8 * sc],
+                    ],
+                    true,
+                  )}
+                  fill={collar}
+                  opacity={silhouette ? 0.4 : 0.92}
+                />
+                {/* neck */}
+                <path
+                  d={curve(
+                    [
+                      [headX - 6 * sc, headY + 10 * sc],
+                      [headX + 6 * sc, headY + 10 * sc],
+                      [headX + 7 * sc, headY + 24 * sc],
+                      [headX - 7 * sc, headY + 24 * sc],
+                    ],
+                    true,
+                  )}
+                  fill={shade(flesh, -0.3)}
+                />
+                {/* head */}
+                <path d={blob(headX, headY, 13 * sc, 15.5 * sc, i + ri * 13, 0.06, 12)} fill={flesh} />
+                {s.ghutra ? (
+                  <path
+                    d={curve(
+                      [
+                        [headX - 19 * sc, headY + 26 * sc],
+                        [headX - 17 * sc, headY - 10 * sc],
+                        [headX - 4 * sc, headY - 21 * sc],
+                        [headX + 13 * sc, headY - 12 * sc],
+                        [headX + 18 * sc, headY + 12 * sc],
+                        [headX + 14 * sc, headY + 30 * sc],
+                        [headX + 6 * sc, headY + 12 * sc],
+                        [headX - 6 * sc, headY + 6 * sc],
+                        [headX - 12 * sc, headY + 12 * sc],
+                      ],
+                      true,
+                    )}
+                    fill={silhouette ? shade(tint, 0.05) : '#8E8878'}
+                    opacity={silhouette ? 0.7 : 0.85}
+                  />
+                ) : (
+                  <path
+                    d={curve(
+                      [
+                        [headX - 14 * sc, headY + 2 * sc],
+                        [headX - 14 * sc, headY - 13 * sc],
+                        [headX - 2 * sc, headY - 20 * sc],
+                        [headX + 12 * sc, headY - 14 * sc],
+                        [headX + 15 * sc, headY - 1 * sc],
+                        [headX + 8 * sc, headY - 8 * sc],
+                        [headX - 3 * sc, headY - 9 * sc],
+                        [headX - 10 * sc, headY - 5 * sc],
+                      ],
+                      true,
+                    )}
+                    fill={s.hair}
+                  />
+                )}
+                {/* window side rim */}
+                <path
+                  d={curve(
+                    [
+                      [headX + 9 * sc, headY - 12 * sc],
+                      [headX + 17 * sc, headY + 2 * sc],
+                      [headX + 12 * sc, headY + 15 * sc],
+                    ],
+                    false,
+                  )}
+                  stroke={warm}
+                  strokeWidth={1.7 * sc}
+                  fill="none"
+                  opacity={rimA * 0.8}
+                />
+                <path
+                  d={curve(
+                    [
+                      [cx + top * 0.92, shY + 10 * sc],
+                      [cx + top + 4 * sc, shY + 34 * sc],
+                      [cx + hem, hemY - 26 * sc],
+                      [cx + hem, hemY - 4 * sc],
+                    ],
+                    false,
+                  )}
+                  stroke={warm}
+                  strokeWidth={2 * sc}
+                  fill="none"
+                  opacity={rimA}
                 />
                 {s.armUp ? (
                   <path
                     d={ribbon(
                       [
-                        [s.x + 26 * sc, y + 56 * sc],
-                        [s.x + 34 * sc, y + 28 * sc],
-                        [s.x + 29 * sc, y + 8 * sc],
+                        [cx + top * 0.9, shY + 14 * sc],
+                        [cx + 34 * sc, shY + 2 * sc],
+                        [cx + 30 * sc, shY - 16 * sc],
                       ],
-                      [7.4 * sc, 5.6 * sc, 4 * sc],
+                      [8 * sc, 6 * sc, 4.4 * sc],
                     )}
                     fill={robe}
                   />

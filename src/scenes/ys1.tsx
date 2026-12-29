@@ -129,7 +129,7 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
   const breath = Math.sin(frame / 42) * 2.6;
   const gesture = 0.35 + 0.65 * smooth(clamp01((frame - D * 0.18) / (D * 0.34)));
-  const pose = professorPose({ crown: [566, 800], height: 306, breath: breath * 0.4, gesture, facing: 1 });
+  const pose = professorPose({ crown: [566, 792], height: 356, breath: breath * 0.32, gesture, facing: 1 });
 
   return (
     <Stage cam={cam} background="#0A0705">
@@ -219,7 +219,27 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </svg>
       </Layer>
 
-      {/* --- lectern ------------------------------------------------------ */}
+      {/* --- the professor ------------------------------------------------ */}
+      <Layer p={1} dof={0}>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <ellipse cx={566} cy={1010} rx={250} ry={330} fill="#FFC078" opacity={0.12} filter="url(#bloomSoft)" />
+          <Figure
+            pose={pose}
+            skin="#7A5741"
+            suit="#1E2229"
+            shirt="#8E8778"
+            hair="#2A2B2E"
+            rim="#FFE4BC"
+            rimSide={1}
+            handPose="open"
+            hairStyle="short"
+            keyLight={1.9}
+            groundY={1132}
+          />
+        </svg>
+      </Layer>
+
+      {/* --- lectern, in front of the speaker ----------------------------- */}
       <Layer p={1} dof={0.4}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           <defs>
@@ -230,7 +250,8 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="100%" stopColor="#241407" />
             </linearGradient>
           </defs>
-          <g transform="translate(401 620) scale(0.3)">
+          <ellipse cx={566} cy={1222} rx={150} ry={26} fill="#080503" opacity={0.55} filter="url(#soft)" />
+          <g transform="translate(474 517) scale(0.42)">
           <path d={curve([[96, 1290], [330, 1306], [322, 1668], [104, 1656]], true)} fill="url(#wood1)" />
           <path d={curve([[88, 1268], [338, 1284], [348, 1318], [94, 1302]], true)} fill="#9A6A36" />
           <path d={curve([[88, 1318], [348, 1332], [346, 1350], [90, 1336]], true)} fill="#1A1008" opacity={0.6} />
@@ -244,26 +265,6 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </svg>
       </Layer>
 
-      {/* --- the professor ------------------------------------------------ */}
-      <Layer p={1} dof={0}>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-          <ellipse cx={500} cy={1080} rx={300} ry={360} fill="#FFC078" opacity={0.13} filter="url(#bloomSoft)" />
-          <Figure
-            pose={pose}
-            skin="#7A5741"
-            suit="#1E2229"
-            shirt="#8E8778"
-            hair="#2A2B2E"
-            rim="#FFE4BC"
-            rimSide={1}
-            handPose="open"
-            hairStyle="short"
-            keyLight={1.9}
-            groundY={1442}
-          />
-        </svg>
-      </Layer>
-
       {/* --- the row we are standing behind -------------------------------- */}
       <Layer p={1.55} dof={7}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
@@ -273,7 +274,8 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
                 { y: 1500, scale: 1.15, count: 5, seed: 71, haze: 0.02 },
                 { y: 1740, scale: 1.5, count: 4, seed: 83, haze: 0 },
               ]}
-              tint="#080604"
+              tint="#0B0806"
+              silhouette
             />
             <rect width={1080} height={1920} fill="#0A0705" opacity={0.62} />
             <rect x={0} y={0} width={1080} height={900} fill="#FFB877" opacity={0.05} />
