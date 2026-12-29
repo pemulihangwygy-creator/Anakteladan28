@@ -1,0 +1,69 @@
+name: VO Generation
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_id:
+        description: Google Drive file id of the reference video
+        required: false
+        default: "1BnhFxc_VoviNabTF-cuechrwziJXiZud"
+      speed:
+        description: TTS speed multiplier
+        required: false
+        default: "1.0"
+      nfe_step:
+        description: Flow-matching steps (quality)
+        required: false
+        default: "32"
+
+jobs:
+  generate-vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: System dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Fetch reference video
+        run: |
+          set -e
+          ID="${{ github.event.inputs.drive_id }}"
+          mkdir -p /tmp/ref
+          curl -sL --fail --retry 3 -o /tmp/ref/reference.mp4 \
+            "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t"
+          ls -la /tmp/ref/reference.mp4
+          head -c 16 /tmp/ref/reference.mp4 | xxd | head -1
+
+      - name: Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Generate voice-over
+        run: |
+          python scripts/generate_vo.py \
+            --ref /tmp/ref/reference.mp4 \
+            --script audio/script.txt \
+            --out /tmp/vo.wav \
+            --speed "${{ github.event.inputs.speed }}" \
+            --nfe-step "${{ github.event.inputs.nfe_step }}"
+
+      - name: Encode MP3
+        run: |
+          ffmpeg -y -i /tmp/vo.wav -c:a libmp3lame -b:a 192k -ar 48000 vo.mp3
+          ffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 vo.mp3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vo
+          path: vo.mp3
+          retention-days: 30

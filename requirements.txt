@@ -1,0 +1,7 @@
+f5-tts==1.2.1
+huggingface_hub>=0.24
+soundfile>=0.12
+numpy
+transformers>=4.44
+accelerate>=0.33
+safetensors>=0.4
