@@ -1,6 +1,6 @@
 # Episode 001 — YouTube package (@Anakteladan28)
 
-**File:** `Anakteladan28_1080p60.mp4` — 1080×1920, 60 fps, H.264 High, AAC 48 kHz 256 kbps, faststart, −14 LUFS / ≤ −1.0 dBTP, 2:58
+**File:** `Anakteladan28_1080p60.mp4` — 1080×1920, 60 fps, H.264 High, AAC 48 kHz 256 kbps, faststart, 10 666 frames, 2:57.8; master −14.5 LUFS / −1.5 dBTP
 
 **Visual method:** every frame is drawn in code (SVG geometry, gradients, procedural noise, masks, particles) — no generated or stock imagery anywhere in the build. `node tools/qa.mjs` fails the publish if any raster art appears.
 
@@ -20,13 +20,13 @@ Enam ayat. Enam bidang ilmu yang berbeda. Tidak satu pun dari ayat itu berfungsi
 Di video ini:
 00:00 Guru anatomi di Riyadh, 1980-an
 00:14 Ujung jari — pola yang tak pernah sama
-00:40 Besi yang tidak lahir di bumi
-01:04 Gunung dan akar yang tenggelam
-01:24 Dua laut yang bertemu tapi tidak menyatu
-01:44 Langit yang diluaskan
-02:03 Siklus air: empat langkah yang menopang kehidupan
-02:23 Rangkuman enam tanda
-02:42 Yang perlu jujur kita akui
+00:39 Besi yang tidak lahir di bumi
+01:03 Gunung dan akar yang tenggelam
+01:23 Dua laut yang bertemu tapi tidak menyatu
+01:43 Langit yang diluaskan
+02:02 Siklus air: empat langkah yang menopang kehidupan
+02:22 Rangkuman enam tanda
+02:41 Yang perlu jujur kita akui
 
 Yang perlu jujur kita akui: iman tidak berdiri di atas satu penemuan. Tapi kalau kalimat yang turun empat belas abad lalu ternyata cocok dengan temuan laboratorium hari ini, itu layak dipikirkan.
 
