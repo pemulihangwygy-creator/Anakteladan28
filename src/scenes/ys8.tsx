@@ -174,9 +174,9 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <g>
             <defs>
               <linearGradient id="seaA8" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2C5A66" />
-                <stop offset="38%" stopColor="#173741" />
-                <stop offset="100%" stopColor="#0A1A20" />
+                <stop offset="0%" stopColor="#356B62" />
+                <stop offset="38%" stopColor="#1A3E38" />
+                <stop offset="100%" stopColor="#0C1E1E" />
               </linearGradient>
               <linearGradient id="seaB8" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#1B3944" />
@@ -190,16 +190,16 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
                 <stop offset="100%" stopColor="#000" stopOpacity={0} />
               </linearGradient>
               <mask id="seaMask8">
-                <rect x={2820} y={1360} width={1440} height={620} fill="url(#seaFade8)" />
+                <rect x={2790} y={1348} width={1470} height={460} fill="url(#seaFade8)" />
               </mask>
             </defs>
 
             <g mask="url(#seaMask8)">
-              <rect x={2820} y={1378} width={730} height={600} fill="url(#seaA8)" />
-              <rect x={3550} y={1378} width={710} height={600} fill="url(#seaB8)" />
+              <rect x={2820} y={1352} width={730} height={452} fill="url(#seaA8)" />
+              <rect x={3550} y={1352} width={710} height={452} fill="url(#seaB8)" />
               {/* the boundary: a thread of foam running away to the horizon */}
-              <rect x={3544} y={1378} width={12} height={600} fill="#CFEFF6" opacity={0.07 + near(3550) * 0.16} style={{ filter: 'blur(5px)' }} />
-              <rect x={3549} y={1378} width={3} height={600} fill="#EAFBFF" opacity={0.1 + near(3550) * 0.35} style={{ filter: 'blur(1.5px)' }} />
+              <rect x={3544} y={1352} width={12} height={452} fill="#CFEFF6" opacity={0.07 + near(3550) * 0.16} style={{ filter: 'blur(5px)' }} />
+              <rect x={3549} y={1352} width={3} height={452} fill="#EAFBFF" opacity={0.1 + near(3550) * 0.35} style={{ filter: 'blur(1.5px)' }} />
 
               {/* swells: each sea keeps its own rhythm */}
               {Array.from({ length: 9 }, (_, i) => (
@@ -224,8 +224,11 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
                   style={{ filter: 'blur(2.4px)' }}
                 />
               ))}
+              {/* reflection of the far range, so the surface reads as water */}
+              <path d="M 2820 1352 Q 3100 1352 3200 1400 Q 3060 1418 2820 1406 Z" fill="#0B1218" opacity={0.5} style={{ filter: 'blur(6px)' }} />
+              <path d="M 3550 1352 Q 3800 1352 3950 1408 Q 3720 1424 3550 1402 Z" fill="#081014" opacity={0.5} style={{ filter: 'blur(6px)' }} />
               {/* haze where the water meets the sky */}
-              <rect x={2820} y={1378} width={1440} height={90} fill="#8FA8B4" opacity={0.1} style={{ filter: 'blur(12px)' }} />
+              <rect x={2820} y={1352} width={1440} height={76} fill="#8FA8B4" opacity={0.1} style={{ filter: 'blur(12px)' }} />
             </g>
 
             {/* dry stone shore the camera stands on */}
@@ -264,7 +267,7 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
             <circle cx={32} cy={24} r={44 + near(5440, 420) * 14} fill="#DFF6F2" opacity={0.05 + near(5440, 420) * 0.12} />
           </g>
         </svg>
-        <GrassTufts y={1570} count={34} seed={17} color="#0B120E" scale={1.05} sway={1.2} />
+        <GrassTufts y={1858} count={26} seed={17} color="#0B120E" scale={1.05} sway={1.2} />
       </div>
 
       {/* ---- foreground rocks (fast parallax) ------------------------------ */}
