@@ -2,7 +2,7 @@
   {
     "file": "audio/bed.mp3",
     "atFrame": 0,
-    "frames": 10443,
+    "frames": 10750,
     "gain": 0.34,
     "kind": "music",
     "label": "score bed"
@@ -25,16 +25,16 @@
   },
   {
     "file": "vo/vo01.mp3",
-    "atFrame": 24,
-    "frames": 1018,
+    "atFrame": 18,
+    "frames": 828,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y1 vo"
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 64,
+    "atFrame": 53,
     "frames": 9,
     "gain": 0.2,
     "kind": "sfx",
@@ -42,7 +42,7 @@
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 215,
+    "atFrame": 178,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -50,7 +50,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 777,
+    "atFrame": 631,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -58,7 +58,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 858,
+    "atFrame": 710,
     "frames": 168,
     "gain": 0.26,
     "kind": "sfx",
@@ -66,7 +66,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 1074,
+    "atFrame": 889,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -74,7 +74,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 1084,
+    "atFrame": 899,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -82,16 +82,16 @@
   },
   {
     "file": "vo/vo02.mp3",
-    "atFrame": 1085,
-    "frames": 1237,
+    "atFrame": 904,
+    "frames": 1466,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y2 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 1327,
+    "atFrame": 1189,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -99,7 +99,7 @@
   },
   {
     "file": "audio/sfx-scratch.mp3",
-    "atFrame": 1479,
+    "atFrame": 1370,
     "frames": 30,
     "gain": 0.22,
     "kind": "sfx",
@@ -107,7 +107,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 1859,
+    "atFrame": 1822,
     "frames": 9,
     "gain": 0.18,
     "kind": "sfx",
@@ -115,7 +115,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 2000,
+    "atFrame": 1989,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -123,7 +123,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 2342,
+    "atFrame": 2396,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -131,7 +131,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 2352,
+    "atFrame": 2406,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -139,16 +139,16 @@
   },
   {
     "file": "vo/vo03.mp3",
-    "atFrame": 2353,
-    "frames": 1262,
+    "atFrame": 2411,
+    "frames": 1390,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y3 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 2600,
+    "atFrame": 2681,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -156,7 +156,7 @@
   },
   {
     "file": "audio/sfx-thud.mp3",
-    "atFrame": 2651,
+    "atFrame": 2738,
     "frames": 42,
     "gain": 0.3,
     "kind": "sfx",
@@ -164,7 +164,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 3287,
+    "atFrame": 3440,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -172,7 +172,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 3635,
+    "atFrame": 3827,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -180,7 +180,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 3645,
+    "atFrame": 3837,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -188,16 +188,16 @@
   },
   {
     "file": "vo/vo04.mp3",
-    "atFrame": 3646,
-    "frames": 1137,
+    "atFrame": 3842,
+    "frames": 1141,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y4 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 3868,
+    "atFrame": 4062,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -205,7 +205,7 @@
   },
   {
     "file": "audio/sfx-thud.mp3",
-    "atFrame": 4031,
+    "atFrame": 4228,
     "frames": 42,
     "gain": 0.26,
     "kind": "sfx",
@@ -213,7 +213,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 4335,
+    "atFrame": 4535,
     "frames": 21,
     "gain": 0.2,
     "kind": "sfx",
@@ -221,7 +221,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 4487,
+    "atFrame": 4686,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -229,7 +229,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 4803,
+    "atFrame": 5009,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -237,7 +237,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 4813,
+    "atFrame": 5019,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -245,16 +245,16 @@
   },
   {
     "file": "vo/vo05.mp3",
-    "atFrame": 4814,
-    "frames": 1355,
+    "atFrame": 5024,
+    "frames": 1190,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y5 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 5079,
+    "atFrame": 5254,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -262,7 +262,7 @@
   },
   {
     "file": "audio/sfx-drop.mp3",
-    "atFrame": 5162,
+    "atFrame": 5328,
     "frames": 33,
     "gain": 0.24,
     "kind": "sfx",
@@ -270,7 +270,7 @@
   },
   {
     "file": "audio/sfx-drop.mp3",
-    "atFrame": 5523,
+    "atFrame": 5648,
     "frames": 33,
     "gain": 0.2,
     "kind": "sfx",
@@ -278,7 +278,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 5817,
+    "atFrame": 5905,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -286,7 +286,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 6189,
+    "atFrame": 6240,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -294,7 +294,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 6199,
+    "atFrame": 6250,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -302,16 +302,16 @@
   },
   {
     "file": "vo/vo06.mp3",
-    "atFrame": 6200,
-    "frames": 1177,
+    "atFrame": 6255,
+    "frames": 1069,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y6 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 6430,
+    "atFrame": 6461,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -319,7 +319,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 6732,
+    "atFrame": 6739,
     "frames": 132,
     "gain": 0.16,
     "kind": "sfx",
@@ -327,7 +327,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 7071,
+    "atFrame": 7046,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -335,7 +335,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 7397,
+    "atFrame": 7350,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -343,7 +343,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 7407,
+    "atFrame": 7360,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -351,16 +351,16 @@
   },
   {
     "file": "vo/vo07.mp3",
-    "atFrame": 7408,
-    "frames": 1174,
+    "atFrame": 7365,
+    "frames": 1138,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y7 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 7637,
+    "atFrame": 7585,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -368,7 +368,7 @@
   },
   {
     "file": "audio/sfx-drop.mp3",
-    "atFrame": 7637,
+    "atFrame": 7585,
     "frames": 33,
     "gain": 0.2,
     "kind": "sfx",
@@ -376,7 +376,7 @@
   },
   {
     "file": "audio/sfx-drop.mp3",
-    "atFrame": 7902,
+    "atFrame": 7844,
     "frames": 33,
     "gain": 0.16,
     "kind": "sfx",
@@ -384,7 +384,7 @@
   },
   {
     "file": "audio/sfx-paper.mp3",
-    "atFrame": 8143,
+    "atFrame": 8080,
     "frames": 38,
     "gain": 0.18,
     "kind": "sfx",
@@ -392,7 +392,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 8277,
+    "atFrame": 8207,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -400,7 +400,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 8602,
+    "atFrame": 8529,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -408,7 +408,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 8612,
+    "atFrame": 8539,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -416,7 +416,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8614,
+    "atFrame": 8541,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -424,16 +424,16 @@
   },
   {
     "file": "vo/vo08.mp3",
-    "atFrame": 8619,
-    "frames": 885,
+    "atFrame": 8548,
+    "frames": 1083,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y8 vo"
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8623,
+    "atFrame": 8550,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -441,7 +441,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8632,
+    "atFrame": 8559,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -449,7 +449,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8641,
+    "atFrame": 8568,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -457,7 +457,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8650,
+    "atFrame": 8577,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -465,7 +465,7 @@
   },
   {
     "file": "audio/sfx-tick.mp3",
-    "atFrame": 8659,
+    "atFrame": 8586,
     "frames": 9,
     "gain": 0.16,
     "kind": "sfx",
@@ -473,7 +473,7 @@
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 8786,
+    "atFrame": 8756,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -481,7 +481,7 @@
   },
   {
     "file": "audio/sfx-thud.mp3",
-    "atFrame": 9267,
+    "atFrame": 9348,
     "frames": 42,
     "gain": 0.2,
     "kind": "sfx",
@@ -489,7 +489,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 9274,
+    "atFrame": 9349,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -497,7 +497,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 9527,
+    "atFrame": 9668,
     "frames": 132,
     "gain": 0.3,
     "kind": "sfx",
@@ -505,7 +505,7 @@
   },
   {
     "file": "audio/sfx-marker.mp3",
-    "atFrame": 9537,
+    "atFrame": 9678,
     "frames": 21,
     "gain": 0.24,
     "kind": "sfx",
@@ -513,16 +513,16 @@
   },
   {
     "file": "vo/vo09.mp3",
-    "atFrame": 9548,
-    "frames": 739,
+    "atFrame": 9687,
+    "frames": 883,
     "gain": 1,
-    "rate": 1.035,
+    "rate": 1.229,
     "kind": "vo",
     "label": "y9 vo"
   },
   {
     "file": "audio/sfx-whoosh.mp3",
-    "atFrame": 9693,
+    "atFrame": 9867,
     "frames": 51,
     "gain": 0.26,
     "kind": "sfx",
@@ -530,7 +530,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 9876,
+    "atFrame": 10087,
     "frames": 168,
     "gain": 0.22,
     "kind": "sfx",
@@ -538,7 +538,7 @@
   },
   {
     "file": "audio/sfx-bell.mp3",
-    "atFrame": 10095,
+    "atFrame": 10340,
     "frames": 168,
     "gain": 0.2,
     "kind": "sfx",
@@ -546,7 +546,7 @@
   },
   {
     "file": "audio/sfx-swell.mp3",
-    "atFrame": 10176,
+    "atFrame": 10446,
     "frames": 132,
     "gain": 0.14,
     "kind": "sfx",
