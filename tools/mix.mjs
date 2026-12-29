@@ -118,7 +118,7 @@ if (ambLabels.length) {
 if (fxLabels.length) mixIn += '[fx]';
 filters.push(
   `${mixIn}amix=inputs=${mixIn.match(/\[/g)?.length ?? 2}:normalize=0:dropout_transition=0:duration=longest,` +
-    `atrim=0:${totalSeconds},alimiter=limit=0.94:level=false[premix]`,
+    `atrim=0:${totalSeconds},alimiter=limit=0.90:level=false[premix]`,
 );
 
 execFileSync(
@@ -131,13 +131,13 @@ execFileSync(
 /* ---- 6. measure and normalise ------------------------------------------ */
 const report = run('ffmpeg', [
   '-hide_banner', '-nostats', '-i', 'out/premix.wav',
-  '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json', '-f', 'null', '-',
+  '-af', 'loudnorm=I=-14:TP=-1.6:LRA=11:print_format=json', '-f', 'null', '-',
 ]);
 const json = JSON.parse(report.slice(report.indexOf('{'), report.lastIndexOf('}') + 1));
 console.log('measured:', json.input_i, 'LUFS /', json.input_tp, 'dBTP');
 
 const norm =
-  'loudnorm=I=-14:TP=-1.0:LRA=11:linear=true' +
+  'loudnorm=I=-14:TP=-1.6:LRA=11:linear=true' +
   `:measured_I=${json.input_i}:measured_TP=${json.input_tp}` +
   `:measured_LRA=${json.input_lra}:measured_thresh=${json.input_thresh}` +
   `:offset=${json.target_offset}`;

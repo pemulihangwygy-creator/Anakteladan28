@@ -260,10 +260,19 @@ jobs:
             cat out/chunk-audit.txt >> out/assemble.log || true
             exit 1
           fi
-          # mux: never let -shortest trim picture; pad the audio instead
-          ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
-            -map 0:v:0 -map 1:a:0 -c:v copy -af apad -c:a aac -b:a 256k -ar 48000 \
-            -shortest -movflags +faststart out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1
+          # mux: keep both streams untouched, and never let the shorter one
+          # trim the other — the mix is authored to the exact picture length
+          AUD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 artifacts/master-audio/mix.m4a)
+          echo "audio ${AUD}s vs picture" >> out/assemble.log
+          if ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
+            -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1; then
+            echo "muxed with both streams copied" >> out/assemble.log
+          else
+            echo "stream copy mux failed; padding the audio to the picture" >> out/assemble.log
+            ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
+              -map 0:v:0 -map 1:a:0 -c:v copy -af apad -c:a aac -b:a 256k -ar 48000 \
+              -shortest -movflags +faststart out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1
+          fi
           {
             echo "--- probe ---"
             ffprobe -v error -select_streams v:0 -count_frames \
