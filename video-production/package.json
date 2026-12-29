@@ -1,0 +1,27 @@
+{
+  "name": "anakteladan28-video-production",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Programmatic 2D motion-graphics YouTube Short production pipeline (1080x1920 @60fps)",
+  "type": "module",
+  "scripts": {
+    "stills": "tsx src/main.tsx stills",
+    "build": "tsx src/main.tsx full",
+    "video": "tsx src/main.tsx full",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/linux-x64": "^4.1.0",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/archivo": "^6.0.1",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
