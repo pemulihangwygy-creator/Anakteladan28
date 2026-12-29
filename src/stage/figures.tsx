@@ -271,17 +271,28 @@ export const LanternFigure: React.FC<{ x: number; base: number; height?: number;
     <svg width={h * 3} height={h * 2} style={{ position: 'absolute', left: x - h * 1.5, top: base - h * 1.6, overflow: 'visible' }}>
       <g transform={`translate(${h * 1.5} ${h * 1.6}) scale(${facing} 1)`}>
         <ellipse cx={0} cy={2} rx={h * 0.28} ry={h * 0.035} fill="#000" opacity={0.45} />
-        {/* lamp bloom */}
-        <circle cx={h * 0.3} cy={-h * 0.5} r={h * 0.85 * glow * flicker} fill="#FFB877" opacity={0.14} />
-        <circle cx={h * 0.3} cy={-h * 0.5} r={h * 0.36 * glow * flicker} fill="#FFD9A0" opacity={0.22} />
+        {/* lamp bloom: soft, no visible edge */}
+        <circle cx={h * 0.3} cy={-h * 0.5} r={h * 1.05 * glow * flicker} fill="#FF9E4E" opacity={0.09} style={{ filter: 'blur(38px)' }} />
+        <circle cx={h * 0.3} cy={-h * 0.5} r={h * 0.55 * glow * flicker} fill="#FFB877" opacity={0.16} style={{ filter: 'blur(20px)' }} />
+        <circle cx={h * 0.3} cy={-h * 0.5} r={h * 0.26 * glow * flicker} fill="#FFDCAE" opacity={0.3} style={{ filter: 'blur(9px)' }} />
         {/* body */}
         <path
           d={`M ${-h * 0.028} 0 Q ${-h * 0.05} ${-h * 0.26} ${-h * 0.02} ${-h * 0.5} Q ${h * 0.005} ${-h * 0.58} ${h * 0.03} ${-h * 0.5} Q ${h * 0.05} ${-h * 0.24} ${h * 0.045} 0 Z`}
-          fill="#080A0C"
+          fill="#0D1116"
         />
-        <circle cx={h * 0.006} cy={-h * 0.63} r={h * 0.062} fill="#080A0C" />
+        <path
+          d={`M ${-h * 0.028} 0 Q ${-h * 0.05} ${-h * 0.26} ${-h * 0.02} ${-h * 0.5} Q ${h * 0.005} ${-h * 0.58} ${h * 0.03} ${-h * 0.5}`}
+          stroke="#FFC98A"
+          strokeOpacity={0.22 + 0.16 * glow}
+          strokeWidth={h * 0.014}
+          fill="none"
+          strokeLinecap="round"
+        />
+        <circle cx={h * 0.006} cy={-h * 0.63} r={h * 0.062} fill="#0D1116" />
+        <circle cx={h * 0.006} cy={-h * 0.63} r={h * 0.062} fill="none" stroke="#FFD0A0" strokeOpacity={0.3} strokeWidth={h * 0.01} />
         {/* arm holding the lamp */}
-        <path d={`M ${h * 0.02} ${-h * 0.46} Q ${h * 0.18} ${-h * 0.48 + sway} ${h * 0.27} ${-h * 0.5}`} stroke="#080A0C" strokeWidth={h * 0.026} fill="none" strokeLinecap="round" />
+        <path d={`M ${h * 0.02} ${-h * 0.46} Q ${h * 0.18} ${-h * 0.48 + sway} ${h * 0.27} ${-h * 0.5}`} stroke="#0D1116" strokeWidth={h * 0.026} fill="none" strokeLinecap="round" />
+        <path d={`M ${h * 0.06} ${-h * 0.475} Q ${h * 0.17} ${-h * 0.49 + sway} ${h * 0.25} ${-h * 0.503}`} stroke="#FFC98A" strokeOpacity={0.3} strokeWidth={h * 0.008} fill="none" strokeLinecap="round" />
         {/* lamp body */}
         <g transform={`translate(${h * 0.3} ${-h * 0.5})`}>
           <rect x={-h * 0.045} y={-h * 0.055} width={h * 0.09} height={h * 0.11} rx={h * 0.012} fill="#F6C583" opacity={flicker} />

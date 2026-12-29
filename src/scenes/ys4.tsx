@@ -86,8 +86,18 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
       {/* ---- underground: crust, mantle, and the root ---------------------- */}
       <Layer p={1}>
-        <div style={{ position: 'absolute', left: 0, right: 0, top: SURFACE, height: 96, background: '#3A2A1E' }} />
-        <Strata top={SURFACE + 6} height={250} color="#2E2118" tint="#FFE0B8" seed={4} lines={15} />
+        <div style={{ position: 'absolute', left: 0, right: 0, top: SURFACE - 4, height: 120, background: '#3A2A1E' }} />
+        <Strata top={SURFACE + 10} height={240} color="#2E2118" tint="#FFE0B8" seed={4} lines={11} />
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: SURFACE + 108,
+            height: 150,
+            background: 'linear-gradient(180deg, rgba(58,42,30,0.9) 0%, rgba(74,42,24,0.6) 60%, rgba(74,42,24,0) 100%)',
+          }}
+        />
         <div
           style={{
             position: 'absolute',
@@ -95,7 +105,7 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
             right: 0,
             top: SURFACE + 250,
             height: 1700,
-            background: 'linear-gradient(180deg, #4A2A18 0%, #5C3117 24%, #6E3A1A 48%, #52290F 74%, #2A1408 100%)',
+            background: 'linear-gradient(180deg, #4A2A18 0%, #542E18 22%, #5E3418 46%, #452310 72%, #221106 100%)',
           }}
         />
         {/* mottled mantle texture */}
@@ -141,6 +151,14 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
               <stop offset="40%" stopColor="#2E2018" />
               <stop offset="100%" stopColor="#160D08" />
             </linearGradient>
+            <linearGradient id="flankL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#000000" stopOpacity={0.55} />
+              <stop offset="100%" stopColor="#000000" stopOpacity={0} />
+            </linearGradient>
+            <linearGradient id="flankR" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stopColor="#000000" stopOpacity={0.42} />
+              <stop offset="100%" stopColor="#000000" stopOpacity={0} />
+            </linearGradient>
             <clipPath id="rootClip">
               <path d="M 208 0 Q 226 430 330 782 Q 430 1090 534 1214 Q 618 1078 726 764 Q 838 420 872 0 Z" />
             </clipPath>
@@ -170,6 +188,18 @@ export const Y4: React.FC<SceneProps> = ({ lead, vo, D }) => {
                 style={{ filter: 'blur(10px)' }}
               />
             ))}
+          </g>
+          {/* volume: flanks fall away, waist keeps a little light */}
+          <g clipPath="url(#rootClip)">
+            <rect x={180} y={0} width={150} height={1240} fill="url(#flankL)" />
+            <rect x={740} y={0} width={180} height={1240} fill="url(#flankR)" />
+            <rect x={180} y={0} width={760} height={160} fill="#000" opacity={0.22} style={{ filter: 'blur(26px)' }} />
+            {Array.from({ length: 210 }, (_, i) => {
+              const sx = 210 + ((i * 733) % 660);
+              const sy = 30 + ((i * 397) % 1150);
+              const sr = 0.9 + ((i * 13) % 5) * 0.55;
+              return <circle key={`g-${i}`} cx={sx} cy={sy} r={sr} fill={i % 3 ? '#0E0805' : '#FFD2A0'} opacity={0.16 + (i % 4) * 0.05} />;
+            })}
           </g>
           {/* rim light down the flanks */}
           <path d="M 208 0 Q 226 430 330 782 Q 430 1090 534 1214" stroke="#FFB870" strokeOpacity={0.42} strokeWidth={5} fill="none" />

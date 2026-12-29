@@ -23,7 +23,7 @@ export const Y9: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const cam = drift(base, frame, 9.4, 4);
 
   const fire = 0.7 + 0.3 * Math.abs(noise(frame / 11, 4)) + 0.08 * Math.sin(frame / 4.5);
-  const fade = smooth(clamp01((frame - D * 0.9) / (D * 0.1)));
+  const fade = smooth(clamp01((frame - D * 0.965) / (D * 0.035)));
 
   return (
     <Stage cam={cam} background="#04060A">
@@ -53,12 +53,12 @@ export const Y9: React.FC<SceneProps> = ({ lead, vo, D }) => {
       {/* ---- hero: the fire and the figure --------------------------------- */}
       <Layer p={1}>
         <Dunes y={1520} amp={120} color="#0C1015" seed={9} ripples />
-        <LanternFigure x={470} base={1500} height={168} glow={0.8 * fire} />
+        <LanternFigure x={352} base={1566} height={196} glow={1.0 * fire} />
         <Plane>
-          <ellipse cx={520} cy={1508} rx={230} ry={40} fill="#FFB45C" opacity={0.18 * fire} style={{ filter: 'blur(18px)' }} />
-          <ellipse cx={520} cy={1504} rx={110} ry={20} fill="#FFD9A0" opacity={0.16 * fire} />
+          <ellipse cx={400} cy={1572} rx={240} ry={42} fill="#FFB45C" opacity={0.18 * fire} style={{ filter: 'blur(18px)' }} />
+          <ellipse cx={396} cy={1568} rx={116} ry={21} fill="#FFD9A0" opacity={0.16 * fire} />
         </Plane>
-        <Embers count={26} seed={13} origin={[520, 1490]} spread={150} rise={760} tint="#FFB35C" size={2.4} speed={0.9} />
+        <Embers count={26} seed={13} origin={[400, 1556]} spread={150} rise={760} tint="#FFB35C" size={2.4} speed={0.9} />
         <Fireflies count={16} seed={29} area={[120, 1000, 800, 460]} />
       </Layer>
 
@@ -73,7 +73,7 @@ export const Y9: React.FC<SceneProps> = ({ lead, vo, D }) => {
       <Vignette strength={0.7} />
       <Captions narration="y9" lead={lead} voFrames={vo} />
       {/* final fade */}
-      <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: fade * 0.9 }} />
+      <div style={{ position: 'absolute', inset: 0, background: '#000', opacity: fade * 0.86 }} />
     </Stage>
   );
 };
