@@ -137,8 +137,8 @@ jobs:
           path: artifacts
       - name: Concatenate and mux
         run: |
-          set -euo pipefail
-          ls -R artifacts | head -40
+          set -eu
+          ls -R artifacts | head -40 || true
           rm -f filelist.txt
           for f in $(ls -d artifacts/chunk-* | sort -t- -k2 -n); do
             echo "file '$(pwd)/$f/chunk-$(basename $f | sed 's/chunk-//').mp4'" >> filelist.txt
