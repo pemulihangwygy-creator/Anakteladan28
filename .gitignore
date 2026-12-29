@@ -1,0 +1,7 @@
+# generated artifacts & env
+node_modules/
+dist/
+build/
+.dev/
+*.log
+__pycache__/

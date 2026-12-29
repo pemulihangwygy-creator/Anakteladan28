@@ -1,0 +1,21 @@
+{
+  "name": "anakteladan28-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production renderer: 1080x1920@60fps 2D motion graphics + synthesized soundtrack",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "probe": "node dist/index.js --probe",
+    "render": "node dist/index.js --pipe --out build/episode.mp4"
+  },
+  "dependencies": {
+    "@expo-google-fonts/amiri": "^0.4.1",
+    "@expo-google-fonts/inter": "^0.4.1",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.1",
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "5.6.3"
+  }
+}
