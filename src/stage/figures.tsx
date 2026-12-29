@@ -488,7 +488,10 @@ export const HandMacro: React.FC<{ ridged?: number; bead?: number }> = ({ ridged
 /* Waterfall                                                                  */
 /* ------------------------------------------------------------------------- */
 
-/** A cascade over a rock lip: translucent sheets, broken strands, mist. */
+/**
+ * A cascade over a rock lip. Kept deliberately soft: a plume of falling water,
+ * a bright lip, and the mist it kicks up — no hard-edged sheets.
+ */
 export const Waterfall: React.FC<{
   x: number;
   lipY: number;
@@ -496,69 +499,70 @@ export const Waterfall: React.FC<{
   width?: number;
   tint?: string;
   spray?: number;
-}> = ({ x, lipY, floorY, width = 150, tint = '#DCEFF3', spray = 1 }) => {
+}> = ({ x, lipY, floorY, width = 60, tint = '#DDEEF2', spray = 1 }) => {
   const frame = useCurrentFrame();
   const t = frame / 60;
   const fall = floorY - lipY;
-  const strands = range(16);
 
   return (
     <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-      {/* falling body, translucent and slightly narrower at the lip */}
+      {/* the falling plume: soft, widening, slightly bowed */}
       <path
-        d={`M ${x - width * 0.36} ${lipY}
-            C ${x - width * 0.44} ${lipY + fall * 0.34} ${x - width * 0.52} ${floorY - fall * 0.28} ${x - width * 0.56} ${floorY}
-            L ${x + width * 0.56} ${floorY}
-            C ${x + width * 0.52} ${floorY - fall * 0.28} ${x + width * 0.44} ${lipY + fall * 0.34} ${x + width * 0.36} ${lipY} Z`}
+        d={`M ${x - width * 0.26} ${lipY}
+            C ${x - width * 0.34} ${lipY + fall * 0.4} ${x - width * 0.44} ${floorY - fall * 0.2} ${x - width * 0.46} ${floorY}
+            L ${x + width * 0.46} ${floorY}
+            C ${x + width * 0.44} ${floorY - fall * 0.2} ${x + width * 0.34} ${lipY + fall * 0.4} ${x + width * 0.26} ${lipY} Z`}
         fill={tint}
-        opacity={0.2}
+        opacity={0.3}
+        style={{ filter: 'blur(3px)' }}
       />
-      {/* vertical strands, each with its own phase and taper */}
-      {strands.map((i) => {
-        const k = (i - strands.length / 2) / (strands.length / 2);
-        const wob = Math.sin(t * 2.6 + i * 1.7) * (3 + Math.abs(k) * 10);
-        const spreadTop = k * width * 0.34;
-        const spreadBot = k * width * 0.52;
-        const o = 0.12 + (i % 4) * 0.06;
+      {/* soft inner core, brightest just under the lip */}
+      <path
+        d={`M ${x - width * 0.1} ${lipY + 2}
+            C ${x - width * 0.14} ${lipY + fall * 0.45} ${x - width * 0.18} ${floorY - fall * 0.2} ${x - width * 0.2} ${floorY}
+            L ${x + width * 0.2} ${floorY}
+            C ${x + width * 0.18} ${floorY - fall * 0.2} ${x + width * 0.14} ${lipY + fall * 0.45} ${x + width * 0.1} ${lipY + 2} Z`}
+        fill="#FFFFFF"
+        opacity={0.16}
+        style={{ filter: 'blur(6px)' }}
+      />
+      {/* a few faint threads, never a comb */}
+      {range(4).map((i) => {
+        const k = (i - 1.5) / 1.5;
+        const wob = Math.sin(t * 2.1 + i * 2.3) * (2 + i);
         return (
-          <g key={i} opacity={o}>
-            <path
-              d={`M ${x + spreadTop} ${lipY + (i % 3) * 6}
-                  C ${x + spreadTop + wob} ${lipY + fall * 0.3} ${x + spreadBot - wob} ${floorY - fall * 0.25} ${x + spreadBot} ${floorY}`}
-              stroke="#FFFFFF"
-              strokeWidth={2.4 + (i % 3) * 1.8}
-              fill="none"
-              strokeLinecap="round"
-            />
-          </g>
-        );
-      })}
-      {/* breaks in the sheet, where rock shows through */}
-      {range(5).map((i) => {
-        const y = lipY + fall * (0.18 + i * 0.16);
-        const dw = width * (0.5 + (i % 3) * 0.12);
-        return <ellipse key={`b-${i}`} cx={x + Math.sin(i * 2.1) * width * 0.16} cy={y} rx={dw} ry={7 + (i % 2) * 5} fill="#0A1416" opacity={0.22} />;
-      })}
-      {/* plunge foam and spray */}
-      <ellipse cx={x} cy={floorY} rx={width * 1.15} ry={22} fill="#EAF7FA" opacity={0.32 * spray} style={{ filter: 'blur(4px)' }} />
-      <ellipse cx={x} cy={floorY - 8} rx={width * 0.62} ry={13} fill="#FFFFFF" opacity={0.28 * spray} />
-      {range(26).map((i) => {
-        const p = (t * 0.85 + i * 0.37) % 1;
-        const ang = (i / 26) * Math.PI * 2;
-        const r = p * width * 1.05;
-        return (
-          <circle
-            key={`s-${i}`}
-            cx={x + Math.cos(ang) * r}
-            cy={floorY - p * 70 - Math.abs(Math.sin(ang)) * 16}
-            r={1.4 + (i % 3)}
-            fill="#FFFFFF"
-            opacity={(1 - p) * 0.45 * spray}
+          <path
+            key={i}
+            d={`M ${x + k * width * 0.18} ${lipY + 4}
+                C ${x + k * width * 0.2 + wob} ${lipY + fall * 0.35} ${x + k * width * 0.26 - wob} ${floorY - fall * 0.25} ${x + k * width * 0.3} ${floorY}`}
+            stroke="#FFFFFF"
+            strokeOpacity={0.13}
+            strokeWidth={3 + i}
+            fill="none"
+            style={{ filter: 'blur(1.6px)' }}
           />
         );
       })}
-      {/* mist plume rising from the base */}
-      <ellipse cx={x} cy={floorY - 60} rx={width * 1.35} ry={74} fill="#DCEFF3" opacity={0.1 * spray} style={{ filter: 'blur(26px)' }} />
+      {/* wet lip */}
+      <ellipse cx={x} cy={lipY} rx={width * 0.42} ry={4} fill="#EAF7FA" opacity={0.3} />
+      {/* plunge: crown, foam and mist */}
+      <ellipse cx={x} cy={floorY} rx={width * 0.8} ry={13} fill="#EAF7FA" opacity={0.28 * spray} style={{ filter: 'blur(3px)' }} />
+      <ellipse cx={x} cy={floorY - 2} rx={width * 0.4} ry={7} fill="#FFFFFF" opacity={0.22 * spray} />
+      {range(18).map((i) => {
+        const p = (t * 0.8 + i * 0.41) % 1;
+        const ang = (i / 18) * Math.PI * 2;
+        return (
+          <circle
+            key={`s-${i}`}
+            cx={x + Math.cos(ang) * p * width * 0.9}
+            cy={floorY - p * 46 - Math.abs(Math.sin(ang)) * 10}
+            r={1.2 + (i % 3) * 0.7}
+            fill="#FFFFFF"
+            opacity={(1 - p) * 0.35 * spray}
+          />
+        );
+      })}
+      <ellipse cx={x} cy={floorY - 34} rx={width * 1.5} ry={46} fill={tint} opacity={0.12 * spray} style={{ filter: 'blur(22px)' }} />
     </svg>
   );
 };

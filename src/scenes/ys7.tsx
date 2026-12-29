@@ -119,8 +119,8 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
               { x: 860, y: 1480, r: 40 },
             ].map((b, i) => (
               <g key={i}>
-                <ellipse cx={b.x} cy={b.y + b.r * 0.3} rx={b.r} ry={b.r * 0.34} fill="#050B0A" opacity={0.45} />
-                <ellipse cx={b.x} cy={b.y} rx={b.r} ry={b.r * 0.62} fill="#16211F" />
+                <ellipse cx={b.x} cy={b.y + b.r * 0.3} rx={b.r * 0.9} ry={b.r * 0.3} fill="#050B0A" opacity={0.32} />
+                <ellipse cx={b.x} cy={b.y} rx={b.r * 0.8} ry={b.r * 0.5} fill="#141F1D" opacity={0.8} />
                 <path
                   d={`M ${b.x - b.r * 0.9} ${b.y + b.r * 0.1} Q ${b.x - b.r * 0.3} ${b.y - b.r * 0.72} ${b.x + b.r * 0.7} ${b.y - b.r * 0.34}`}
                   stroke="#93AEA8"
@@ -140,9 +140,10 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
           </g>
 
           {/* the pool basin the cascade lands in */}
-          <ellipse cx={762} cy={1400} rx={104} ry={26} fill="#0A1A1C" />
-          <ellipse cx={762} cy={1396} rx={96} ry={20} fill="url(#pool7)" />
-          <ellipse cx={762} cy={1394} rx={96} ry={20} fill="none" stroke="#BFE4EA" strokeOpacity={0.2} strokeWidth={2} />
+          <ellipse cx={762} cy={1402} rx={110} ry={28} fill="#0B1A1C" opacity={0.9} />
+          <ellipse cx={762} cy={1398} rx={94} ry={20} fill="url(#pool7)" />
+          <ellipse cx={762} cy={1396} rx={94} ry={20} fill="#05171B" opacity={0.35} />
+          <ellipse cx={762} cy={1394} rx={94} ry={19} fill="none" stroke="#BFE4EA" strokeOpacity={0.14} strokeWidth={1.6} />
           {Array.from({ length: 5 }, (_, i) => {
             const p = (frame / 80 + i * 0.34) % 1;
             return (
@@ -177,7 +178,7 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <path d="M 560 1708 Q 660 1696 780 1706" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={4} fill="none" style={{ filter: 'blur(3px)' }} />
         </svg>
 
-        <Waterfall x={762} lipY={1256} floorY={1396} width={78} spray={0.8} tint="#DDEEF2" />
+        <Waterfall x={762} lipY={1262} floorY={1396} width={56} spray={0.85} tint="#DDEEF2" />
         <Pines count={7} seed={3} y={1176} scale={0.62} color="#0A1412" spread={640} />
       </Layer>
 
