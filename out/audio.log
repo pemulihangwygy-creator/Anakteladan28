@@ -31,7 +31,7 @@ missing recordings:
 
 vo stem: 174.200000 s -> build/audio/vo_full.m4a
 measured: -27.02 LUFS / -6.55 dBTP
-Input Integrated:    -14.5 LUFS
+Input Integrated:    -14.4 LUFS
 Input True Peak:      -1.4 dBTP
 missing recordings: 31 slots left silent
 report: out/sfx-missing.json
