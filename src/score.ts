@@ -5,8 +5,12 @@ export const H = 1920;
 export const FPS = 60;
 export const fpsSafe = FPS;
 
-/** Narrator pace trim: keeps the read natural but lands the edit under 2:59. */
-export const VO_RATE = 1.229;
+/**
+ * The narrator is generated (scripts/generate_vo.py) at a calm, documentary
+ * pace, so the master plays the take at unity — no atempo, no pitch smear, and
+ * the word timings in src/vo-timestamps.json line up exactly.
+ */
+export const VO_RATE = 1;
 
 export type SceneId = 'y1' | 'y2' | 'y3' | 'y4' | 'y5' | 'y6' | 'y7' | 'y8' | 'y9';
 

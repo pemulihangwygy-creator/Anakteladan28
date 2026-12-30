@@ -32,19 +32,25 @@ let idx = 0;
 /* ---- 1. voice over ------------------------------------------------------ */
 const voCues = cues.filter((c) => c.kind === 'vo');
 const voLabels = [];
+const voStemInputs = [];
+const voStemFilters = [];
+let stemIdx = 0;
 voCues.forEach((c) => {
   const file = `public/${c.file}`;
   if (!has(file)) return;
   inputs.push('-i', file);
   const ms = Math.round((c.atFrame / 60) * 1000);
   const tempo = c.rate && c.rate !== 1 ? `atempo=${c.rate},` : '';
-  filters.push(
-    `[${idx}:a]${tempo}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
-      `highpass=f=80,equalizer=f=7000:t=q:w=1.6:g=-2.4,equalizer=f=2600:t=q:w=1.4:g=1.8,` +
-      `acompressor=threshold=-18dB:ratio=3:attack=12:release=180:makeup=2,` +
-      `volume=${c.gain},adelay=${ms}|${ms}[v${idx}]`,
-  );
+  const voice =
+    `${tempo}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,` +
+    `highpass=f=80,equalizer=f=7000:t=q:w=1.6:g=-2.4,equalizer=f=2600:t=q:w=1.4:g=1.8,` +
+    `acompressor=threshold=-18dB:ratio=3:attack=12:release=180:makeup=2,volume=${c.gain}`;
+  filters.push(`[${idx}:a]${voice},adelay=${ms}|${ms}[v${idx}]`);
+  // the same chain, timeline-accurate, for the standalone VO stem
+  voStemInputs.push('-i', file);
+  voStemFilters.push(`[${stemIdx}:a]${voice},adelay=${ms}|${ms},apad=whole_dur=${totalSeconds}[s${stemIdx}]`);
   voLabels.push(`v${idx}`);
+  stemIdx += 1;
   idx += 1;
 });
 if (!voLabels.length) {
@@ -127,6 +133,38 @@ execFileSync(
     '-map', '[premix]', '-c:a', 'pcm_f32le', '-ar', '48000', 'out/premix.wav'],
   { stdio: 'inherit' },
 );
+
+/* ---- 5b. voice-over stem, for verification and for the VO master ------- */
+// The build must be able to prove the narration never drops out, so the voice
+// is rendered on its own: out/stems/vo.wav for measurement, and one continuous
+// build/audio/vo_full.m4a in timeline position.
+if (!voStemFilters.length) {
+  console.error('no narration rendered into the stem');
+  process.exit(1);
+}
+fs.mkdirSync('out/stems', { recursive: true });
+fs.mkdirSync('build/audio', { recursive: true });
+const voStemGraph = [
+  ...voStemFilters,
+  `${voStemFilters.map((_, i) => `[s${i}]`).join('')}amix=inputs=${voStemFilters.length}:normalize=0:dropout_transition=0:duration=longest,` +
+    `atrim=0:${totalSeconds},aformat=sample_fmts=s16:sample_rates=48000:channel_layouts=stereo[stem]`,
+].join(';');
+execFileSync(
+  'ffmpeg',
+  ['-y', '-hide_banner', '-loglevel', 'error', ...voStemInputs, '-filter_complex', voStemGraph,
+    '-map', '[stem]', '-c:a', 'pcm_s16le', 'out/stems/vo.wav'],
+  { stdio: 'inherit' },
+);
+execFileSync(
+  'ffmpeg',
+  ['-y', '-hide_banner', '-loglevel', 'error', '-i', 'out/stems/vo.wav',
+    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', 'build/audio/vo_full.m4a'],
+  { stdio: 'inherit' },
+);
+{
+  const probe = run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'build/audio/vo_full.m4a']);
+  console.log('vo stem:', probe.trim(), 's -> build/audio/vo_full.m4a');
+}
 
 /* ---- 6. measure and normalise ------------------------------------------ */
 const report = run('ffmpeg', [

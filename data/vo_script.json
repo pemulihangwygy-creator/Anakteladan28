@@ -1,0 +1,129 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "language": "id-ID",
+  "note": "Verbatim narration for EP-001. Years and statistics are spelled out so the Indonesian voice reads them naturally; the visuals keep the numerals.",
+  "sentence_pause": 0.45,
+  "line_pause": 0.62,
+  "budget_seconds": 167.0,
+  "scenes": [
+    {
+      "key": "y1",
+      "segment": "sc01",
+      "title": "Pembuka / Konferensi Riyadh",
+      "badge": "RIYADH · AWAL 1980-AN",
+      "sub": "KONFERENSI ANATOMI",
+      "lines": [
+        "Ruangan penuh dokter di Riyadh, awal tahun delapan puluhan.",
+        "Seorang guru besar anatomi dari Thailand berdiri dan mengucapkan dua kalimat syahadat.",
+        "Bukan karena debat: ia baru saja memeriksa ayat yang saat itu belum bisa dibuktikan manusia."
+      ]
+    },
+    {
+      "key": "y2",
+      "segment": "sc02",
+      "title": "Tanda 1: Sidik Jari",
+      "badge": "SIDIK JARI",
+      "sub": "TANDA 01 · DERMATOGLIFI",
+      "lines": [
+        "Mulai dari yang paling dekat: ujung jarimu.",
+        "Al-Qur'an menyebut bahwa Allah sanggup menyusun kembali ujung-ujung jari manusia, bagian tubuh yang tampak paling sepele.",
+        "Lebih dari seribu tahun kemudian, ilmuwan baru menyadari bahwa pola di ujung jari tidak ada yang sama, bahkan pada kembar identik.",
+        "Peluang dua orang punya pola identik: satu banding enam puluh empat miliar."
+      ]
+    },
+    {
+      "key": "y3",
+      "segment": "sc03",
+      "title": "Tanda 2: Besi / Supernova",
+      "badge": "1957 · NUKLEOSINTESIS",
+      "sub": "TANDA 02 · BESI",
+      "lines": [
+        "Lalu besi.",
+        "Surah Al-Hadid menyebut besi diturunkan dari langit.",
+        "Selama berabad-abad itu terdengar seperti kiasan.",
+        "Sampai tahun seribu sembilan ratus lima puluh tujuh, empat ilmuwan menjelaskan bahwa unsur besi memang tidak lahir di bumi.",
+        "Besi ditempa di inti bintang yang jauh lebih besar dari matahari, terlempar saat bintang itu meledak, lalu sebagian jatuh ke planet kita."
+      ]
+    },
+    {
+      "key": "y4",
+      "segment": "sc04",
+      "title": "Tanda 3: Gunung / Isostasi",
+      "badge": "ABAD KE-19 · ISOSTASI",
+      "sub": "TANDA 03 · GUNUNG",
+      "lines": [
+        "Gunung.",
+        "Ayatnya menyebut gunung sebagai pasak.",
+        "Dari permukaan kita hanya melihat puncaknya.",
+        "Di bawah, akar gunung masuk ke dalam bumi, dan bisa jauh lebih dalam daripada tinggi gunung itu sendiri.",
+        "Prinsip itu baru dirumuskan ilmu kebumian pada abad kesembilan belas, dengan satu nama: isostasi."
+      ]
+    },
+    {
+      "key": "y5",
+      "segment": "sc05",
+      "title": "Tanda 4: Dua Laut",
+      "badge": "SELAT GIBRALTAR · 1873",
+      "sub": "TANDA 04 · DUA LAUT",
+      "lines": [
+        "Kemudian dua laut yang bertemu, tapi tidak menyatu.",
+        "Di Selat Gibraltar, air Samudra Atlantik berhadapan dengan air Laut Mediterania.",
+        "Suhu, kadar garam, dan massa jenisnya berbeda, sehingga keduanya tetap terpisah seperti punya dinding sendiri.",
+        "Batas itu baru terukur lewat ekspedisi Challenger, tahun seribu delapan ratus tujuh puluh tiga."
+      ]
+    },
+    {
+      "key": "y6",
+      "segment": "sc06",
+      "title": "Tanda 5: Langit Mengembang",
+      "badge": "1929 · EDWIN HUBBLE",
+      "sub": "TANDA 05 · LANGIT",
+      "lines": [
+        "Langit.",
+        "Ayat ini turun ketika manusia membayangkan langit sebagai atap yang diam dan rapat.",
+        "Justru di situ dikatakan bahwa langit itu diluaskan.",
+        "Tahun seribu sembilan ratus dua puluh sembilan, Edwin Hubble mengukur galaksi-galaksi yang menjauh,",
+        "dan menemukan bahwa ruang itu sendiri sedang mengembang."
+      ]
+    },
+    {
+      "key": "y7",
+      "segment": "sc07",
+      "title": "Tanda 6: Siklus Air",
+      "badge": "SIKLUS AIR",
+      "sub": "TANDA 06 · AIR",
+      "lines": [
+        "Dan air.",
+        "Al-Qur'an menggambarkan hujan yang turun, mengalir, lalu menghidupkan bumi yang tadinya mati.",
+        "Ratusan tahun kemudian kita baru bisa memetakan siklus itu dengan lengkap: penguapan, kondensasi, presipitasi, penyerapan.",
+        "Empat langkah sederhana yang menopang seluruh kehidupan di darat."
+      ]
+    },
+    {
+      "key": "y8",
+      "segment": "sc08",
+      "title": "Rekap Enam Tanda",
+      "badge": "RANGKUMAN",
+      "sub": "ENAM TANDA",
+      "lines": [
+        "Enam tanda.",
+        "Enam bidang ilmu yang berbeda.",
+        "Sidik jari, besi, gunung, laut, langit, air.",
+        "Tidak satu pun dari ayat itu berfungsi sebagai buku pelajaran sains.",
+        "Semuanya baru bisa diperiksa manusia berabad-abad kemudian."
+      ]
+    },
+    {
+      "key": "y9",
+      "segment": "sc09",
+      "title": "Penutup & CTA",
+      "badge": "PENUTUP",
+      "sub": "ANAK TELADAN 28",
+      "lines": [
+        "Yang perlu jujur kita akui: iman tidak berdiri di atas satu penemuan.",
+        "Tapi kalau kalimat yang turun empat belas abad lalu ternyata cocok dengan temuan laboratorium hari ini, itu layak dipikirkan.",
+        "Satu kata di kolom komentar: Insya Allah."
+      ]
+    }
+  ]
+}

@@ -86,7 +86,17 @@ const weightOf = (w) => {
   const tail = w.slice(-1);
   return Math.max(3, w.replace(/[^\p{L}\p{N}]/gu, '').length) + (WEIGHT_PAUSE[tail] ?? 0);
 };
-const schedule = (words, start, end) => {
+const VO_TIMES = JSON.parse(fs.readFileSync('src/vo-timestamps.json', 'utf8'));
+const schedule = (words, start, end, key) => {
+  const measured = key ? VO_TIMES[key] : undefined;
+  if (measured && measured.length) {
+    const m = measured.length;
+    const n = words.length;
+    return words.map((text, i) => {
+      const j = n === m ? i : Math.min(m - 1, Math.round((i * (m - 1)) / Math.max(1, n - 1)));
+      return { text, from: start + measured[j].t * 60 };
+    });
+  }
   const weights = words.map(weightOf);
   const total = weights.reduce((a, b) => a + b, 0);
   let cursor = start;
@@ -97,7 +107,7 @@ const schedule = (words, start, end) => {
   });
 };
 const wordAt = (key, target, lead, vo) => {
-  const timed = schedule(NARRATION[key].join(' ').split(/\s+/).filter(Boolean), lead, lead + vo);
+  const timed = schedule(NARRATION[key].join(' ').split(/\s+/).filter(Boolean), lead, lead + vo, key);
   const hit = timed.find((w) => w.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').startsWith(target.toLowerCase()));
   return hit ? hit.from : NaN;
 };

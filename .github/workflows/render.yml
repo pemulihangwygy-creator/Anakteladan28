@@ -23,6 +23,10 @@ on:
         description: Only rebuild the master audio
         default: 'false'
         required: false
+      generate_vo:
+        description: Synthesize the whole Indonesian narration and commit it
+        default: 'false'
+        required: false
 
 concurrency:
   group: render-${{ github.ref }}
@@ -36,8 +40,72 @@ env:
   CI: '1'
 
 jobs:
+  vo:
+    if: inputs.generate_vo == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check the TTS endpoints are reachable
+        run: |
+          set -euo pipefail
+          python -c "import socket; print('dns', socket.gethostbyname('speech.platform.bing.com'))"
+          curl -sS -m 20 -o /dev/null -w 'tts https: %{http_code}\n' \
+            "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4"
+      - name: Install ffmpeg and edge-tts
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+          python -m pip install --quiet --disable-pip-version-check edge-tts==7.4.3
+          python -c "import edge_tts; print('edge-tts', edge_tts.__version__ if hasattr(edge_tts,'__version__') else 'ok')"
+      - name: Synthesize the narration
+        run: python3 scripts/generate_vo.py --voice id-ID-ArdiNeural
+      - name: Measure what landed
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run vo
+          node -e "
+            const d = require('./src/vo-durations.json');
+            const t = Object.values(d).reduce((a, b) => a + b, 0);
+            console.log('scenes:', Object.keys(d).length, 'content:', t.toFixed(2), 's');
+            if (Object.keys(d).length !== 9) { console.error('expected 9 scenes'); process.exit(1); }
+            if (t < 120 || t > 172) { console.error('narration content outside the production window'); process.exit(1); }
+          "
+      - name: Commit the narration onto the branch
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "anakteladan28-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f public/vo data/vo_timestamps.json src/vo-timestamps.json src/vo-durations.json src/stage/narration.json out/vo-build.log || true
+          git commit -m "vo: synthesized narration ${GITHUB_RUN_ID}" || echo "nothing to commit"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo "pushed on attempt ${attempt}"; exit 0; fi
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase -X theirs "origin/${GITHUB_REF_NAME}" || { git rebase --abort || true; git reset --hard "origin/${GITHUB_REF_NAME}"; }
+            sleep $((attempt * 5))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vo-log
+          path: out/vo-build.log
+          retention-days: 7
+
   prep:
-    if: inputs.assemble_run_id == ''
+    if: inputs.assemble_run_id == '' && inputs.generate_vo != 'true'
     runs-on: ubuntu-latest
     outputs:
       total: ${{ steps.plan.outputs.total }}
@@ -75,7 +143,7 @@ jobs:
 
   chunk:
     needs: prep
-    if: inputs.assemble_run_id == '' && inputs.audio_only != 'true'
+    if: inputs.assemble_run_id == '' && inputs.audio_only != 'true' && inputs.generate_vo != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -110,7 +178,7 @@ jobs:
 
   audio:
     needs: prep
-    if: inputs.assemble_run_id == ''
+    if: inputs.assemble_run_id == '' && inputs.generate_vo != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -135,6 +203,10 @@ jobs:
             echo "audio build failed"
             exit 1
           fi
+      - name: Verify the narration never drops out
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_vo.py
       - name: Missing sound assets
         if: always()
         run: |
@@ -147,7 +219,7 @@ jobs:
         run: |
           git config user.name "anakteladan28-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -f out/audio.log || true
+          git add -f out/audio.log out/vo-check.log || true
           git commit -m "audio log ${{ github.run_id }}" || echo "no log"
           git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
       - uses: actions/upload-artifact@v4
@@ -159,7 +231,7 @@ jobs:
 
   assemble:
     needs: [prep, chunk, audio]
-    if: always() && inputs.audio_only != 'true' && (inputs.assemble_run_id != '' || needs.chunk.result == 'success')
+    if: always() && inputs.audio_only != 'true' && inputs.generate_vo != 'true' && (inputs.assemble_run_id != '' || needs.chunk.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

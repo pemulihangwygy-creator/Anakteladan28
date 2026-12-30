@@ -91,8 +91,13 @@ const sceneAt = (sec) => scenes.find((s) => sec >= s.from / FPS && sec < (s.from
 
 const bed = buf(totalSeconds);
 const bars = Math.ceil(totalSeconds / BAR);
-const rand = rng(20241229);
 
+/*
+ * Warm pad only. The old bed carried a metallophone figure, a heartbeat pulse
+ * and a closing bell: an unchanging loop under a documentary voice. What is
+ * left is a slow harmonic swell that breathes with the edit, an air layer, and
+ * nothing that can be mistaken for a chime or a whoosh.
+ */
 for (let bar = 0; bar < bars; bar += 1) {
   const t0 = bar * BAR;
   const scene = sceneAt(t0 + 0.05) ?? scenes[scenes.length - 1];
@@ -101,59 +106,33 @@ for (let bar = 0; bar < bars; bar += 1) {
   const idx = scenes.indexOf(scene);
   const opening = idx === 0;
   const closing = idx === scenes.length - 1;
-  const isIdea = idx >= 1 && idx <= 6;
+  // one arc across the whole film, peaking around the middle chapters
+  const arc = 0.55 + 0.45 * Math.sin((bar / Math.max(1, bars - 1)) * Math.PI);
+  const padLevel = 0.13 * arc * (opening ? 1.05 : closing ? 0.9 : 1);
+  const cutoff = (opening ? 640 : closing ? 700 : 860) + 40 * Math.sin(bar * 0.7);
 
-  // pad: quieter at the edges, fuller through the body
-  const padLevel = opening ? 0.17 : closing ? 0.15 : isIdea ? 0.13 : 0.16;
-  const cutoff = opening ? 620 : closing ? 700 : 900 + (bar % 4) * 60;
-  const chordPad = pad(freqs, Math.min(BAR + 0.5, totalSeconds - t0), {
-    attack: 1.1,
-    release: 1.6,
+  const chordPad = pad(freqs, Math.min(BAR + 1.1, Math.max(0.5, totalSeconds - t0)), {
+    attack: 1.5,
+    release: 2.1,
     level: padLevel,
     cutoff,
   });
   mixInto(bed, chordPad, Math.floor(t0 * SR));
 
-  // metallophone motif from fact 01 onwards
-  if (!opening) {
-    const pattern = [0, 1.5, 3, 5, 6.5];
-    pattern.forEach((beatPos, k) => {
-      if (rand() > (isIdea ? 0.78 : 0.6)) return;
-      const noteIdx = (k * 2 + bar) % chord.length;
-      const octaveUp = chord[noteIdx].replace(/\d$/, (d) => String(Math.min(6, Number(d) + 1)));
-      const at = t0 + beatPos * BEAT + (rand() - 0.5) * 0.02;
-      if (at > totalSeconds - 2) return;
-      const vel = 0.1 + rand() * 0.1 + (isIdea ? 0.03 : 0);
-      const note = pluck(tome(octaveUp), 2.1, { level: vel, bright: 0.8 + rand() * 0.5 });
-      mixInto(bed, note, Math.floor(at * SR), 1, (rand() - 0.5) * 0.4);
-    });
-  }
-
-  // low heartbeat pulse through the middle chapters only
-  if (isIdea && idx >= 2) {
-    [0, 2].forEach((b) => {
-      const pulse = subPulse(bar % 8 === 7 ? 49 : 55, 1.1, 0.32);
-      mixInto(bed, pulse, Math.floor((t0 + b * BEAT) * SR));
-    });
-  }
-
-  // closing: one sustained low cello-ish note
-  if (closing && bar % 2 === 0) {
-    const low = pad([tome('D2'), tome('A2')], Math.min(BAR * 2, totalSeconds - t0), {
-      attack: 1.6,
-      release: 3,
-      level: 0.16,
-      cutoff: 420,
+  // a slow open fifth an octave down, only through the body of the film
+  if (!opening && !closing && bar % 2 === 1) {
+    const low = pad([tome('D2'), tome('A2')], Math.min(BAR * 2, Math.max(0.6, totalSeconds - t0)), {
+      attack: 2.2,
+      release: 3.2,
+      level: 0.07 * arc,
+      cutoff: 380,
     });
     mixInto(bed, low, Math.floor(t0 * SR));
   }
 }
 
-// air texture and a single resolving bell at the end card
-mixInto(bed, airBed(totalSeconds, { level: 0.014, cutoff: 1800 }), 0);
-const lastScene = scenes[scenes.length - 1];
-const endBell = bell(tome('D4'), 4.2, { level: 0.26 });
-mixInto(bed, endBell, Math.floor(secondsOf(lastScene.from + Math.round(lastScene.durationInFrames * 0.32)) * SR), 1, -0.1);
+// air under everything: no notes, no transients, just a room
+mixInto(bed, airBed(totalSeconds, { level: 0.011, cutoff: 1600 }), 0);
 
 const bedTail = fadeEdges(reverb(bed, { mix: 0.26, room: 0.74 }), 0.6, 2.4);
 softClip(bedTail, 1.15);

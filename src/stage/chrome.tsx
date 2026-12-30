@@ -1,8 +1,9 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { SANS } from '../fonts';
+import { FPS } from '../score';
 import { clamp01, smooth } from './motion';
-import { wordsOf, type NarrationKey } from './words';
+import { VO_WORD_TIMES, wordsOf, type NarrationKey } from './words';
 
 /* ------------------------------------------------------------------------- */
 /* Persistent chrome                                                          */
@@ -75,8 +76,28 @@ const weightOf = (word: string) => {
 
 type Timed = { text: string; from: number; to: number };
 
-/** Distributes words across the VO window, weighted by length and punctuation. */
-const schedule = (words: string[], start: number, end: number): Timed[] => {
+/**
+ * Places every word. When the narration build has measured this scene, the
+ * engine's own word boundaries drive the captions (and every callout built on
+ * `wordAt`), so picture and voice cannot drift. Without measurements it falls
+ * back to a length-and-punctuation weighting.
+ */
+const schedule = (words: string[], start: number, end: number, key?: string): Timed[] => {
+  const measured = key ? VO_WORD_TIMES[key] : undefined;
+  if (measured && measured.length) {
+    const m = measured.length;
+    const n = words.length;
+    const span = end - start;
+    return words.map((text, i) => {
+      const j = n === m ? i : Math.min(m - 1, Math.round((i * (m - 1)) / Math.max(1, n - 1)));
+      const entry = measured[j];
+      const next = measured[Math.min(m - 1, j + 1)];
+      const from = start + entry.t * FPS;
+      const natural = start + (entry.t + Math.max(0.05, entry.d)) * FPS;
+      const to = n === m ? natural : Math.min(natural, start + (next.t + next.d) * FPS);
+      return { text, from, to: i === n - 1 ? Math.min(end, Math.max(to, from + 1)) : Math.max(from + 2, to) };
+    });
+  }
   const weights = words.map(weightOf);
   const total = weights.reduce((a, b) => a + b, 0);
   let cursor = start;
@@ -95,7 +116,7 @@ const schedule = (words: string[], start: number, end: number): Timed[] => {
  * can never drift apart.
  */
 export const wordAt = (narration: NarrationKey, target: string, lead: number, voFrames: number): number => {
-  const timed = schedule(wordsOf(narration), lead, lead + voFrames);
+  const timed = schedule(wordsOf(narration), lead, lead + voFrames, narration);
   const needle = target.toLowerCase();
   const hit = timed.find((w) => w.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').startsWith(needle));
   return hit ? hit.from : lead;
@@ -143,7 +164,7 @@ export const Captions: React.FC<{
 }> = ({ narration, lead, voFrames, bottom = 350, size = 44 }) => {
   const frame = useCurrentFrame();
   const words = wordsOf(narration);
-  const timed = schedule(words, lead, lead + voFrames);
+  const timed = schedule(words, lead, lead + voFrames, narration);
   const lines = groupLines(timed);
 
   // one line at a time, so two lines never overlap during a hand-off
