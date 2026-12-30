@@ -14,13 +14,13 @@ export const Watermark: React.FC<{ opacity?: number }> = ({ opacity = 0.72 }) =>
   <div
     style={{
       position: 'absolute',
-      top: 74,
-      right: 52,
+      top: 112,
+      right: 68,
       display: 'flex',
       alignItems: 'center',
       gap: 10,
       opacity,
-      fontSize: 25,
+      fontSize: 24,
       fontFamily: SANS,
       fontWeight: 600,
       letterSpacing: 1.6,
@@ -219,7 +219,7 @@ export const Captions: React.FC<{
                   key={j}
                   style={{
                     // off-white stays readable at 76%: no dim grey text on a moving plate
-                    color: active ? '#FFE6BE' : `rgba(255,250,242,${spoken ? 0.76 : 0.9})`,
+                    color: active ? '#F5BA5A' : `rgba(240,244,248,${spoken ? 0.76 : 0.92})`,
                     transform: `translateY(${active ? -3 : 0}px) scale(${active ? 1.02 : 1})`,
                     transition: 'none',
                     textShadow: active
@@ -246,8 +246,8 @@ export const CaptionScrim: React.FC = () => (
   <AbsoluteFill
     style={{
       background:
-        // bottoms out at 0.82 on every frame, from 68% of the frame downward
-        'linear-gradient(to top, rgba(4,6,12,0.82) 0%, rgba(4,6,12,0.66) 7%, rgba(4,6,12,0.34) 18%, rgba(4,6,12,0.10) 27%, rgba(4,6,12,0) 32%)',
+        // transparent at 66% of the frame, 0.92 at the bottom edge, on every frame
+        'linear-gradient(to top, rgba(8,12,18,0.92) 0%, rgba(8,12,18,0.78) 6%, rgba(8,12,18,0.46) 16%, rgba(8,12,18,0.16) 26%, rgba(8,12,18,0.04) 31%, rgba(8,12,18,0) 34%)',
       pointerEvents: 'none',
     }}
   />
