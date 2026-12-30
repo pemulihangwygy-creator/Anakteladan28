@@ -186,7 +186,7 @@ async def build_at_rate(edge_tts, script: dict, voice: str, rate_pct: int, work:
         key = scene["key"]
         chunks: list[bytes] = []
         words_abs: list[dict] = []
-        local = 0.0
+        local = 0.0  # scene-local clock, in seconds
         units: list[tuple[str, bool]] = []
         for line in scene["lines"]:
             sentences = split_sentences(line)
@@ -207,7 +207,8 @@ async def build_at_rate(edge_tts, script: dict, voice: str, rate_pct: int, work:
                 words_abs.append(
                     {
                         "w": text_word,
-                        "t": round(clock + local + offset, 3),
+                        # scene-local; the absolute clock is added once below
+                        "t": round(local + offset, 3),
                         "d": round(max(0.04, duration), 3),
                     }
                 )
@@ -219,6 +220,13 @@ async def build_at_rate(edge_tts, script: dict, voice: str, rate_pct: int, work:
                 chunks.append(silence(pause))
                 local += pause
                 clock += pause
+        for index, word in enumerate(words_abs):
+            if index + 1 < len(words_abs):
+                gap = words_abs[index + 1]["t"] - word["t"]
+                if gap > 0.04:
+                    word["d"] = round(min(word["d"], max(0.08, gap)), 3)
+            else:
+                word["d"] = round(min(word["d"], max(0.08, local - word["t"])), 3)
         scene_wav = work / f"scene-{key}.wav"
         write_wav(scene_wav, b"".join(chunks))
         log(f"  {key}: {local:6.2f} s  {len(words_abs):3d} words")
@@ -264,7 +272,7 @@ def encode_scene_mp3(wav_path: pathlib.Path, mp3_path: pathlib.Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate the EP-001 Indonesian narration")
     parser.add_argument("--voice", default=os.environ.get("VO_VOICE", "id-ID-ArdiNeural"))
-    parser.add_argument("--rate", type=int, default=int(os.environ.get("VO_RATE_PERCENT", "0")))
+    parser.add_argument("--rate", type=int, default=int(os.environ.get("VO_RATE_PERCENT", "10")))
     parser.add_argument("--budget", type=float, default=None, help="max seconds of narration content")
     parser.add_argument("--attempts", type=int, default=4)
     args = parser.parse_args()
@@ -296,7 +304,8 @@ def main() -> int:
             log(f"WARNING: still {result['content']:.2f} s over the {budget:.0f} s budget")
             break
         over = result["content"] / budget
-        rate = int(round(min(45, max(rate + 4, (over - 1) * 100 + rate + 4))))
+        step = int(max(3, min(12, math.ceil((over - 1) * 100) + 2)))
+        rate = int(min(40, rate + step))
         log(f"over budget ({over:.3f}x) — retrying at {rate:+d}%")
 
     assert result is not None

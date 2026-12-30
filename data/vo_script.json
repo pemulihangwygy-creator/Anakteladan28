@@ -2,8 +2,8 @@
   "voice": "id-ID-ArdiNeural",
   "language": "id-ID",
   "note": "Verbatim narration for EP-001. Years and statistics are spelled out so the Indonesian voice reads them naturally; the visuals keep the numerals.",
-  "sentence_pause": 0.45,
-  "line_pause": 0.62,
+  "sentence_pause": 0.32,
+  "line_pause": 0.48,
   "budget_seconds": 167.0,
   "scenes": [
     {
