@@ -8,25 +8,17 @@ import { T } from '../plate';
 /* ------------------------------------------------------------------------- */
 /* Dermatoglyphics, solved — not faked                                        */
 /*                                                                            */
-/* The ridges are streamlines of a warped elliptical whorl field with a small  */
-/* spiral core, integrated across the volar pad and clipped by the pad matte.  */
-/* Ridges genuinely end and genuinely fork, so the two minutiae the narration  */
-/* points at are found in the geometry instead of being drawn on top of it.    */
+/* Ridges are streamlines of a warped elliptical whorl field: a twisted core   */
+/* inside a slowly sheared loop field. They are clipped by the pad matte, they */
+/* end, and they fork, so the two minutiae the narration points at are read    */
+/* out of the geometry instead of being painted over it.                       */
 /* ------------------------------------------------------------------------- */
 
-export type Ridge = {
-  pts: Pt[];
-  w: number;
-  /** 'ridge' | 'fork' — a fork is the branch that peeled off its parent */
-  kind: 'ridge' | 'fork';
-  /** distance from the pad centre, normalised, used for depth shading */
-  r: number;
-};
-
+export type Ridge = { pts: Pt[]; w: number; kind: 'ridge' | 'fork' };
 export type Minutia = { x: number; y: number; kind: 'bifurcation' | 'ending'; angle: number };
-
 type Bucket = { d: string; w: number };
-type Solve = {
+
+export type Solve = {
   ridges: Ridge[];
   minutiae: Minutia[];
   pad: { a: number; b: number };
@@ -38,28 +30,28 @@ const CACHE = new Map<string, Solve>();
 
 const makeField = (seed: number, a: number, b: number) => {
   const rnd = seeded(seed);
-  const coreX = (rnd() - 0.5) * a * 0.18;
-  const coreY = (rnd() - 0.5) * b * 0.22;
-  const spin = 0.72 + rnd() * 0.5;
-  const tilt = (rnd() - 0.5) * 0.4;
-  const lobe = 0.1 + rnd() * 0.1;
+  const coreX = (rnd() - 0.5) * a * 0.16;
+  const coreY = (rnd() - 0.5) * b * 0.2;
+  const spin = 0.9 + rnd() * 0.5;
+  const tilt = (rnd() - 0.5) * 0.34;
+  const lobe = 0.1 + rnd() * 0.09;
+  const shear = 0.18 + rnd() * 0.14;
   const phase = rnd() * 6.28;
 
-  /** orientation of the ridge at a point (radians) */
   const dir = (x: number, y: number) => {
     const dx = (x - coreX) / a;
     const dy = (y - coreY) / b;
     const r = Math.hypot(dx, dy);
     const th = Math.atan2(dy, dx);
-    // the core twists into a small spiral, the outer field settles into loops
-    const twist = spin * Math.exp(-(r * r) / 0.16);
-    const wave = lobe * Math.sin(3 * th + phase + r * 2.2) * clamp01(1.6 - r);
-    return th + Math.PI / 2 + twist + wave + tilt;
+    const twist = spin * Math.exp(-(r * r) / 0.13);
+    const wave = lobe * Math.sin(3 * th + phase + r * 2.6) * clamp01(1.7 - r);
+    const drift = shear * Math.sin(dy * 3.1 + phase) * clamp01(r * 1.4);
+    return th + Math.PI / 2 + twist + wave + drift + tilt;
   };
 
   const inside = (x: number, y: number) => {
     const th = Math.atan2((y - coreY) / b, (x - coreX) / a);
-    const wob = 1 + 0.035 * Math.sin(3 * th + phase) + 0.02 * Math.sin(7 * th - phase);
+    const wob = 1 + 0.03 * Math.sin(3 * th + phase) + 0.018 * Math.sin(7 * th - phase);
     const nx = (x - coreX) / (a * wob);
     const ny = (y - coreY) / (b * wob);
     return nx * nx + ny * ny <= 1;
@@ -68,7 +60,7 @@ const makeField = (seed: number, a: number, b: number) => {
   const walk = (start: Pt, sign: number, maxSteps: number): Pt[] => {
     const out: Pt[] = [start];
     let [x, y] = start;
-    const step = 4.4;
+    const step = 4.2;
     for (let i = 0; i < maxSteps; i += 1) {
       const t1 = dir(x, y);
       const mx = x + Math.cos(t1) * step * 0.5 * sign;
@@ -92,30 +84,31 @@ const solve = (seed: number, a: number, b: number, spacing: number): Solve => {
   const cached = CACHE.get(key);
   if (cached) return cached;
 
-  const { dir, inside, walk, coreX, coreY } = makeField(seed, a, b);
+  const { dir, walk, coreX, coreY } = makeField(seed, a, b);
   const rnd = seeded(seed * 31 + 7);
   const ridges: Ridge[] = [];
   const minutiae: Minutia[] = [];
 
-  const rMax = Math.min(a, b) * 0.995;
-  for (let r = spacing * 0.9; r < rMax; r += spacing) {
-    const circumference = 2 * Math.PI * r;
-    const count = Math.max(6, Math.round(circumference / spacing));
+  // seed on nested ellipses so the print fills the whole pad, not a disc
+  const levels = Math.max(9, Math.round(Math.min(a, b) / spacing));
+  for (let li = 1; li <= levels; li += 1) {
+    const f = li / (levels + 0.55);
+    const ea = a * f * 0.99;
+    const eb = b * f * 0.99;
+    const per = Math.PI * (3 * (ea + eb) - Math.sqrt((3 * ea + eb) * (ea + 3 * eb)));
+    const count = Math.max(5, Math.round(per / spacing));
     const offset = rnd() * Math.PI * 2;
     for (let k = 0; k < count; k += 1) {
       const ang = offset + (k / count) * Math.PI * 2;
-      const sx = coreX + Math.cos(ang) * r;
-      const sy = coreY + Math.sin(ang) * r * (b / a);
-      if (!inside(sx, sy)) continue;
-      const fwd = walk([sx, sy], 1, 230);
-      const back = walk([sx, sy], -1, 230);
+      const sx = coreX + Math.cos(ang) * ea;
+      const sy = coreY + Math.sin(ang) * eb;
+      const fwd = walk([sx, sy], 1, 220);
+      const back = walk([sx, sy], -1, 220);
       let pts = back.slice(1).reverse().concat(fwd);
-      if (pts.length < 8) continue;
+      if (pts.length < 7) continue;
 
-      // ridge endings: a share of ridges stop early, the way real skin does
-      const endingRoll = rnd();
-      if (endingRoll < 0.17 && pts.length > 26) {
-        const cut = Math.floor(pts.length * (0.55 + rnd() * 0.3));
+      if (rnd() < 0.15 && pts.length > 24) {
+        const cut = Math.floor(pts.length * (0.58 + rnd() * 0.28));
         const trimmed = pts.slice(0, cut);
         const end = trimmed[trimmed.length - 1];
         const prev = trimmed[trimmed.length - 3] ?? trimmed[0];
@@ -127,73 +120,74 @@ const solve = (seed: number, a: number, b: number, spacing: number): Solve => {
         });
         pts = trimmed;
       }
-      ridges.push({ pts, w: 1.35 + rnd() * 0.55, kind: 'ridge', r: r / rMax });
+      ridges.push({ pts, w: 1.4 + rnd() * 0.5, kind: 'ridge' });
 
-      // bifurcations: a branch peels off and diverges along the same field
-      if (rnd() < 0.13 && pts.length > 40) {
-        const at = Math.floor(pts.length * (0.3 + rnd() * 0.4));
+      if (rnd() < 0.12 && pts.length > 38) {
+        const at = Math.floor(pts.length * (0.28 + rnd() * 0.42));
         const [bx, by] = pts[at];
         const t = dir(bx, by);
-        const nx = Math.cos(t + Math.PI / 2);
-        const ny = Math.sin(t + Math.PI / 2);
         const side = rnd() < 0.5 ? 1 : -1;
-        const branchStart: Pt = [bx + nx * 5.2 * side, by + ny * 5.2 * side];
-        const branch = walk(branchStart, 1, 150);
-        if (branch.length > 12) {
+        const branchStart: Pt = [
+          bx + Math.cos(t + Math.PI / 2) * 5.4 * side,
+          by + Math.sin(t + Math.PI / 2) * 5.4 * side,
+        ];
+        const branch = walk(branchStart, 1, 130);
+        if (branch.length > 10) {
           minutiae.push({ x: bx, y: by, kind: 'bifurcation', angle: t });
-          ridges.push({ pts: branch, w: 1.25 + rnd() * 0.4, kind: 'fork', r: r / rMax });
+          ridges.push({ pts: branch, w: 1.25 + rnd() * 0.35, kind: 'fork' });
         }
       }
     }
   }
 
-  // bake strokes: two width buckets, one path each — 4 draw calls total
-  const thick = ridges.filter((r) => r.w >= 1.62);
-  const thin = ridges.filter((r) => r.w < 1.62);
-  const lifted = (list: Ridge[], dx: number, dy: number) =>
+  const thick = ridges.filter((r) => r.w >= 1.6);
+  const thin = ridges.filter((r) => r.w < 1.6);
+  const bake = (list: Ridge[], dx: number, dy: number) =>
     list.map((r) => curve(r.pts.map(([x, y]): Pt => [x + dx, y + dy]))).join(' ');
+
   const result: Solve = {
     ridges,
     minutiae,
     pad: { a, b },
     groove: [
-      { d: lifted(thick, 0, 0), w: 2.1 },
-      { d: lifted(thin, 0, 0), w: 1.5 },
+      { d: bake(thick, 0, 0), w: 2.2 },
+      { d: bake(thin, 0, 0), w: 1.55 },
     ],
     crest: [
-      { d: lifted(thick, -0.7, -1.05), w: 0.82 },
-      { d: lifted(thin, -0.7, -1.05), w: 0.6 },
+      { d: bake(thick, -0.6, -1.0), w: 0.9 },
+      { d: bake(thin, -0.6, -1.0), w: 0.62 },
     ],
   };
   CACHE.set(key, result);
   return result;
 };
 
-/** A computed minutia of the requested kind, capped to the inner pad. */
+/** A computed minutia of the requested kind, kept inside the pad. */
 export const pickMinutia = (solveResult: Solve, kind: 'bifurcation' | 'ending'): Minutia => {
   const { a, b } = solveResult.pad;
   const pool = solveResult.minutiae.filter((m) => {
     if (m.kind !== kind) return false;
     const nx = m.x / a;
     const ny = m.y / b;
-    return nx * nx + ny * ny < 0.55;
+    return nx * nx + ny * ny < 0.62 && ny < 0.55;
   });
   const list = pool.length ? pool : solveResult.minutiae.filter((m) => m.kind === kind);
-  return list[0] ?? { x: 0, y: 0, kind, angle: 0 };
+  return list[Math.floor(list.length * 0.34)] ?? { x: 0, y: 0, kind, angle: 0 };
 };
 
-const RidgeSet: React.FC<{ solveResult: Solve; tintA?: string; tintB?: string; opacity?: number }> = ({
-  solveResult,
-  tintA = '#2E1B12',
-  tintB = '#E0B48A',
-  opacity = 1,
-}) => (
+export const RidgeSet: React.FC<{
+  solveResult: Solve;
+  tintA?: string;
+  tintB?: string;
+  opacity?: number;
+  scale?: number;
+}> = ({ solveResult, tintA = '#20130C', tintB = '#E7BE97', opacity = 1, scale = 1 }) => (
   <g opacity={opacity} fill="none" strokeLinecap="round">
     {solveResult.groove.map((b, i) => (
-      <path key={`g${i}`} d={b.d} stroke={tintA} strokeWidth={b.w} opacity={0.62} />
+      <path key={`g${i}`} d={b.d} stroke={tintA} strokeWidth={b.w / scale} opacity={0.78} />
     ))}
     {solveResult.crest.map((b, i) => (
-      <path key={`c${i}`} d={b.d} stroke={tintB} strokeWidth={b.w} opacity={0.36} />
+      <path key={`c${i}`} d={b.d} stroke={tintB} strokeWidth={b.w / scale} opacity={0.34} />
     ))}
   </g>
 );
@@ -202,25 +196,26 @@ const RidgeSet: React.FC<{ solveResult: Solve; tintA?: string; tintB?: string; o
 /* The volar fingertip                                                        */
 /* ------------------------------------------------------------------------- */
 
-const SILHOUETTE = (a: number, b: number) => {
-  // palm-side index finger: rounded distal pad, gentle waist, then the shaft
-  const top = -b;
-  const sh = b * 1.06;
-  const wTop = a * 0.96;
-  const wWaist = a * 1.04;
-  const wBase = a * 1.1;
-  return `M ${-wTop * 0.62} ${top + b * 0.42}
-    C ${-wTop * 0.9} ${top + b * 0.12}, ${-wTop * 0.98} ${top + b * 0.02}, ${-wTop * 0.62} ${top - 2}
-    C ${-wTop * 0.2} ${top - b * 0.05}, ${wTop * 0.24} ${top - b * 0.045}, ${wTop * 0.6} ${top + 1}
-    C ${wTop * 0.97} ${top + b * 0.04}, ${wTop * 1.0} ${top + b * 0.16}, ${wTop * 0.9} ${top + b * 0.4}
-    C ${wWaist * 0.99} ${top + b * 0.85}, ${wWaist * 0.98} ${sh * 0.9}, ${wWaist} ${sh}
-    C ${wBase} ${sh + b * 0.7}, ${wBase * 0.98} ${sh + b * 1.5}, ${wBase} ${sh + b * 2.4}
-    L ${wBase * 0.96} ${sh + b * 3.4}
-    L ${-wBase * 0.96} ${sh + b * 3.4}
-    L ${-wBase} ${sh + b * 2.4}
-    C ${-wBase * 0.98} ${sh + b * 1.5}, ${-wBase} ${sh + b * 0.7}, ${-wWaist} ${sh}
-    C ${-wWaist * 0.99} ${sh * 0.9}, ${-wWaist * 0.98} ${top + b * 0.85}, ${-wTop * 0.9} ${top + b * 0.4}
-    Z`;
+const HALF = (y: number, a: number, b: number) => {
+  // half width of the finger shaft at a given padded y
+  const k = y / b;
+  if (k < -0.9) return a * 0.86;
+  if (k < 0) return a * (0.9 + 0.12 * smooth(clamp01((k + 0.9) / 0.9)));
+  if (k < 1.1) return a * (1.02 - 0.06 * smooth(clamp01(k / 1.1)));
+  return a * (0.96 + 0.1 * clamp01((k - 1.1) / 2.6));
+};
+
+const silhouette = (a: number, b: number, bottom: number): string => {
+  const ys = [-b - b * 0.02, -b * 0.86, -b * 0.6, -b * 0.3, 0, b * 0.35, b * 0.7, b * 1.05, b * 1.6, b * 2.4, bottom];
+  const left: Pt[] = ys.map((y) => [-HALF(y, a, b), y]);
+  const right: Pt[] = ys.map((y) => [HALF(y, a, b), y]);
+  const outline = [
+    [0, -b * 1.04] as Pt,
+    ...left,
+    [0, bottom + 40] as Pt,
+    ...right.slice().reverse(),
+  ];
+  return curve(outline, true);
 };
 
 export const VolarFinger: React.FC<{
@@ -229,148 +224,108 @@ export const VolarFinger: React.FC<{
   b?: number;
   spacing?: number;
   reveal?: number;
-  frame?: number;
-  children?: React.ReactNode;
   uid?: string;
-  showSkinRidges?: boolean;
-}> = ({ seed = 12, a = 148, b = 196, spacing = 8.4, reveal = 1, frame = 0, children, uid = 'vf' }) => {
+  bottom?: number;
+}> = ({ seed = 12, a = 132, b = 174, spacing = 8.2, reveal = 1, uid = 'vf', bottom = 1500 }) => {
   const solved = useMemo(() => solve(seed, a, b, spacing), [seed, a, b, spacing]);
-  const padPath = `M ${-a} 0 C ${-a} ${-b * 0.62}, ${-a * 0.6} ${-b}, 0 ${-b} C ${a * 0.6} ${-b}, ${a} ${-b * 0.62}, ${a} 0 C ${a} ${b * 0.6}, ${a * 0.62} ${b}, 0 ${b} C ${-a * 0.62} ${b}, ${-a} ${b * 0.6}, ${-a} 0 Z`;
   const scan = clamp01(reveal);
+  const body = silhouette(a, b, bottom);
+  const padPath = `M ${-a} 0 C ${-a} ${-b * 0.66}, ${-a * 0.62} ${-b * 0.99}, 0 ${-b * 0.99} C ${a * 0.62} ${-b * 0.99}, ${a} ${-b * 0.66}, ${a} 0 C ${a} ${b * 0.66}, ${a * 0.62} ${b * 0.99}, 0 ${b * 0.99} C ${-a * 0.62} ${b * 0.99}, ${-a} ${b * 0.66}, ${-a} 0 Z`;
   return (
     <g>
       <defs>
-        <linearGradient id={`skin${uid}`} x1="6%" y1="0%" x2="92%" y2="100%">
-          <stop offset="0%" stopColor="#D8AE87" />
-          <stop offset="22%" stopColor="#C99D7A" />
-          <stop offset="52%" stopColor="#966D52" />
-          <stop offset="82%" stopColor="#5A3E2E" />
-          <stop offset="100%" stopColor="#38261D" />
+        <linearGradient id={`skin${uid}`} x1="4%" y1="0%" x2="96%" y2="72%">
+          <stop offset="0%" stopColor="#C79A76" />
+          <stop offset="18%" stopColor="#B8896A" />
+          <stop offset="46%" stopColor="#94694F" />
+          <stop offset="74%" stopColor="#5F4232" />
+          <stop offset="100%" stopColor="#33231B" />
         </linearGradient>
-        <radialGradient id={`sub${uid}`} cx="34%" cy="26%" r="62%">
-          <stop offset="0%" stopColor="#E9BE97" stopOpacity={0.34} />
-          <stop offset="55%" stopColor="#B07E5C" stopOpacity={0.1} />
-          <stop offset="100%" stopColor="#2A1A13" stopOpacity={0} />
+        <radialGradient id={`key${uid}`} cx="26%" cy="18%" r="64%">
+          <stop offset="0%" stopColor="#E8BE96" stopOpacity={0.34} />
+          <stop offset="52%" stopColor="#B4805E" stopOpacity={0.08} />
+          <stop offset="100%" stopColor="#1E120C" stopOpacity={0} />
         </radialGradient>
         <linearGradient id={`rim${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#8FB6D6" stopOpacity={0.34} />
-          <stop offset="16%" stopColor="#8FB6D6" stopOpacity={0.06} />
-          <stop offset="84%" stopColor="#0B1420" stopOpacity={0} />
-          <stop offset="100%" stopColor="#0B1420" stopOpacity={0.5} />
+          <stop offset="0%" stopColor="#9CC0DC" stopOpacity={0.26} />
+          <stop offset="9%" stopColor="#9CC0DC" stopOpacity={0.03} />
+          <stop offset="88%" stopColor="#060B12" stopOpacity={0} />
+          <stop offset="100%" stopColor="#060B12" stopOpacity={0.52} />
         </linearGradient>
+        <linearGradient id={`fade${uid}`} x1="0%" y1="60%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={1} />
+          <stop offset="62%" stopColor="#FFFFFF" stopOpacity={0.85} />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
+        </linearGradient>
+        <mask id={`mask${uid}`}>
+          <rect x={-a * 2} y={-b * 2} width={a * 4} height={bottom + b * 2} fill={`url(#fade${uid})`} />
+        </mask>
         <clipPath id={`pad${uid}`}>
           <path d={padPath} />
         </clipPath>
-        <clipPath id={`body${uid}`}>
-          <path d={SILHOUETTE(a, b)} />
-        </clipPath>
-        <radialGradient id={`ao${uid}`} cx="50%" cy="42%" r="58%">
-          <stop offset="0%" stopColor="#000000" stopOpacity={0} />
-          <stop offset="72%" stopColor="#000000" stopOpacity={0.05} />
-          <stop offset="100%" stopColor="#000000" stopOpacity={0.42} />
+        <radialGradient id={`padShade${uid}`} cx="38%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#E9C49C" stopOpacity={0.16} />
+          <stop offset="60%" stopColor="#8A6047" stopOpacity={0.06} />
+          <stop offset="100%" stopColor="#1A100A" stopOpacity={0.5} />
         </radialGradient>
       </defs>
 
-      {/* body */}
-      <path d={SILHOUETTE(a, b)} fill={`url(#skin${uid})`} />
-      <path d={SILHOUETTE(a, b)} fill={`url(#sub${uid})`} />
-      <path d={SILHOUETTE(a, b)} fill={`url(#rim${uid})`} />
-      <g clipPath={`url(#body${uid})`}>
-        <path d={SILHOUETTE(a, b)} fill={`url(#ao${uid})`} />
-      </g>
+      <g mask={`url(#mask${uid})`}>
+        <path d={body} fill={`url(#skin${uid})`} />
+        <path d={body} fill={`url(#key${uid})`} />
+        <path d={body} fill={`url(#rim${uid})`} />
 
-      {/* ridges inside the pad only */}
-      <g clipPath={`url(#pad${uid})`}>
-        <rect x={-a} y={-b} width={a * 2} height={b * 2} fill="#B98C68" opacity={0.35} />
-        <RidgeSet solveResult={solved} opacity={0.55 + 0.45 * scan} />
-        {/* the scan sweep that resolves the print out of the skin */}
-        {scan < 1 ? (
-          <rect
-            x={-a}
-            y={-b + 2 * b * scan}
-            width={a * 2}
-            height={2 * b * (1 - scan) + 6}
-            fill="#8C6349"
-            opacity={0.55}
-          />
-        ) : null}
-        <rect x={-a} y={-b} width={a * 2} height={b * 2} fill={`url(#ao${uid})`} opacity={0.7} />
-      </g>
-
-      {/* flexion creases: thin dual-shaded concave valleys, not fat bands */}
-      {[
-        { y: b * 0.5, w: a * 1.02, bow: -b * 0.1, o: 0.5 },
-        { y: b * 0.84, w: a * 1.05, bow: -b * 0.06, o: 0.34 },
-      ].map((c, i) => (
-        <g key={i} opacity={c.o}>
-          <path
-            d={curve(
-              [
-                [-c.w * 0.94, c.y + b * 0.02],
-                [-c.w * 0.4, c.y + c.bow],
-                [0, c.y + c.bow * 1.25],
-                [c.w * 0.42, c.y + c.bow * 0.95],
-                [c.w * 0.94, c.y + b * 0.03],
-              ],
-              false,
-            )}
-            fill="none"
-            stroke="#2A1912"
-            strokeWidth={2.1}
-            opacity={0.55}
-          />
-          <path
-            d={curve(
-              [
-                [-c.w * 0.94, c.y + b * 0.02 + 3],
-                [-c.w * 0.4, c.y + c.bow + 3],
-                [0, c.y + c.bow * 1.25 + 3],
-                [c.w * 0.42, c.y + c.bow * 0.95 + 3],
-                [c.w * 0.94, c.y + b * 0.03 + 3],
-              ],
-              false,
-            )}
-            fill="none"
-            stroke="#E3BC97"
-            strokeWidth={1}
-            opacity={0.3}
-          />
+        {/* the pad itself: same skin, its own quiet modelling */}
+        <g clipPath={`url(#pad${uid})`}>
+          <ellipse cx={0} cy={0} rx={a} ry={b} fill="#A5765A" opacity={0.45} />
+          <RidgeSet solveResult={solved} opacity={0.34 + 0.66 * scan} />
+          {scan < 1 ? (
+            <rect x={-a} y={-b + 2 * b * scan} width={a * 2} height={2 * b * (1 - scan)} fill="#94684E" opacity={0.6} />
+          ) : null}
+          <ellipse cx={0} cy={0} rx={a} ry={b} fill={`url(#padShade${uid})`} />
         </g>
-      ))}
 
-      {/* knuckle shadow toward the shaft */}
-      <path
-        d={curve(
-          [
-            [-a * 1.02, b * 1.1],
-            [-a * 0.4, b * 1.2],
-            [a * 0.4, b * 1.2],
-            [a * 1.02, b * 1.1],
-          ],
-          false,
-        )}
-        fill="none"
-        stroke="#20130D"
-        strokeWidth={26}
-        opacity={0.22}
-        filter="url(#soft)"
-      />
-
-      {children}
-      <g opacity={0.16}>
-        <circle cx={-a * 0.3} cy={-b * 0.2} r={a * 0.5} fill="#F2C79E" filter="url(#soft)" />
+        {/* flexion creases: thin dual-shaded valleys, not fat bands */}
+        {[
+          { y: b * 1.06, w: a * 0.99, bow: -b * 0.075, o: 0.42 },
+          { y: b * 1.42, w: a * 1.02, bow: -b * 0.05, o: 0.28 },
+        ].map((c, i) => (
+          <g key={i} opacity={c.o}>
+            <path
+              d={curve(
+                [
+                  [-c.w, c.y + b * 0.03],
+                  [-c.w * 0.42, c.y + c.bow],
+                  [0, c.y + c.bow * 1.3],
+                  [c.w * 0.44, c.y + c.bow],
+                  [c.w, c.y + b * 0.035],
+                ],
+                false,
+              )}
+              fill="none"
+              stroke="#2A1912"
+              strokeWidth={2}
+              opacity={0.6}
+            />
+            <path
+              d={curve(
+                [
+                  [-c.w, c.y + b * 0.03 + 3.2],
+                  [-c.w * 0.42, c.y + c.bow + 3.2],
+                  [0, c.y + c.bow * 1.3 + 3.2],
+                  [c.w * 0.44, c.y + c.bow + 3.2],
+                  [c.w, c.y + b * 0.035 + 3.2],
+                ],
+                false,
+              )}
+              fill="none"
+              stroke="#E3BC97"
+              strokeWidth={1}
+              opacity={0.26}
+            />
+          </g>
+        ))}
       </g>
-      <text
-        x={0}
-        y={b * 3.2}
-        textAnchor="middle"
-        fill={T.slate}
-        fontFamily={SANS}
-        fontSize={0}
-        opacity={0}
-      >
-        {frame}
-      </text>
     </g>
   );
 };
@@ -383,14 +338,14 @@ export const MiniPrint: React.FC<{
   seed: number;
   size?: number;
   tone?: string;
-  marks?: { x: number; y: number; kind: 'bifurcation' | 'ending' }[];
+  marks?: Minutia[];
   at?: number;
-}> = ({ seed, size = 118, tone = T.amberHot, marks = [], at = 0 }) => {
+}> = ({ seed, size = 112, tone = '#93A7BC', marks = [], at = 0 }) => {
   const frame = useCurrentFrame();
   const p = smooth(clamp01((frame - at) / 22));
-  const a = size * 0.46;
-  const b = size * 0.56;
-  const solved = useMemo(() => solve(seed, a, b, 5.4), [seed, a, b]);
+  const a = size * 0.44;
+  const b = size * 0.54;
+  const solved = useMemo(() => solve(seed, a, b, 5.2), [seed, a, b]);
   if (p <= 0.001) return null;
   const clip = `mp${seed}`;
   return (
@@ -400,37 +355,24 @@ export const MiniPrint: React.FC<{
           <ellipse cx={0} cy={0} rx={a} ry={b} />
         </clipPath>
       </defs>
-      <ellipse cx={0} cy={0} rx={a} ry={b} fill="#1A1512" />
+      <ellipse cx={0} cy={0} rx={a} ry={b} fill="#171310" />
       <g clipPath={`url(#${clip})`}>
-        <RidgeSet solveResult={solved} tintA="#3E2A1E" tintB={tone} opacity={0.9} />
-        {marks.map((m, i) => {
-          const x = (m.x / a) * 1;
-          const y = (m.y / b) * 1;
-          return (
-            <g key={i}>
-              <circle
-                cx={m.x}
-                cy={m.y}
-                r={5 + (1 - p) * 3}
-                fill="none"
-                stroke={m.kind === 'bifurcation' ? T.amberHot : T.coral}
-                strokeWidth={1.4}
-                opacity={0.9}
-              />
-              <line
-                x1={m.x - 9}
-                y1={m.y}
-                x2={m.x + 9}
-                y2={m.y}
-                stroke={m.kind === 'bifurcation' ? T.amberHot : T.coral}
-                strokeWidth={0.8}
-                opacity={0.5 * (1 - Math.abs(x + y) * 0)}
-              />
-            </g>
-          );
-        })}
+        <RidgeSet solveResult={solved} tintA="#3A2A1F" tintB="#B9C6D2" opacity={0.9} />
+        {marks.map((m, i) => (
+          <g key={i}>
+            <circle
+              cx={m.x}
+              cy={m.y}
+              r={4.6}
+              fill="none"
+              stroke={m.kind === 'bifurcation' ? T.amberHot : T.coral}
+              strokeWidth={1.3}
+            />
+            <circle cx={m.x} cy={m.y} r={1.5} fill={m.kind === 'bifurcation' ? T.amberHot : T.coral} />
+          </g>
+        ))}
       </g>
-      <ellipse cx={0} cy={0} rx={a} ry={b} fill="none" stroke="rgba(236,239,242,0.22)" strokeWidth={1} />
+      <ellipse cx={0} cy={0} rx={a} ry={b} fill="none" stroke="rgba(236,239,242,0.2)" strokeWidth={1} />
     </g>
   );
 };
