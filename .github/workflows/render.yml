@@ -226,7 +226,9 @@ jobs:
         if: success()
         with:
           name: master-audio
-          path: out/mix.m4a
+          path: |
+            out/mix.m4a
+            build/audio/vo_full.m4a
           retention-days: 3
 
   assemble:

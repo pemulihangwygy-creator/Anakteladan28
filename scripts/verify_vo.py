@@ -98,8 +98,9 @@ def main() -> int:
         if not scene:
             log(f"FAIL: no timestamps for {key}")
             return 1
-        if cue["file"] != f"vo/vo{key[1:]}.mp3":
-            log(f"FAIL: {key} points at {cue['file']}")
+        expected = f"vo/vo0{key[1:]}.mp3"
+        if cue["file"] != expected:
+            log(f"FAIL: {key} points at {cue['file']}, expected {expected}")
             return 1
         start = cue["atFrame"] / fps
         rate = cue.get("rate") or 1.0
