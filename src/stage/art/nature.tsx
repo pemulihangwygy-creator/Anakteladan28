@@ -425,6 +425,22 @@ export const Fish: React.FC<{
       <path d={`M ${len * 0.08} ${h * 0.3} C ${len * 0.03} ${h * 0.9}, ${-len * 0.06} ${h * 0.86}, ${-len * 0.03} ${h * 0.32} Z`} fill={`url(#ff${uid})`} />
       <path d={`M ${-len * 0.16} ${-h * 0.5} C ${len * 0.0} ${-h * 1.0}, ${len * 0.1} ${-h * 0.92}, ${len * 0.19} ${-h * 0.56} Z`} fill={`url(#ff${uid})`} opacity={0.7} />
       <path d={bodyD} fill={`url(#fb${uid})`} />
+      <path d={bodyD} fill="none" stroke={shade(body[1], 0.45)} strokeWidth={Math.max(0.7, len * 0.012)} opacity={0.4} />
+      {/* gill line and a shadow under the belly */}
+      <path
+        d={`M ${len * 0.2} ${-h * 0.34} C ${len * 0.13} ${-h * 0.1}, ${len * 0.13} ${h * 0.16}, ${len * 0.19} ${h * 0.34}`}
+        stroke={shade(body[0], -0.4)}
+        strokeWidth={Math.max(0.6, len * 0.009)}
+        fill="none"
+        opacity={0.45 * detail}
+      />
+      <path
+        d={`M ${-len * 0.34} ${h * 0.2} C ${-len * 0.1} ${h * 0.36}, ${len * 0.1} ${h * 0.3}, ${len * 0.24} ${h * 0.12}`}
+        stroke={shade(body[0], -0.5)}
+        strokeWidth={Math.max(0.5, len * 0.014)}
+        fill="none"
+        opacity={0.3 * detail}
+      />
       {detail > 0.5 ? (
         <g>
           <path

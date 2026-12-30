@@ -261,60 +261,68 @@ export const Y1: React.FC<SceneProps> = ({ lead, vo, D }) => {
       <Layer p={1.04} dof={0.8}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           <defs>
-            <linearGradient id="wood1" x1="8%" y1="0%" x2="88%" y2="100%">
-              <stop offset="0%" stopColor="#3A2413" />
-              <stop offset="26%" stopColor="#7A4E28" />
-              <stop offset="56%" stopColor="#96602F" />
-              <stop offset="82%" stopColor="#5A381C" />
-              <stop offset="100%" stopColor="#20130A" />
+            <linearGradient id="deskTop" x1="14%" y1="0%" x2="86%" y2="100%">
+              <stop offset="0%" stopColor="#B27F46" />
+              <stop offset="34%" stopColor="#8C5F31" />
+              <stop offset="72%" stopColor="#5E3D1E" />
+              <stop offset="100%" stopColor="#3A2412" />
             </linearGradient>
-            <linearGradient id="wood2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#2A1A0D" />
-              <stop offset="40%" stopColor="#6E4522" />
-              <stop offset="74%" stopColor="#84512A" />
-              <stop offset="100%" stopColor="#180E07" />
+            <linearGradient id="deskFace" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#241508" />
+              <stop offset="12%" stopColor="#5A3A1C" />
+              <stop offset="46%" stopColor="#7A5027" />
+              <stop offset="74%" stopColor="#5C3C1D" />
+              <stop offset="100%" stopColor="#1C1007" />
             </linearGradient>
-            <linearGradient id="topLit" x1="20%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stopColor="#B98246" />
-              <stop offset="42%" stopColor="#8A5A30" />
-              <stop offset="100%" stopColor="#46301A" />
+            <linearGradient id="deskLip" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#8A6034" />
+              <stop offset="50%" stopColor="#C39459" />
+              <stop offset="100%" stopColor="#6E4A25" />
             </linearGradient>
           </defs>
-          <ellipse cx={566} cy={1204} rx={168} ry={26} fill="#070403" opacity={0.6} filter="url(#soft)" />
 
-          {/* slanted reading top */}
-          <path d={curve([[452, 992], [470, 966], [664, 962], [680, 988], [566, 1006]], true)} fill="url(#topLit)" />
-          <path d={curve([[470, 966], [664, 962], [668, 970], [472, 974]], true)} fill="#C79A5C" opacity={0.75} />
-          <path d={curve([[452, 992], [566, 1006], [680, 988], [682, 996], [566, 1014], [450, 1000]], true)} fill="#2A1A0E" opacity={0.85} />
+          <ellipse cx={566} cy={1186} rx={168} ry={22} fill="#070403" opacity={0.55} filter="url(#soft)" />
 
-          {/* books on the top */}
-          <path d={curve([[496, 966], [566, 960], [568, 972], [498, 978]], true)} fill="#8C3A2C" />
-          <path d={curve([[498, 958], [562, 953], [564, 962], [500, 967]], true)} fill="#2E4A57" />
-          <path d={curve([[500, 950], [556, 946], [558, 954], [502, 958]], true)} fill="#B99B62" />
-          {/* a sheet of paper left of the books */}
-          <path d={curve([[598, 962], [648, 958], [652, 968], [600, 973]], true)} fill="#D8CBAF" opacity={0.85} />
+          {/* front panel, slightly tapered, with a moulded lip */}
+          <path d={curve([[452, 992], [680, 992], [650, 1166], [484, 1166]], true)} fill="url(#deskFace)" />
+          <path d={curve([[452, 992], [680, 992], [676, 1004], [456, 1004]], true)} fill="url(#deskLip)" opacity={0.85} />
+          <path d={curve([[456, 1010], [564, 1030], [676, 1010], [672, 1022], [564, 1044], [460, 1022]], true)} fill="#120B05" opacity={0.55} />
+          <path d={curve([[484, 1166], [650, 1166], [654, 1184], [480, 1184]], true)} fill="#120B06" />
+          {/* panel lines and a soft key-light edge on the lit side */}
+          <path d="M 512 1012 L 500 1162" stroke="#1B0F07" strokeWidth={2} opacity={0.5} fill="none" />
+          <path d="M 620 1012 L 632 1162" stroke="#1B0F07" strokeWidth={2} opacity={0.5} fill="none" />
+          <path d="M 458 1002 L 490 1162" stroke="#C79A5C" strokeWidth={2.2} opacity={0.35} fill="none" />
+
+          {/* slanted reading top in perspective */}
+          <path d={curve([[452, 992], [566, 962], [680, 992], [566, 1016]], true)} fill="url(#deskTop)" />
+          <path d={curve([[452, 992], [566, 962], [566, 966], [456, 996]], true)} fill="#D2A567" opacity={0.5} />
+          <path d={curve([[566, 962], [572, 963], [572, 1016], [566, 1016]], true)} fill="#2A1809" opacity={0.45} />
+
+          {/* open notes, a pen and two books */}
+          <path d={curve([[486, 988], [540, 976], [546, 992], [492, 1004]], true)} fill="#E2D6BC" opacity={0.9} />
+          <path d={curve([[486, 988], [540, 976], [541, 982], [487, 994]], true)} fill="#FFF8E8" opacity={0.5} />
+          {[0, 1, 2, 3].map((i) => (
+            <path key={i} d={`M ${492 + i * 2} ${996 + i * 1.2} L ${536 + i * 1.4} ${987 + i * 1.2}`} stroke="#8C7A58" strokeWidth={1.1} opacity={0.55} />
+          ))}
+          <path d={curve([[604, 978], [656, 990], [654, 1002], [602, 990]], true)} fill="#8C3A2C" />
+          <path d={curve([[604, 970], [650, 981], [648, 990], [602, 980]], true)} fill="#2E4A57" />
+          <path d={curve([[548, 1002], [600, 1008], [599, 1013], [547, 1007]], true)} fill="#20242A" />
+          <path d="M 604 992 L 622 986" stroke="#C9B07A" strokeWidth={2.4} strokeLinecap="round" />
 
           {/* gooseneck microphone */}
-          <path d={ribbon([[640, 966], [654, 930], [636, 902], [616, 892]], [5, 3.6, 3, 2.6])} fill="#1B1B20" />
-          <path d={curve([[606, 886], [622, 882], [630, 894], [614, 900]], true)} fill="#3E3E48" />
-          <ellipse cx={618} cy={892} rx={9} ry={9} fill="#0C0C10" />
-
-          {/* body: front panel and column */}
-          <path d={curve([[472, 1000], [660, 998], [648, 1128], [486, 1128]], true)} fill="url(#wood1)" />
-          <path d={curve([[472, 1000], [566, 1018], [660, 998], [658, 1006], [566, 1026], [474, 1008]], true)} fill="#1A1008" opacity={0.7} />
-          <path d={curve([[500, 1128], [632, 1128], [626, 1196], [506, 1196]], true)} fill="url(#wood2)" />
-          <path d={curve([[486, 1196], [648, 1196], [654, 1214], [480, 1214]], true)} fill="#251708" />
-          <path d={curve([[486, 1128], [648, 1128], [652, 1136], [482, 1136]], true)} fill="#170E07" opacity={0.8} />
-          {/* grain and edge light */}
-          <path d={curve([[512, 1012], [524, 1064], [516, 1120]], false)} stroke="#3A2413" strokeWidth={2} fill="none" opacity={0.5} />
-          <path d={curve([[604, 1010], [598, 1064], [606, 1122]], false)} stroke="#B07E46" strokeWidth={1.6} fill="none" opacity={0.35} />
-          <path d={curve([[486, 1004], [486, 1124]], false)} stroke="#C08C4E" strokeWidth={2.4} fill="none" opacity={0.4} />
+          <path d={ribbon([[648, 992], [662, 958], [644, 932], [624, 922]], [4.6, 3.2, 2.6, 2.2])} fill="#191A1F" />
+          <path d={curve([[612, 916], [628, 912], [636, 924], [620, 930]], true)} fill="#3E3E48" />
+          <ellipse cx={620} cy={922} rx={8.4} ry={8.4} fill="#0C0C10" />
         </svg>
       </Layer>
 
       {/* --- the row we are standing behind -------------------------------- */}
       <Layer p={1.55} dof={7}>
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          <rect width={1080} height={1920} fill="#0A0705" opacity={0.55} />
+          <path d={curve([[-40, 1330], [420, 1352], [1120, 1330], [1120, 1980], [-40, 1980]], true)} fill="#100A06" />
+          <path d={curve([[-40, 1330], [420, 1352], [1120, 1330]], false)} stroke="#4A3218" strokeWidth={4} fill="none" opacity={0.35} />
+          <ellipse cx={566} cy={1330} rx={430} ry={70} fill="#FFB877" opacity={0.1} filter="url(#bloomSoft)" />
           <g opacity={0.92}>
             <Audience
               rows={[

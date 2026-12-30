@@ -75,17 +75,43 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
           {/* surface, seen from below */}
           <path d={curve([[-40, 60], [300, 30], [700, 74], [1120, 40]], false)} stroke="#CFEFF7" strokeWidth={9} fill="none" opacity={0.3} filter="url(#paintFine)" />
           <path d={curve([[-40, 96], [400, 60], [760, 110], [1120, 76]], false)} stroke="#A8E4EE" strokeWidth={16} fill="none" opacity={0.14} filter="url(#soft)" />
-          {/* rock ledge, bottom-left */}
+          {/* the Camarinal sill: a wide, softly shaded sea floor, not a black blob */}
+          <defs>
+            <linearGradient id="sillFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#123033" />
+              <stop offset="42%" stopColor="#0C2226" />
+              <stop offset="100%" stopColor="#061114" />
+            </linearGradient>
+            <linearGradient id="sillCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#264E50" stopOpacity={0} />
+              <stop offset="38%" stopColor="#4E8586" stopOpacity={0.5} />
+              <stop offset="72%" stopColor="#356062" stopOpacity={0.35} />
+              <stop offset="100%" stopColor="#1B3839" stopOpacity={0} />
+            </linearGradient>
+          </defs>
           <path
-            d={curve([[-60, 1920], [-40, 1560], [80, 1500], [220, 1520], [300, 1600], [340, 1920]], true)}
-            fill="#0A1519"
+            d={curve([[-60, 1960], [-40, 1720], [140, 1610], [360, 1626], [520, 1700], [700, 1656], [900, 1604], [1120, 1688], [1120, 1980], [-60, 1980]], true)}
+            fill="url(#sillFill)"
           />
           <path
-            d={curve([[-60, 1920], [-40, 1560], [80, 1500], [220, 1520], [300, 1600], [340, 1920]], true)}
+            d={curve([[-40, 1720], [140, 1610], [360, 1626], [520, 1700], [700, 1656], [900, 1604], [1120, 1688]], false)}
+            stroke="url(#sillCrest)"
+            strokeWidth={7}
             fill="none"
-            stroke="#1E3A3A"
-            strokeWidth={3}
-            opacity={0.6}
+          />
+          <path
+            d={curve([[120, 1640], [200, 1700], [280, 1780]], false)}
+            stroke="#0A1C1F"
+            strokeWidth={2.4}
+            fill="none"
+            opacity={0.5}
+          />
+          <path
+            d={curve([[760, 1660], [840, 1730], [930, 1810]], false)}
+            stroke="#0A1C1F"
+            strokeWidth={2.2}
+            fill="none"
+            opacity={0.45}
           />
         </svg>
       </Layer>
@@ -113,9 +139,9 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
                     len={f.len * f.scale}
                     phase={phase * 2.6}
                     flip={f.side > 0 ? !flip : flip}
-                    body={f.side > 0 ? ['#7E93A6', '#B9CBD6'] : ['#9FB6A6', '#D6E6D2']}
-                    fin={f.side > 0 ? '#93A9BC' : '#B2C8B8'}
-                    opacity={0.9}
+                    body={f.side > 0 ? ['#1E3B57', '#5F87AC'] : ['#1D4A47', '#63A29B']}
+                    fin={f.side > 0 ? '#3C5C7A' : '#3F6F69'}
+                    opacity={0.82}
                     detail={f.scale > 0.86 ? 1 : 0.5}
                   />
                 );
@@ -144,7 +170,7 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
         }}
       >
         <svg width={168} height={76} viewBox="0 0 168 76" style={{ display: 'block', marginBottom: 10 }}>
-          <g stroke="#E8D6B4" strokeWidth={1.2} fill="none" opacity={0.9}>
+          <g stroke="#E8D6B4" strokeWidth={1.2} fill="none" opacity={0.82}>
             <path d={curve([[6, 54], [40, 52], [120, 52], [160, 54], [150, 62], [20, 62]], true)} />
             <path d={curve([[52, 52], [56, 30], [110, 28], [116, 52]], false)} />
             <path d="M 84 28 L 84 8" />
