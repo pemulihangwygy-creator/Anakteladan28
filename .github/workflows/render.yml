@@ -219,7 +219,7 @@ jobs:
         run: |
           git config user.name "anakteladan28-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -f out/audio.log out/vo-check.log || true
+          git add -f out/audio.log out/vo-check.log src/audio/cues.json || true
           git commit -m "audio log ${{ github.run_id }}" || echo "no log"
           git push origin HEAD:${GITHUB_REF_NAME} || echo "push skipped"
       - uses: actions/upload-artifact@v4
