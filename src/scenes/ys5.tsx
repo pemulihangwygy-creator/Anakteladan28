@@ -32,6 +32,15 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
   // the boundary leans as it descends and undulates at two scales
   const boundary = straitFront;
 
+  const frontPath = useMemo(() => {
+    const pts: [number, number][] = [];
+    for (let y = -80; y <= 2000; y += 26) {
+      const wob = Math.sin(y * 0.011 + frame / 120) * 20 + Math.sin(y * 0.029 - frame / 80) * 9;
+      pts.push([boundary(y) + wob, y]);
+    }
+    return curve(pts);
+  }, [boundary, frame]);
+
   const schools = useMemo(
     () => [
       { seed: 3, cx: 236, cy: 800, ax: 108, ay: 96, len: 64, count: 7, side: -1, speed: 0.42 },
@@ -72,6 +81,44 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
             atlantic={['#0D5C63', '#1E8F94', '#5FC4C0']}
             mediterranean={['#061A3A', '#0B2C5E', '#1E5A96']}
           />
+          {/* depth haze and light shafts from the surface */}
+          <defs>
+            <radialGradient id="hazeAtl" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#7FDFD6" stopOpacity={0.22} />
+              <stop offset="60%" stopColor="#2C8B8C" stopOpacity={0.08} />
+              <stop offset="100%" stopColor="#082125" stopOpacity={0} />
+            </radialGradient>
+            <radialGradient id="hazeMed" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#5C9BD8" stopOpacity={0.2} />
+              <stop offset="62%" stopColor="#17427C" stopOpacity={0.07} />
+              <stop offset="100%" stopColor="#04122C" stopOpacity={0} />
+            </radialGradient>
+            <linearGradient id="shaft" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#E8FEFF" stopOpacity={0.4} />
+              <stop offset="55%" stopColor="#BEF0F5" stopOpacity={0.12} />
+              <stop offset="100%" stopColor="#9FE4EE" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <ellipse cx={230} cy={620} rx={420} ry={520} fill="url(#hazeAtl)" />
+          <ellipse cx={830} cy={880} rx={400} ry={560} fill="url(#hazeMed)" />
+          {[
+            [130, 74, 210],
+            [300, 96, 260],
+            [452, 62, 200],
+            [720, 84, 240],
+            [880, 66, 190],
+          ].map(([x, w, h], i) => (
+            <path
+              key={`sh${i}`}
+              d={`M ${x} -40 L ${x + w} -40 L ${x + w + h * 0.42} ${h + 420} L ${x + h * 0.18} ${h + 420} Z`}
+              fill="url(#shaft)"
+              opacity={0.5 - i * 0.05}
+            />
+          ))}
+          {/* the front itself */}
+          <path d={frontPath} fill="none" stroke="#CFF6F8" strokeWidth={16} opacity={0.12} filter="url(#soft)" />
+          <path d={frontPath} fill="none" stroke="#EAFDFF" strokeWidth={3.4} opacity={0.34} />
+
           {/* surface, seen from below */}
           <path d={curve([[-40, 60], [300, 30], [700, 74], [1120, 40]], false)} stroke="#CFEFF7" strokeWidth={9} fill="none" opacity={0.3} filter="url(#paintFine)" />
           <path d={curve([[-40, 96], [400, 60], [760, 110], [1120, 76]], false)} stroke="#A8E4EE" strokeWidth={16} fill="none" opacity={0.14} filter="url(#soft)" />
