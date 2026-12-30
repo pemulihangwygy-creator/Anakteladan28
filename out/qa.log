@@ -7,10 +7,13 @@ PASS  no fish can cross the density front — closest approach 52.0 px (limit 52
 PASS  captions respect the 18% bottom safe zone — bottom 350
 PASS  captions respect the side margin
 PASS  every callout and recap tile sits inside its spoken word
-PASS  the cue sheet carries one VO cue per shot, at the scored frame
-PASS  master is 1080x1920 60 fps H.264 High with AAC 48 kHz 256k, faststart — 1080x1920 High 60fps aac 256k faststart=true
-PASS  master loudness hits -14 LUFS and stays under -1.0 dBTP — -14.54 LUFS / -1.46 dBTP
-PASS  frame count matches the score — 10666 frames
+FAIL  the cue sheet carries one VO cue per shot, at the scored frame
+PASS  master is 1080x1920 60 fps H.264 High with AAC 48 kHz 256k, faststart — 1080x1920 High 60fps aac 257k faststart=true
+PASS  master loudness hits -14 LUFS and stays under -1.0 dBTP — -14.45 LUFS / -1.44 dBTP
+PASS  frame count matches the score — 10452 frames
 PASS  contact sheet written — 62 frames
 
-14/14 checks passed
+13/14 checks passed
+
+FAILED:
+ - the cue sheet carries one VO cue per shot, at the scored frame: 
