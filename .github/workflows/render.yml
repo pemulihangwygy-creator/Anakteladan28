@@ -226,9 +226,14 @@ jobs:
         if: success()
         with:
           name: master-audio
-          path: |
-            out/mix.m4a
-            build/audio/vo_full.m4a
+          path: out/mix.m4a
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: vo-master
+          path: build/audio/vo_full.m4a
           retention-days: 3
 
   assemble:
@@ -336,14 +341,16 @@ jobs:
           fi
           # mux: keep both streams untouched, and never let the shorter one
           # trim the other — the mix is authored to the exact picture length
-          AUD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 artifacts/master-audio/mix.m4a)
+          MIX=$(find artifacts -name 'mix.m4a' | head -1)
+          if [ -z "$MIX" ]; then echo "no mix.m4a in the audio artifact"; ls -lR artifacts || true; exit 1; fi
+          AUD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$MIX")
           echo "audio ${AUD}s vs picture" >> out/assemble.log
-          if ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
+          if ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i "$MIX" \
             -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1; then
             echo "muxed with both streams copied" >> out/assemble.log
           else
             echo "stream copy mux failed; padding the audio to the picture" >> out/assemble.log
-            ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i artifacts/master-audio/mix.m4a \
+            ffmpeg -y -hide_banner -loglevel error -i out/video-mute.mp4 -i "$MIX" \
               -map 0:v:0 -map 1:a:0 -c:v copy -af apad -c:a aac -b:a 256k -ar 48000 \
               -shortest -movflags +faststart out/Anakteladan28_1080p60.mp4 >> out/assemble.log 2>&1
           fi
