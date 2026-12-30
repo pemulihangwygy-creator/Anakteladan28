@@ -352,7 +352,7 @@ export const Y7: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </svg>
       </Layer>
 
-      <Badge label="Siklus air" sub="EMPAT LANGKAH" side="right" top={250} at={D * 0.12} />
+      <Badge label="Siklus air" sub="EMPAT LANGKAH" top={250} at={D * 0.12} />
       <CaptionScrim />
       <Vignette strength={0.4} />
       <Captions narration="y7" lead={lead} voFrames={vo} />

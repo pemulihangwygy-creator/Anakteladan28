@@ -150,7 +150,7 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Embers count={34} seed={19} origin={[540, 900]} spread={720} rise={-560} tint="#FFD2A0" size={2.2} speed={1.2} />
       </Layer>
 
-      <Badge label="1957 · Nukleosintesis" sub="BINTANG YANG MENEMPA BESI" side="right" top={250} at={D * 0.56} />
+      <Badge label="1957 · Nukleosintesis" sub="BINTANG YANG MENEMPA BESI" top={250} at={D * 0.56} />
       <Halation x={540} y={880} r={760} color="#FFC48E" strength={0.22 + blast * 0.2} />
       <Dust count={30} seed={7} width={1080} height={1800} size={1.8} tint="#DCE7FF" speed={0.16} top={0} opacity={0.3} />
       <CaptionScrim />

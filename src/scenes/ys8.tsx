@@ -190,7 +190,7 @@ export const Y8: React.FC<SceneProps> = ({ lead, vo, D }) => {
         Enam tanda · enam bidang
       </div>
 
-      <Badge label="Rekap" sub="ENAM BIDANG ILMU" side="right" top={300} at={D * 0.06} />
+      <Badge label="Rekap" sub="ENAM BIDANG ILMU" top={250} at={D * 0.06} />
       <CaptionScrim />
       <Vignette strength={0.36} />
       <Captions narration="y8" lead={lead} voFrames={vo} />

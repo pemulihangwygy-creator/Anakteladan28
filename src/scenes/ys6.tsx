@@ -146,7 +146,7 @@ export const Y6: React.FC<SceneProps> = ({ lead, vo, D }) => {
         <Dust count={30} seed={61} width={1080} height={760} size={2} tint="#C9D6F0" speed={0.24} top={980} opacity={0.5} />
       </Layer>
 
-      <Badge label="1929 · Edwin Hubble" sub="LANGIT YANG MENGEMBANG" side="right" top={250} at={D * 0.62} />
+      <Badge label="1929 · Edwin Hubble" sub="LANGIT YANG MENGEMBANG" top={250} at={D * 0.62} />
       <Halation x={664} y={1500} r={420} color="#FFB877" strength={0.2 * flicker} />
       <CaptionScrim />
       <Vignette strength={0.52} />

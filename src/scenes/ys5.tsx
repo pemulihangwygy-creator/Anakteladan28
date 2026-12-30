@@ -168,7 +168,7 @@ export const Y5: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </div>
       </div>
 
-      <Badge label="Selat Gibraltar" sub="DUA LAUT, SATU AMBANG" side="right" top={250} at={D * 0.2} />
+      <Badge label="Selat Gibraltar" sub="DUA LAUT, SATU AMBANG" top={250} at={D * 0.2} />
       <Halation x={520} y={420} r={760} color="#9FE0E8" strength={0.12} />
       <CaptionScrim />
       <Vignette strength={0.38} />

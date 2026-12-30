@@ -246,7 +246,8 @@ export const CaptionScrim: React.FC = () => (
   <AbsoluteFill
     style={{
       background:
-        'linear-gradient(to top, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.42) 10%, rgba(0,0,0,0.16) 20%, rgba(0,0,0,0.04) 27%, rgba(0,0,0,0) 34%)',
+        // bottoms out at 0.82 on every frame, from 68% of the frame downward
+        'linear-gradient(to top, rgba(4,6,12,0.82) 0%, rgba(4,6,12,0.66) 7%, rgba(4,6,12,0.34) 18%, rgba(4,6,12,0.10) 27%, rgba(4,6,12,0) 32%)',
       pointerEvents: 'none',
     }}
   />

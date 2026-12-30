@@ -63,7 +63,7 @@ export const Y2: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </svg>
       </Layer>
 
-      <Badge label="Peluang identik ≈ 1 : 64 miliar" sub="ESTIMASI MINUTIAE" side="right" top={250} at={D * 0.58} />
+      <Badge label="Peluang identik ≈ 1 : 64 miliar" sub="ESTIMASI MINUTIAE" top={250} at={D * 0.58} />
       <Halation x={520} y={880} r={700} color="#FFB877" strength={0.16} />
       <Layer p={1.35}>
         <Dust count={26} seed={31} width={1080} height={1700} size={2.4} tint="#FFD9AE" speed={0.5} top={120} opacity={0.35} />
