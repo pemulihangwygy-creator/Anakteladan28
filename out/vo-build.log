@@ -1,60 +1,60 @@
 Anakteladan28 · narration build
 voice id-ID-ArdiNeural · budget 167.0 s of speech
 python 3.11.18
---- generating at rate +0% ---
-  y1:  17.75 s   36 words
-  y2:  27.48 s   56 words
-  y3:  26.12 s   56 words
-  y4:  25.01 s   44 words
-  y5:  24.95 s   48 words
-  y6:  22.42 s   43 words
-  y7:  23.79 s   38 words
-  y8:  21.34 s   32 words
-  y9:  19.28 s   38 words
-content at +0%: 208.14 s in 117 s
-over budget (1.246x) — retrying at +29%
---- generating at rate +29% ---
-  y1:  14.29 s   36 words
-  y2:  22.32 s   56 words
-  y3:  21.30 s   56 words
-  y4:  20.88 s   44 words
-  y5:  19.81 s   48 words
-  y6:  18.39 s   43 words
-  y7:  19.40 s   38 words
-  y8:  17.55 s   32 words
-  y9:  15.87 s   38 words
-content at +29%: 169.81 s in 127 s
-over budget (1.017x) — retrying at +35%
---- generating at rate +35% ---
-  y1:  13.86 s   36 words
-  y2:  21.58 s   56 words
-  y3:  20.53 s   56 words
-  y4:  20.28 s   44 words
-  y5:  19.04 s   48 words
-  y6:  17.77 s   43 words
-  y7:  18.75 s   38 words
-  y8:  16.98 s   32 words
-  y9:  15.34 s   38 words
-content at +35%: 164.12 s in 145 s
-  wrote public/vo/vo01.mp3  13.86 s
-  wrote public/vo/vo02.mp3  21.58 s
-  wrote public/vo/vo03.mp3  20.53 s
-  wrote public/vo/vo04.mp3  20.28 s
-  wrote public/vo/vo05.mp3  19.04 s
-  wrote public/vo/vo06.mp3  17.77 s
-  wrote public/vo/vo07.mp3  18.75 s
-  wrote public/vo/vo08.mp3  16.98 s
-  wrote public/vo/vo09.mp3  15.34 s
+--- generating at rate +10% ---
+  y1:  15.92 s   36 words
+  y2:  24.62 s   56 words
+  y3:  23.62 s   56 words
+  y4:  22.64 s   44 words
+  y5:  22.46 s   48 words
+  y6:  20.21 s   43 words
+  y7:  21.46 s   38 words
+  y8:  19.25 s   32 words
+  y9:  17.37 s   38 words
+content at +10%: 187.54 s in 142 s
+over budget (1.123x) — retrying at +22%
+--- generating at rate +22% ---
+  y1:  14.48 s   36 words
+  y2:  22.65 s   56 words
+  y3:  21.70 s   56 words
+  y4:  21.03 s   44 words
+  y5:  20.42 s   48 words
+  y6:  18.60 s   43 words
+  y7:  19.69 s   38 words
+  y8:  17.74 s   32 words
+  y9:  16.02 s   38 words
+content at +22%: 172.33 s in 143 s
+over budget (1.032x) — retrying at +28%
+--- generating at rate +28% ---
+  y1:  13.98 s   36 words
+  y2:  21.78 s   56 words
+  y3:  20.86 s   56 words
+  y4:  20.34 s   44 words
+  y5:  19.51 s   48 words
+  y6:  17.98 s   43 words
+  y7:  18.97 s   38 words
+  y8:  17.09 s   32 words
+  y9:  15.45 s   38 words
+content at +28%: 165.94 s in 109 s
+  wrote public/vo/vo01.mp3  13.98 s
+  wrote public/vo/vo02.mp3  21.78 s
+  wrote public/vo/vo03.mp3  20.86 s
+  wrote public/vo/vo04.mp3  20.34 s
+  wrote public/vo/vo05.mp3  19.51 s
+  wrote public/vo/vo06.mp3  17.98 s
+  wrote public/vo/vo07.mp3  18.97 s
+  wrote public/vo/vo08.mp3  17.09 s
+  wrote public/vo/vo09.mp3  15.45 s
 
-narration content: 164.12 s · words: 391
+narration content: 165.94 s · words: 391
 {
-  "y1": 13.858,
-  "y2": 21.576,
-  "y3": 20.528,
-  "y4": 20.282,
-  "y5": 19.044,
-  "y6": 17.768,
-  "y7": 18.75,
-  "y8": 16.976,
-  "y9": 15.34
+  "y1": 13.976,
+  "y2": 21.784,
+  "y3": 20.856,
+  "y4": 20.336,
+  "y5": 19.512,
+  "y6": 17.976,
+  "y7": 18.968,
+  "y8": 17.088,
+  "y9": 15.448
 }
