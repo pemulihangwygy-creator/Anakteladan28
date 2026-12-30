@@ -102,10 +102,14 @@ def main() -> int:
         if cue["file"] != expected:
             log(f"FAIL: {key} points at {cue['file']}, expected {expected}")
             return 1
+        # the timestamps are absolute in the narration edit; the master places
+        # each scene at its own cue frame, so rebase onto the scene offset
         start = cue["atFrame"] / fps
+        offset = float(scene.get("offset", 0.0))
         rate = cue.get("rate") or 1.0
         for word in scene["words"]:
-            intervals.append((key, start + word["t"] / rate, start + (word["t"] + word["d"]) / rate))
+            rel = word["t"] - offset
+            intervals.append((key, start + rel / rate, start + (rel + word["d"]) / rate))
 
     total_speech = sum(end - start for _, start, end in intervals)
     last_word_end = max(end for _, _, end in intervals)
