@@ -6,7 +6,7 @@
   out/score.mjs  2.3kb
 
 ⚡ Done in 3ms
-music bed: 179.17s, 50 bars @ 66bpm
+music bed: 175.60s, 49 bars @ 66bpm
 plan: 9 ambience beds, 22 foley hits
 recordings present: 8/31 slots
 missing recordings:
@@ -29,9 +29,10 @@ missing recordings:
 > anakteladan28-studio@1.0.0 mix
 > node tools/mix.mjs
 
-measured: -27.48 LUFS / -5.63 dBTP
-Input Integrated:    -14.5 LUFS
-Input True Peak:      -1.5 dBTP
+vo stem: 174.200000 s -> build/audio/vo_full.m4a
+measured: -27.02 LUFS / -6.55 dBTP
+Input Integrated:    -14.4 LUFS
+Input True Peak:      -1.4 dBTP
 missing recordings: 31 slots left silent
 report: out/sfx-missing.json
 master audio ready: out/mix.m4a
