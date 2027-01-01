@@ -321,7 +321,7 @@ const HALF = (y: number, a: number, b: number) => {
   if (k < -0.9) return a * 0.86;
   if (k < 0) return a * (0.9 + 0.12 * smooth(clamp01((k + 0.9) / 0.9)));
   if (k < 1.1) return a * (1.02 - 0.06 * smooth(clamp01(k / 1.1)));
-  return a * (0.96 + 0.1 * clamp01((k - 1.1) / 2.6));
+  return a * (0.86 + 0.12 * clamp01((k - 1.1) / 2.4));
 };
 
 const silhouette = (a: number, b: number, bottom: number): string => {
@@ -382,6 +382,21 @@ export const VolarFinger: React.FC<{
         <clipPath id={`pad${uid}`}>
           <path d={padPath} />
         </clipPath>
+        <radialGradient id={`edge${uid}`} cx="50%" cy="48%" r="52%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity={1} />
+          <stop offset="74%" stopColor="#FFFFFF" stopOpacity={1} />
+          <stop offset="92%" stopColor="#FFFFFF" stopOpacity={0.35} />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
+        </radialGradient>
+        <mask id={`padMask${uid}`}>
+          <ellipse cx={0} cy={0} rx={a} ry={b} fill={`url(#edge${uid})`} />
+        </mask>
+        <linearGradient id={`padLight${uid}`} x1="8%" y1="0%" x2="94%" y2="100%">
+          <stop offset="0%" stopColor="#F7D3AC" stopOpacity={0.16} />
+          <stop offset="34%" stopColor="#C79A76" stopOpacity={0.02} />
+          <stop offset="72%" stopColor="#3A2418" stopOpacity={0.18} />
+          <stop offset="100%" stopColor="#1C110A" stopOpacity={0.34} />
+        </linearGradient>
         <radialGradient id={`padInner${uid}`} cx="40%" cy="32%" r="66%">
           <stop offset="0%" stopColor="#F0C89F" stopOpacity={0.1} />
           <stop offset="58%" stopColor="#8A6047" stopOpacity={0} />
@@ -398,11 +413,14 @@ export const VolarFinger: React.FC<{
         {/* the pad itself: same skin, its own quiet modelling */}
         <g clipPath={`url(#pad${uid})`}>
           <ellipse cx={0} cy={0} rx={a} ry={b} fill="#8E6349" opacity={0.18} />
-          <RidgeSet solveResult={solved} opacity={0.34 + 0.66 * scan} />
+          <g mask={`url(#padMask${uid})`}>
+            <RidgeSet solveResult={solved} opacity={0.34 + 0.66 * scan} />
+          </g>
           {scan < 1 ? (
             <rect x={-a} y={-b + 2 * b * scan} width={a * 2} height={2 * b * (1 - scan)} fill="#94684E" opacity={0.6} />
           ) : null}
           <ellipse cx={0} cy={0} rx={a} ry={b} fill={`url(#padInner${uid})`} />
+          <ellipse cx={0} cy={0} rx={a} ry={b} fill={`url(#padLight${uid})`} />
         </g>
 
         {/* flexion creases: thin dual-shaded valleys, not fat bands */}
