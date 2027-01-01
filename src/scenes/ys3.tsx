@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { CaptionScrim, Captions, Vignette, wordAt } from '../stage/chrome';
 import { Chip, Header, Leader, Parchment, ParchmentInk, Plate, T } from '../stage/plate';
 import { Dust } from '../stage/atmosphere';
-import { curve, type Pt } from '../stage/art/ink';
+import { curve, ribbon, type Pt } from '../stage/art/ink';
 import { SANS } from '../fonts';
 import { clamp01, mix, seeded, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
@@ -53,54 +53,33 @@ const Meteor: React.FC<{
   opacity: number;
 }> = ({ from, to, lift, p, len, seed, opacity }) => {
   const rnd = useMemo(() => seeded(seed), [seed]);
-  const ctrl: Pt = [mix(from[0], to[0], 0.5) + lift, mix(from[1], to[1], 0.5)];
-  const head: Pt = [
-    (1 - p) * (1 - p) * from[0] + 2 * (1 - p) * p * ctrl[0] + p * p * to[0],
-    (1 - p) * (1 - p) * from[1] + 2 * (1 - p) * p * ctrl[1] + p * p * to[1],
-  ];
-  const tailP = Math.max(0, p - len);
-  const tail: Pt = [
-    (1 - tailP) * (1 - tailP) * from[0] + 2 * (1 - tailP) * tailP * ctrl[0] + tailP * tailP * to[0],
-    (1 - tailP) * (1 - tailP) * from[1] + 2 * (1 - tailP) * tailP * ctrl[1] + tailP * tailP * to[1],
-  ];
-  const sparks = Array.from({ length: 7 }, (_, i) => {
-    const q = Math.max(0, p - len * (0.2 + (i / 7) * 0.9));
-    const x = (1 - q) * (1 - q) * from[0] + 2 * (1 - q) * q * ctrl[0] + q * q * to[0];
-    const y = (1 - q) * (1 - q) * from[1] + 2 * (1 - q) * q * ctrl[1] + q * q * to[1];
-    return { x: x + (rnd() - 0.5) * 34, y: y + (rnd() - 0.5) * 26, r: 0.9 + rnd() * 1.7 };
-  });
+  const at = (q: number): Pt => {
+    const c: Pt = [mix(from[0], to[0], 0.5) + lift, mix(from[1], to[1], 0.5)];
+    return [
+      (1 - q) * (1 - q) * from[0] + 2 * (1 - q) * q * c[0] + q * q * to[0],
+      (1 - q) * (1 - q) * from[1] + 2 * (1 - q) * q * c[1] + q * q * to[1],
+    ];
+  };
+  const steps = 14;
+  const spine: Pt[] = Array.from({ length: steps }, (_, i) => at(Math.max(0, p - len * (1 - i / (steps - 1)))));
+  const widths = spine.map((_, i) => 0.5 + 5.2 * (i / (steps - 1)) ** 1.6);
+  const head = spine[spine.length - 1];
+  const embers = Array.from({ length: 6 }, () => ({
+    x: head[0] - (10 + rnd() * 90),
+    y: head[1] - (4 + rnd() * 40),
+    r: 0.8 + rnd() * 1.6,
+    o: 0.35 + rnd() * 0.45,
+  }));
   return (
     <g opacity={opacity}>
-      <path
-        d={curve([tail, [mix(tail[0], head[0], 0.5) + 6, mix(tail[1], head[1], 0.5) - 10], head], false)}
-        stroke="#F2A25C"
-        strokeWidth={9}
-        strokeLinecap="round"
-        fill="none"
-        opacity={0.16}
-        filter="url(#soft)"
-      />
-      <path
-        d={curve([tail, [mix(tail[0], head[0], 0.5) + 4, mix(tail[1], head[1], 0.5) - 7], head], false)}
-        stroke="#FFD9A6"
-        strokeWidth={3.2}
-        strokeLinecap="round"
-        fill="none"
-        opacity={0.85}
-      />
-      <path
-        d={curve([tail, [mix(tail[0], head[0], 0.5) + 3, mix(tail[1], head[1], 0.5) - 5], head], false)}
-        stroke="#FFFFFF"
-        strokeWidth={1.2}
-        strokeLinecap="round"
-        fill="none"
-        opacity={0.9}
-      />
-      {sparks.map((s, i) => (
-        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFC98D" opacity={0.55 + 0.4 * Math.sin(i + seed)} />
+      <path d={ribbon(spine, widths.map((w) => w * 2.6), 0.5)} fill="#F2A25C" opacity={0.14} filter="url(#soft)" />
+      <path d={ribbon(spine, widths, 0.5)} fill="#FFD9A6" opacity={0.5} />
+      <path d={ribbon(spine.slice(-5).map(([x, y]): Pt => [x, y]), [0.6, 1.2, 2, 3, 4.2], 0.5)} fill="#FFF6E6" opacity={0.9} />
+      {embers.map((e, i) => (
+        <circle key={i} cx={e.x} cy={e.y} r={e.r} fill="#FFC98D" opacity={e.o} />
       ))}
-      <circle cx={head[0]} cy={head[1]} r={7.5} fill="#FFF1D8" opacity={0.95} />
-      <circle cx={head[0]} cy={head[1]} r={16} fill="#FFB067" opacity={0.22} filter="url(#soft)" />
+      <circle cx={head[0]} cy={head[1]} r={5.5} fill="#FFFFFF" opacity={0.95} />
+      <circle cx={head[0]} cy={head[1]} r={15} fill="#FFB067" opacity={0.24} filter="url(#soft)" />
     </g>
   );
 };
@@ -201,15 +180,19 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <circle cx={limb.cx} cy={limb.cy} r={limb.r + 6} fill="none" stroke="url(#atmo)" strokeWidth={26} opacity={0.75} />
           <circle cx={limb.cx} cy={limb.cy} r={limb.r + 1} fill="none" stroke="#BFEFF8" strokeWidth={2.4} opacity={0.55} />
           <circle cx={limb.cx} cy={limb.cy} r={limb.r - 10} fill="none" stroke="#0A1A24" strokeWidth={16} opacity={0.4} />
-          {[0, 1, 2].map((i) => (
+          {[
+            { from: [960, -120] as Pt, to: [520, 1190] as Pt, lift: -150, delay: 0.0, len: 0.16 },
+            { from: [1080, 40] as Pt, to: [640, 1200] as Pt, lift: -90, delay: 0.22, len: 0.13 },
+            { from: [300, -180] as Pt, to: [430, 1180] as Pt, lift: 130, delay: 0.42, len: 0.18 },
+          ].map((m, i) => (
             <Meteor
               key={i}
-              from={[210 + i * 250, -140 + i * 90]}
-              to={[330 + i * 190, 1160 + i * 40]}
-              lift={170 - i * 60}
-              p={clamp01((entry * 1.2 - i * 0.16) * 1.1)}
-              len={0.3}
-              seed={11 + i * 5}
+              from={m.from}
+              to={m.to}
+              lift={m.lift}
+              p={clamp01((entry * 1.15 - m.delay) * 1.25)}
+              len={m.len}
+              seed={11 + i * 7}
               opacity={entry * 0.95}
             />
           ))}
@@ -301,21 +284,21 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
 
           {/* shell legend, keyed to the cut face */}
           <g opacity={open}>
-            <text x={68} y={664} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={2.8}>
+            <text x={68} y={604} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={2.8}>
               LAPISAN FUSI · r/R
             </text>
             {SHELLS.map((sh, i) => (
               <g key={sh.key} opacity={smooth(clamp01((frame - tStar + 10 - i * 5) / 20))}>
-                <rect x={68} y={682 + i * 34} width={13} height={13} rx={2} fill={sh.fill} stroke="rgba(236,239,242,0.3)" />
-                <text x={92} y={693 + i * 34} fill={T.ink} fontFamily={SANS} fontSize={14} letterSpacing={1.6}>
+                <rect x={68} y={622 + i * 34} width={13} height={13} rx={2} fill={sh.fill} stroke="rgba(236,239,242,0.3)" />
+                <text x={92} y={633 + i * 34} fill={T.ink} fontFamily={SANS} fontSize={14} letterSpacing={1.6}>
                   {sh.key}
                 </text>
-                <text x={136} y={693 + i * 34} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={1.2}>
+                <text x={136} y={633 + i * 34} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={1.2}>
                   {(sh.f).toFixed(2)}
                 </text>
               </g>
             ))}
-            <line x1={68} y1={640} x2={214} y2={640} stroke="rgba(236,239,242,0.22)" />
+            <line x1={68} y1={580} x2={214} y2={580} stroke="rgba(236,239,242,0.22)" />
           </g>
           <Leader
             at={[CX - R * 0.72, CY + R * 0.36]}
@@ -379,7 +362,7 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
           ) : null}
 
           {/* --- archival telemetry ------------------------------------- */}
-          <Parchment x={72} y={1088} w={392} h={132} at={t1957 + 16} skew={-0.6}>
+          <Parchment x={72} y={1152} w={404} h={132} at={t1957 + 16} skew={-0.6}>
             <ParchmentInk y={30} text="B²FH · BURBIDGE, FOWLER, HOYLE" size={15} weight={700} tracking={1.2} />
             <ParchmentInk y={62} text="Nukleosintesis bintang" size={24} weight={700} serif />
             <ParchmentInk y={86} text="Physical Review · 1957 · Vol. 106" size={13} tone="#4A4438" />
