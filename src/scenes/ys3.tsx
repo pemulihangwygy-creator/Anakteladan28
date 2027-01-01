@@ -1,161 +1,364 @@
 import React, { useMemo } from 'react';
-import { useCurrentFrame } from 'remotion';
-import { Stage, Layer, camPath, drift } from '../stage/rig';
-import { Dust, Embers } from '../stage/atmosphere';
-import { CaptionScrim, Captions, Vignette } from '../stage/chrome';
-import { Beam, Badge, Halation } from '../stage/art/surface';
-import { StarCutaway, Supernova, Meteor } from '../stage/art/cosmos';
-import { blob, curve } from '../stage/art/ink';
-import { seeded, clamp01, smooth } from '../stage/motion';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { CaptionScrim, Captions, Vignette, wordAt } from '../stage/chrome';
+import { Chip, Header, Leader, Parchment, ParchmentInk, Plate, T } from '../stage/plate';
+import { Dust } from '../stage/atmosphere';
+import { curve, type Pt } from '../stage/art/ink';
+import { SANS } from '../fonts';
+import { clamp01, mix, seeded, smooth } from '../stage/motion';
 import type { SceneProps } from './types';
 
 /**
- * Shot 03 — a supergiant in cutaway, shell by shell down to iron, then the
- * collapse and the shockwave that seeds the meteors falling on the planet.
+ * Shot 03 — iron is not born here.
+ *
+ * Three beats on one plate: the onion-shell cutaway of a massive star, the
+ * collapse that flings those shells outward, and iron arriving at the top of an
+ * atmosphere. Every shell boundary, filament and ablation trail is drawn.
  */
+
+const CX = 540;
+const CY = 872;
+const R = 262;
+
+const SHELLS = [
+  { key: 'H', f: 1.0, fill: '#7A3B2C', ink: '#E8A98C' },
+  { key: 'He', f: 0.8, fill: '#9A5228', ink: '#F0C08A' },
+  { key: 'C', f: 0.62, fill: '#6E6A5C', ink: '#D8D2BE' },
+  { key: 'O', f: 0.46, fill: '#39627E', ink: '#A8CCE2' },
+  { key: 'Si', f: 0.31, fill: '#5B5570', ink: '#C6BFD8' },
+  { key: 'Fe', f: 0.17, fill: '#C3CBD4', ink: '#F2F6FA' },
+];
+
+const WEDGE = { from: 16, to: 128 };
+
+const wedgePath = () => {
+  const a0 = (WEDGE.from * Math.PI) / 180;
+  const a1 = (WEDGE.to * Math.PI) / 180;
+  const x0 = CX + Math.cos(a0) * R;
+  const y0 = CY + Math.sin(a0) * R;
+  const x1 = CX + Math.cos(a1) * R;
+  const y1 = CY + Math.sin(a1) * R;
+  return `M ${CX} ${CY} L ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1} Z`;
+};
+
+const limb = { cx: 540, cy: 2520, r: 1340 };
+
+const Meteor: React.FC<{
+  from: Pt;
+  to: Pt;
+  lift: number;
+  p: number;
+  len: number;
+  seed: number;
+  opacity: number;
+}> = ({ from, to, lift, p, len, seed, opacity }) => {
+  const rnd = useMemo(() => seeded(seed), [seed]);
+  const ctrl: Pt = [mix(from[0], to[0], 0.5) + lift, mix(from[1], to[1], 0.5)];
+  const head: Pt = [
+    (1 - p) * (1 - p) * from[0] + 2 * (1 - p) * p * ctrl[0] + p * p * to[0],
+    (1 - p) * (1 - p) * from[1] + 2 * (1 - p) * p * ctrl[1] + p * p * to[1],
+  ];
+  const tailP = Math.max(0, p - len);
+  const tail: Pt = [
+    (1 - tailP) * (1 - tailP) * from[0] + 2 * (1 - tailP) * tailP * ctrl[0] + tailP * tailP * to[0],
+    (1 - tailP) * (1 - tailP) * from[1] + 2 * (1 - tailP) * tailP * ctrl[1] + tailP * tailP * to[1],
+  ];
+  const sparks = Array.from({ length: 7 }, (_, i) => {
+    const q = Math.max(0, p - len * (0.2 + (i / 7) * 0.9));
+    const x = (1 - q) * (1 - q) * from[0] + 2 * (1 - q) * q * ctrl[0] + q * q * to[0];
+    const y = (1 - q) * (1 - q) * from[1] + 2 * (1 - q) * q * ctrl[1] + q * q * to[1];
+    return { x: x + (rnd() - 0.5) * 34, y: y + (rnd() - 0.5) * 26, r: 0.9 + rnd() * 1.7 };
+  });
+  return (
+    <g opacity={opacity}>
+      <path
+        d={curve([tail, [mix(tail[0], head[0], 0.5) + 6, mix(tail[1], head[1], 0.5) - 10], head], false)}
+        stroke="#F2A25C"
+        strokeWidth={9}
+        strokeLinecap="round"
+        fill="none"
+        opacity={0.16}
+        filter="url(#soft)"
+      />
+      <path
+        d={curve([tail, [mix(tail[0], head[0], 0.5) + 4, mix(tail[1], head[1], 0.5) - 7], head], false)}
+        stroke="#FFD9A6"
+        strokeWidth={3.2}
+        strokeLinecap="round"
+        fill="none"
+        opacity={0.85}
+      />
+      <path
+        d={curve([tail, [mix(tail[0], head[0], 0.5) + 3, mix(tail[1], head[1], 0.5) - 5], head], false)}
+        stroke="#FFFFFF"
+        strokeWidth={1.2}
+        strokeLinecap="round"
+        fill="none"
+        opacity={0.9}
+      />
+      {sparks.map((s, i) => (
+        <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFC98D" opacity={0.55 + 0.4 * Math.sin(i + seed)} />
+      ))}
+      <circle cx={head[0]} cy={head[1]} r={7.5} fill="#FFF1D8" opacity={0.95} />
+      <circle cx={head[0]} cy={head[1]} r={16} fill="#FFB067" opacity={0.22} filter="url(#soft)" />
+    </g>
+  );
+};
+
 export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
   const frame = useCurrentFrame();
-  const cam = drift(
-    camPath(frame, [
-      { at: 0, px: -24, py: 10, zoom: 1.04, rot: -0.4 },
-      { at: D * 0.52, px: 6, py: -18, zoom: 1.12, rot: 0 },
-      { at: D, px: 24, py: 30, zoom: 1.2, rot: 0.5 },
-    ]),
-    frame,
-    3.2,
-    3,
-  );
 
-  const boom = D * 0.46;
-  const before = smooth(clamp01((frame - D * 0.04) / (D * 0.3)));
-  const blast = smooth(clamp01((frame - boom) / (D * 0.34)));
-  const starScale = 1 - 0.35 * clamp01((frame - (boom - D * 0.1)) / (D * 0.1));
-  const starFade = 1 - clamp01((frame - boom) / (D * 0.1));
+  const t1957 = wordAt('y3', 'sembilan', lead, vo);
+  const tStar = wordAt('y3', 'ditempa', lead, vo);
+  const tBlast = wordAt('y3', 'meledak', lead, vo);
+  const tEntry = wordAt('y3', 'jatuh', lead, vo);
 
-  const meteors = useMemo(() => {
-    const rnd = seeded(23);
-    return Array.from({ length: 7 }, (_, i) => ({
-      from: [180 + rnd() * 700, 240 + rnd() * 520] as [number, number],
-      to: [320 + rnd() * 640, 1180 + rnd() * 380] as [number, number],
-      bow: 60 + rnd() * 180,
-      w: 3.2 + rnd() * 4.2,
-      delay: i * 5,
-      dur: 46 + rnd() * 40,
-      hot: i % 3 === 0 ? '#FFE7C4' : '#FFC287',
+  const open = smooth(clamp01((frame - tStar + 20) / 48));
+  const blast = smooth(clamp01((frame - tBlast) / 26));
+  const entry = smooth(clamp01((frame - tEntry) / 40));
+  const starFade = 1 - 0.92 * entry;
+
+  // plasma convection inside the photosphere
+  const plasma = useMemo(() => {
+    const rnd = seeded(7);
+    return Array.from({ length: 9 }, (_, i) => ({
+      y: -1 + (i / 8) * 2,
+      amp: 12 + rnd() * 22,
+      ph: rnd() * 6.28,
+      o: 0.05 + rnd() * 0.07,
     }));
   }, []);
 
+  // ejecta: filaments flung outward once the core collapses
+  const filaments = useMemo(() => {
+    const rnd = seeded(29);
+    return Array.from({ length: 34 }, () => {
+      const ang = rnd() * Math.PI * 2;
+      const reach = 0.5 + rnd() * 1.5;
+      const wob = 0.18 + rnd() * 0.3;
+      return { ang, reach, wob, w: 0.8 + rnd() * 1.8, o: 0.2 + rnd() * 0.5 };
+    });
+  }, []);
+
+  const shock = blast > 0 ? [0, 0.22, 0.46].map((d) => clamp01((blast - d) / (1 - d))) : [];
+
   return (
-    <Stage cam={cam} background="#05060C">
-      {/* --- deep field ------------------------------------------------- */}
-      <Layer p={0.14} dof={2}>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-          <defs>
-            <radialGradient id="neb1" cx="30%" cy="18%" r="70%">
-              <stop offset="0%" stopColor="#26396B" stopOpacity={0.55} />
-              <stop offset="60%" stopColor="#131E3A" stopOpacity={0.3} />
-              <stop offset="100%" stopColor="#05060C" stopOpacity={0} />
-            </radialGradient>
-            <radialGradient id="neb2" cx="76%" cy="72%" r="66%">
-              <stop offset="0%" stopColor="#5A2A44" stopOpacity={0.4} />
-              <stop offset="100%" stopColor="#05060C" stopOpacity={0} />
-            </radialGradient>
-          </defs>
-          <rect width={1080} height={1920} fill="#05060C" />
-          <rect width={1080} height={1920} fill="url(#neb1)" />
-          <rect width={1080} height={1920} fill="url(#neb2)" />
-          <g opacity={0.9}>
-            {Array.from({ length: 240 }, (_, i) => {
-              const rnd = seeded(i + 3);
-              const x = rnd() * 1080;
-              const y = rnd() * 1920;
-              const r = 0.7 + rnd() * 1.8;
-              return <circle key={i} cx={x} cy={y} r={r} fill={i % 7 === 0 ? '#FFD9B0' : '#DCE7FF'} opacity={0.25 + rnd() * 0.6} />;
-            })}
-          </g>
-        </svg>
-      </Layer>
+    <AbsoluteFill>
+      <Plate seed={3} tint="#0A0F16" />
 
-      {/* --- the star / the blast --------------------------------------- */}
-      <Layer p={1} dof={0}>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-          {starFade > 0.001 ? (
-            <g opacity={starFade} transform={`translate(540 860) scale(${starScale}) translate(-540 -860)`}>
-              <StarCutaway cx={540} cy={860} r={430} frame={frame} reveal={0.35 + before * 0.65} />
-            </g>
-          ) : null}
-          {blast > 0.001 ? (
-            <g opacity={clamp01(blast * 1.6)}>
-              <Supernova cx={540} cy={880} r={880} t={blast} />
-            </g>
-          ) : null}
-          {/* the flash that carries the cut */}
-          <defs>
-            <radialGradient id="flashG">
-              <stop offset="0%" stopColor="#FFFDF4" stopOpacity={1} />
-              <stop offset="38%" stopColor="#FFF0CE" stopOpacity={0.72} />
-              <stop offset="72%" stopColor="#FFD2A0" stopOpacity={0.28} />
-              <stop offset="100%" stopColor="#FFB877" stopOpacity={0} />
-            </radialGradient>
-          </defs>
-          <circle cx={540} cy={880} r={180 + 980 * blast} fill="url(#flashG)" opacity={Math.max(0, 0.92 - blast * 1.9) * (frame > boom - 4 ? 1 : 0)} />
-        </svg>
-      </Layer>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+        <defs>
+          <radialGradient id="starSkin" cx="38%" cy="32%" r="72%">
+            <stop offset="0%" stopColor="#F2B26A" />
+            <stop offset="34%" stopColor="#D2763A" />
+            <stop offset="70%" stopColor="#8E3F22" />
+            <stop offset="100%" stopColor="#3A1810" />
+          </radialGradient>
+          <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.95} />
+            <stop offset="45%" stopColor="#F6D9B0" stopOpacity={0.5} />
+            <stop offset="100%" stopColor="#F09A54" stopOpacity={0} />
+          </radialGradient>
+          <radialGradient id="limbSea" cx="50%" cy="0%" r="90%">
+            <stop offset="0%" stopColor="#143A52" />
+            <stop offset="26%" stopColor="#0B1A2B" />
+            <stop offset="100%" stopColor="#050A12" />
+          </radialGradient>
+          <linearGradient id="atmo" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#7FD4E8" stopOpacity={0} />
+            <stop offset="46%" stopColor="#6FC8E0" stopOpacity={0.5} />
+            <stop offset="100%" stopColor="#2F7E91" stopOpacity={0} />
+          </linearGradient>
+          <clipPath id="starClip">
+            <circle cx={CX} cy={CY} r={R} />
+          </clipPath>
+          <clipPath id="wedgeClip">
+            <path d={wedgePath()} />
+          </clipPath>
+        </defs>
 
-      {/* --- the planet limb and the falling meteors --------------------- */}
-      <Layer p={1.18} dof={1.2}>
-        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
-          <defs>
-            <radialGradient id="planetG" cx="50%" cy="8%" r="80%">
-              <stop offset="0%" stopColor="#3B2A2A" stopOpacity={0} />
-              <stop offset="62%" stopColor="#1A1620" stopOpacity={0.86} />
-              <stop offset="100%" stopColor="#080A12" stopOpacity={1} />
-            </radialGradient>
-          </defs>
-          <path d={curve([[-120, 1860], [240, 1700], [700, 1680], [1200, 1780], [1200, 2000], [-120, 2000]], true)} fill="url(#planetG)" />
-          <path
-            d={curve([[-120, 1860], [240, 1700], [700, 1680], [1200, 1780]], false)}
-            stroke="#8FB6D8"
-            strokeWidth={3}
-            fill="none"
-            opacity={0.35}
-          />
-          <path
-            d={curve([[-120, 1840], [240, 1682], [700, 1662], [1200, 1760]], false)}
-            stroke="#C6E4F2"
-            strokeWidth={20}
-            fill="none"
-            opacity={0.07}
-          />
-          {meteors.map((m, i) => {
-            const t = clamp01((frame - boom - m.delay * 3) / m.dur);
-            if (t <= 0) return null;
-            return (
-              <Meteor
+        {/* --- earth limb, rises for the entry beat --------------------- */}
+        <g opacity={entry}>
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r} fill="url(#limbSea)" />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 6} fill="none" stroke="url(#atmo)" strokeWidth={26} opacity={0.75} />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 1} fill="none" stroke="#BFEFF8" strokeWidth={2.4} opacity={0.55} />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r - 10} fill="none" stroke="#0A1A24" strokeWidth={16} opacity={0.4} />
+          {[0, 1, 2].map((i) => (
+            <Meteor
+              key={i}
+              from={[210 + i * 250, -140 + i * 90]}
+              to={[330 + i * 190, 1160 + i * 40]}
+              lift={170 - i * 60}
+              p={clamp01((entry * 1.2 - i * 0.16) * 1.1)}
+              len={0.3}
+              seed={11 + i * 5}
+              opacity={entry * 0.95}
+            />
+          ))}
+        </g>
+
+        {/* --- the star ------------------------------------------------- */}
+        <g opacity={starFade}>
+          <circle cx={CX} cy={CY} r={R + 26} fill="#F09A54" opacity={0.06 + 0.05 * Math.sin(frame / 34)} filter="url(#soft)" />
+          <circle cx={CX} cy={CY} r={R} fill="url(#starSkin)" />
+
+          <g clipPath="url(#starClip)">
+            {plasma.map((p, i) => (
+              <path
                 key={i}
-                from={m.from}
-                to={[m.from[0] + (m.to[0] - m.from[0]) * t, m.from[1] + (m.to[1] - m.from[1]) * t]}
-                bow={m.bow}
-                width={m.w}
-                heat={m.hot}
-                opacity={0.85}
+                d={curve(
+                  Array.from({ length: 7 }, (_, k): Pt => {
+                    const x = -R + (k / 6) * R * 2;
+                    const y = p.y * R * 0.86 + Math.sin(frame / 46 + p.ph + k * 0.7) * p.amp;
+                    return [CX + x, CY + y];
+                  }),
+                  false,
+                )}
+                stroke={i % 2 ? '#FFD9A6' : '#7A2C16'}
+                strokeWidth={16 + i * 2}
+                fill="none"
+                opacity={p.o}
               />
-            );
-          })}
-        </svg>
-      </Layer>
+            ))}
+            {/* limb darkening */}
+            <circle cx={CX} cy={CY} r={R} fill="#2A1008" opacity={0.0} />
+            <circle cx={CX} cy={CY} r={R} fill="none" stroke="#3A1409" strokeWidth={22} opacity={0.5} />
+          </g>
 
-      <Layer p={0.9} blend="screen">
-        <Beam from={[540, 880]} to={[540, 1700]} topWidth={220} bottomWidth={700} color="#FFD0A0" strength={0.14 * blast} />
-        <Embers count={34} seed={19} origin={[540, 900]} spread={720} rise={-560} tint="#FFD2A0" size={2.2} speed={1.2} />
-      </Layer>
+          {/* --- onion-shell cutaway ------------------------------------- */}
+          <g opacity={open}>
+            <g clipPath="url(#wedgeClip)">
+              <path d={wedgePath()} fill="#1A0D08" />
+              {SHELLS.map((s, i) => (
+                <circle key={s.key} cx={CX} cy={CY} r={R * s.f} fill={s.fill} opacity={i === SHELLS.length - 1 ? 0.94 : 0.86} />
+              ))}
+              {SHELLS.map((s, i) => (
+                <circle
+                  key={`e${s.key}`}
+                  cx={CX}
+                  cy={CY}
+                  r={R * s.f}
+                  fill="none"
+                  stroke="rgba(12,16,20,0.55)"
+                  strokeWidth={1.6}
+                />
+              ))}
+              {/* fusion front shimmer across the shells */}
+              <circle
+                cx={CX}
+                cy={CY}
+                r={R * (0.31 + 0.06 * Math.sin(frame / 40))}
+                fill="none"
+                stroke="#F6D9B0"
+                strokeWidth={2.2}
+                opacity={0.4}
+              />
+            </g>
+            {/* crisp cut edges */}
+            <path d={wedgePath()} fill="none" stroke="rgba(236,239,242,0.34)" strokeWidth={1.6} />
+            <line
+              x1={CX}
+              y1={CY}
+              x2={CX + Math.cos((WEDGE.from * Math.PI) / 180) * R}
+              y2={CY + Math.sin((WEDGE.from * Math.PI) / 180) * R}
+              stroke="rgba(236,239,242,0.34)"
+              strokeWidth={1.6}
+            />
+            {/* iron core with a compression pulse */}
+            <circle cx={CX} cy={CY} r={R * 0.2 + 4 * Math.sin(frame / 12)} fill="url(#corePulse)" opacity={0.5} />
+            <circle cx={CX} cy={CY} r={R * 0.17} fill="#DCE3EA" />
+            <circle cx={CX} cy={CY} r={R * 0.17} fill="none" stroke="#F6F9FC" strokeWidth={1.6} opacity={0.8} />
+            <text
+              x={CX}
+              y={CY + 5}
+              textAnchor="middle"
+              fill="#2A3038"
+              fontFamily={SANS}
+              fontSize={17}
+              fontWeight={700}
+              letterSpacing={1.4}
+            >
+              Fe
+            </text>
+          </g>
 
-      <Badge label="1957 · Nukleosintesis" sub="BINTANG YANG MENEMPA BESI" top={250} at={D * 0.56} />
-      <Halation x={540} y={880} r={760} color="#FFC48E" strength={0.22 + blast * 0.2} />
-      <Dust count={30} seed={7} width={1080} height={1800} size={1.8} tint="#DCE7FF" speed={0.16} top={0} opacity={0.3} />
+          {/* shell leaders, anchored on the cut face */}
+          <g opacity={open}>
+            <Leader at={[CX + R * 0.7, CY + R * 0.62]} dx={96} dy={-128} label="Hidrogen" sub="SHELL H" at_frame={tStar + 6} />
+            <Leader at={[CX + R * 0.5, CY + R * 0.42]} dx={150} dy={-56} label="Helium" sub="SHELL He" at_frame={tStar + 14} />
+            <Leader at={[CX + R * 0.36, CY + R * 0.22]} dx={198} dy={26} label="Karbon · Oksigen" sub="SHELL C · O" at_frame={tStar + 22} />
+            <Leader at={[CX + 8, CY + 6]} dx={-210} dy={-118} label="Inti besi" sub="Fe · T ≈ 10⁹ K" at_frame={tStar + 30} side="left" />
+          </g>
+
+          {/* --- collapse: shock rings and turbulent ejecta ----------------- */}
+          {blast > 0 ? (
+            <g>
+              {shock.map((s, i) =>
+                s > 0 && s < 1 ? (
+                  <circle
+                    key={i}
+                    cx={CX}
+                    cy={CY}
+                    r={R * (1 + s * 2.6)}
+                    fill="none"
+                    stroke={i === 0 ? '#FFE6C0' : '#F2A25C'}
+                    strokeWidth={i === 0 ? 3 : 1.6}
+                    opacity={(1 - s) * 0.75}
+                  />
+                ) : null,
+              )}
+              <g opacity={blast}>
+                {filaments.map((f, i) => {
+                  const len = R * (0.6 + f.reach * (0.4 + blast * 0.9));
+                  const pts: Pt[] = Array.from({ length: 8 }, (_, k) => {
+                    const t = k / 7;
+                    const a = f.ang + Math.sin(t * 4 + frame / 30 + i) * f.wob * t;
+                    const r = R * 0.3 + len * t;
+                    return [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+                  });
+                  return (
+                    <path
+                      key={i}
+                      d={curve(pts, false)}
+                      stroke={i % 3 === 0 ? '#FFD9A6' : '#E07B3C'}
+                      strokeWidth={f.w * 2.4}
+                      strokeLinecap="round"
+                      fill="none"
+                      opacity={f.o * (1 - entry) * blast}
+                    />
+                  );
+                })}
+                <circle cx={CX} cy={CY} r={R * 0.34} fill="#FFE9CC" opacity={0.16 * (1 - blast)} filter="url(#soft)" />
+              </g>
+            </g>
+          ) : null}
+
+          {/* --- archival telemetry ------------------------------------- */}
+          <Parchment x={72} y={1088} w={392} h={132} at={t1957 + 16} skew={-0.6}>
+            <ParchmentInk y={30} text="B²FH · BURBIDGE, FOWLER, HOYLE" size={15} weight={700} tracking={1.2} />
+            <ParchmentInk y={62} text="Nukleosintesis bintang" size={24} weight={700} serif />
+            <ParchmentInk y={86} text="Physical Review · 1957 · Vol. 106" size={13} tone="#4A4438" />
+            <ParchmentInk y={110} text="Fe tidak lahir di kerak bumi" size={13.5} tone="#6B4A2A" />
+          </Parchment>
+        </g>
+
+        <Chip x={1012} y={612} label="Iron · Fe 26" value="56" at={tStar + 20} align="right" />
+        <Chip x={68} y={1012} label="Core temperature" value="≈ 10⁹ K" at={tStar + 10} />
+        <Dust count={26} seed={13} width={1080} height={1600} size={2} tint="#FFD9AE" speed={0.4} top={80} opacity={0.24} />
+      </svg>
+
+      <Header
+        eyebrow="02 • Astrofisika • Surah Al-Hadid"
+        hero="1957"
+        sub="B²FH · NUKLEOSINTESIS BINTANG"
+        at={t1957}
+        size={104}
+        tone={frame > tStar ? T.amberHot : T.ink}
+      />
+
       <CaptionScrim />
-      <Vignette strength={0.46} />
+      <Vignette strength={0.44} />
       <Captions narration="y3" lead={lead} voFrames={vo} />
-    </Stage>
+    </AbsoluteFill>
   );
 };
