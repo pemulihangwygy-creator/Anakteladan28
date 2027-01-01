@@ -55,9 +55,9 @@ const CORE = (a: number, b: number, seed: number): Pt[] => {
     add(Math.cos(th) * ra, Math.sin(th) * rb);
   }
   // the hook that turns a loop into a whorl
-  const hookR = Math.min(a, b) * 0.16;
-  for (let i = 0; i <= 18; i += 1) {
-    const t = i / 18;
+  const hookR = Math.min(a, b) * 0.1;
+  for (let i = 0; i <= 10; i += 1) {
+    const t = i / 10;
     const ang = Math.PI * 1.5 + t * Math.PI * 1.15;
     add(Math.cos(ang) * hookR * (1 - 0.45 * t), Math.sin(ang) * hookR * (1 - 0.45 * t) + hookR * 0.2);
   }
@@ -328,15 +328,10 @@ const HALF = (y: number, a: number, b: number) => {
 };
 
 const silhouette = (a: number, b: number, bottom: number): string => {
-  const ys = [-b * 0.995, -b * 0.86, -b * 0.62, -b * 0.34, 0, b * 0.4, b * 0.8, b * 1.15, b * 1.8, b * 2.6, bottom];
+  const ys = [-b * 0.975, -b * 0.9, -b * 0.78, -b * 0.6, -b * 0.34, 0, b * 0.4, b * 0.8, b * 1.15, b * 1.8, b * 2.6, bottom];
   const left: Pt[] = ys.map((y) => [-HALF(y, a, b), y]);
   const right: Pt[] = ys.map((y) => [HALF(y, a, b), y]);
-  const outline = [
-    [0, -b * 1.03] as Pt,
-    ...left,
-    [0, bottom + 40] as Pt,
-    ...right.slice().reverse(),
-  ];
+  const outline = [...left, [0, bottom + 40] as Pt, ...right.slice().reverse()];
   return curve(outline, true);
 };
 
