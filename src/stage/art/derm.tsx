@@ -316,20 +316,23 @@ export const RidgeSet: React.FC<{
 /* ------------------------------------------------------------------------- */
 
 const HALF = (y: number, a: number, b: number) => {
-  // half width of the finger shaft at a given padded y
+  // half width of the finger at a given padded y — a domed tip, a pad that is
+  // the widest part of the segment, a slight waist at the joint, then the shaft
   const k = y / b;
-  if (k < -0.9) return a * 0.86;
-  if (k < 0) return a * (0.9 + 0.12 * smooth(clamp01((k + 0.9) / 0.9)));
-  if (k < 1.1) return a * (1.02 - 0.06 * smooth(clamp01(k / 1.1)));
-  return a * (0.86 + 0.12 * clamp01((k - 1.1) / 2.4));
+  if (k <= -1) return a * 0.06;
+  if (k < -0.78) return a * (0.06 + 0.64 * smooth(clamp01((k + 1) / 0.22)));
+  if (k < -0.34) return a * (0.7 + 0.3 * smooth(clamp01((k + 0.78) / 0.44)));
+  if (k < 0) return a * (1 - 0.02 * smooth(clamp01((k + 0.34) / 0.34)));
+  if (k < 1.15) return a * (0.98 - 0.08 * smooth(clamp01(k / 1.15)));
+  return a * (0.9 + 0.14 * clamp01((k - 1.15) / 2.2));
 };
 
 const silhouette = (a: number, b: number, bottom: number): string => {
-  const ys = [-b - b * 0.02, -b * 0.86, -b * 0.6, -b * 0.3, 0, b * 0.35, b * 0.7, b * 1.05, b * 1.6, b * 2.4, bottom];
+  const ys = [-b * 0.995, -b * 0.86, -b * 0.62, -b * 0.34, 0, b * 0.4, b * 0.8, b * 1.15, b * 1.8, b * 2.6, bottom];
   const left: Pt[] = ys.map((y) => [-HALF(y, a, b), y]);
   const right: Pt[] = ys.map((y) => [HALF(y, a, b), y]);
   const outline = [
-    [0, -b * 1.04] as Pt,
+    [0, -b * 1.03] as Pt,
     ...left,
     [0, bottom + 40] as Pt,
     ...right.slice().reverse(),
