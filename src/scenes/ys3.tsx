@@ -129,6 +129,24 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
     }));
   }, []);
 
+  // photospheric granulation: hot cells with dark intergranular lanes
+  const cells = useMemo(() => {
+    const rnd = seeded(53);
+    return Array.from({ length: 150 }, () => {
+      const ang = rnd() * Math.PI * 2;
+      const rad = Math.sqrt(rnd()) * R * 0.92;
+      const hot = rnd() > 0.42;
+      return {
+        x: Math.cos(ang) * rad,
+        y: Math.sin(ang) * rad,
+        rx: 7 + rnd() * 24,
+        ry: 6 + rnd() * 18,
+        hot,
+        o: 0.05 + rnd() * 0.12,
+      };
+    });
+  }, []);
+
   // ejecta: filaments flung outward once the core collapses
   const filaments = useMemo(() => {
     const rnd = seeded(29);
@@ -203,6 +221,17 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
           <circle cx={CX} cy={CY} r={R} fill="url(#starSkin)" />
 
           <g clipPath="url(#starClip)">
+            {cells.map((c, i) => (
+              <ellipse
+                key={`g${i}`}
+                cx={CX + c.x}
+                cy={CY + c.y}
+                rx={c.rx}
+                ry={c.ry}
+                fill={c.hot ? '#FFD9A6' : '#8E3F22'}
+                opacity={c.o}
+              />
+            ))}
             {plasma.map((p, i) => (
               <path
                 key={i}
@@ -221,8 +250,8 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
               />
             ))}
             {/* limb darkening */}
-            <circle cx={CX} cy={CY} r={R} fill="#2A1008" opacity={0.0} />
-            <circle cx={CX} cy={CY} r={R} fill="none" stroke="#3A1409" strokeWidth={22} opacity={0.5} />
+            <circle cx={CX} cy={CY} r={R} fill="none" stroke="#2A1008" strokeWidth={54} opacity={0.35} />
+            <circle cx={CX} cy={CY} r={R} fill="none" stroke="#180803" strokeWidth={18} opacity={0.55} />
           </g>
 
           {/* --- onion-shell cutaway ------------------------------------- */}
@@ -243,6 +272,9 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
                   strokeWidth={1.6}
                 />
               ))}
+              {/* the iron core, seen on the cut face only */}
+              <circle cx={CX} cy={CY} r={R * 0.17} fill="#DCE3EA" />
+              <circle cx={CX} cy={CY} r={R * 0.17} fill="none" stroke="#F6F9FC" strokeWidth={1.6} opacity={0.8} />
               {/* fusion front shimmer across the shells */}
               <circle
                 cx={CX}
@@ -264,31 +296,44 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
               stroke="rgba(236,239,242,0.34)"
               strokeWidth={1.6}
             />
-            {/* iron core with a compression pulse */}
             <circle cx={CX} cy={CY} r={R * 0.2 + 4 * Math.sin(frame / 12)} fill="url(#corePulse)" opacity={0.5} />
-            <circle cx={CX} cy={CY} r={R * 0.17} fill="#DCE3EA" />
-            <circle cx={CX} cy={CY} r={R * 0.17} fill="none" stroke="#F6F9FC" strokeWidth={1.6} opacity={0.8} />
-            <text
-              x={CX}
-              y={CY + 5}
-              textAnchor="middle"
-              fill="#2A3038"
-              fontFamily={SANS}
-              fontSize={17}
-              fontWeight={700}
-              letterSpacing={1.4}
-            >
-              Fe
-            </text>
           </g>
 
-          {/* shell leaders, anchored on the cut face */}
+          {/* shell legend, keyed to the cut face */}
           <g opacity={open}>
-            <Leader at={[CX + R * 0.7, CY + R * 0.62]} dx={96} dy={-128} label="Hidrogen" sub="SHELL H" at_frame={tStar + 6} />
-            <Leader at={[CX + R * 0.5, CY + R * 0.42]} dx={150} dy={-56} label="Helium" sub="SHELL He" at_frame={tStar + 14} />
-            <Leader at={[CX + R * 0.36, CY + R * 0.22]} dx={198} dy={26} label="Karbon · Oksigen" sub="SHELL C · O" at_frame={tStar + 22} />
-            <Leader at={[CX + 8, CY + 6]} dx={-210} dy={-118} label="Inti besi" sub="Fe · T ≈ 10⁹ K" at_frame={tStar + 30} side="left" />
+            <text x={68} y={664} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={2.8}>
+              LAPISAN FUSI · r/R
+            </text>
+            {SHELLS.map((sh, i) => (
+              <g key={sh.key} opacity={smooth(clamp01((frame - tStar + 10 - i * 5) / 20))}>
+                <rect x={68} y={682 + i * 34} width={13} height={13} rx={2} fill={sh.fill} stroke="rgba(236,239,242,0.3)" />
+                <text x={92} y={693 + i * 34} fill={T.ink} fontFamily={SANS} fontSize={14} letterSpacing={1.6}>
+                  {sh.key}
+                </text>
+                <text x={136} y={693 + i * 34} fill={T.slate} fontFamily={SANS} fontSize={12.5} letterSpacing={1.2}>
+                  {(sh.f).toFixed(2)}
+                </text>
+              </g>
+            ))}
+            <line x1={68} y1={640} x2={214} y2={640} stroke="rgba(236,239,242,0.22)" />
           </g>
+          <Leader
+            at={[CX - R * 0.72, CY + R * 0.36]}
+            dx={-118}
+            dy={86}
+            label="Inti besi"
+            sub="Fe · T ≈ 10⁹ K"
+            at_frame={tStar + 26}
+            side="left"
+          />
+          <Leader
+            at={[CX + R * 0.62, CY + R * 0.58]}
+            dx={64}
+            dy={-152}
+            label="Cangkang fusi"
+            sub="H → He → C → O → Si → Fe"
+            at_frame={tStar + 34}
+          />
 
           {/* --- collapse: shock rings and turbulent ejecta ----------------- */}
           {blast > 0 ? (
@@ -343,7 +388,7 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
         </g>
 
         <Chip x={1012} y={612} label="Iron · Fe 26" value="56" at={tStar + 20} align="right" />
-        <Chip x={68} y={1012} label="Core temperature" value="≈ 10⁹ K" at={tStar + 10} />
+        <Chip x={1012} y={688} label="Core temperature" value="≈ 10⁹ K" at={tStar + 10} align="right" />
         <Dust count={26} seed={13} width={1080} height={1600} size={2} tint="#FFD9AE" speed={0.4} top={80} opacity={0.24} />
       </svg>
 
