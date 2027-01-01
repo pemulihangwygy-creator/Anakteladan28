@@ -78,8 +78,9 @@ const Meteor: React.FC<{
       {embers.map((e, i) => (
         <circle key={i} cx={e.x} cy={e.y} r={e.r} fill="#FFC98D" opacity={e.o} />
       ))}
-      <circle cx={head[0]} cy={head[1]} r={5.5} fill="#FFFFFF" opacity={0.95} />
-      <circle cx={head[0]} cy={head[1]} r={15} fill="#FFB067" opacity={0.24} filter="url(#soft)" />
+      <circle cx={head[0]} cy={head[1]} r={8} fill="#FFFFFF" opacity={0.96} />
+      <circle cx={head[0]} cy={head[1]} r={13} fill="#FFE9CC" opacity={0.5} />
+      <circle cx={head[0]} cy={head[1]} r={26} fill="#FFB067" opacity={0.26} filter="url(#soft)" />
     </g>
   );
 };
@@ -177,9 +178,24 @@ export const Y3: React.FC<SceneProps> = ({ lead, vo, D }) => {
         {/* --- earth limb, rises for the entry beat --------------------- */}
         <g opacity={entry}>
           <circle cx={limb.cx} cy={limb.cy} r={limb.r} fill="url(#limbSea)" />
-          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 6} fill="none" stroke="url(#atmo)" strokeWidth={26} opacity={0.75} />
-          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 1} fill="none" stroke="#BFEFF8" strokeWidth={2.4} opacity={0.55} />
-          <circle cx={limb.cx} cy={limb.cy} r={limb.r - 10} fill="none" stroke="#0A1A24" strokeWidth={16} opacity={0.4} />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 30} fill="none" stroke="#2F7E91" strokeWidth={120} opacity={0.14} filter="url(#soft)" />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 10} fill="none" stroke="#5FB8CE" strokeWidth={62} opacity={0.24} filter="url(#soft)" />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r + 2} fill="none" stroke="#9BE2F0" strokeWidth={22} opacity={0.32} />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r} fill="none" stroke="#D8F6FC" strokeWidth={2.6} opacity={0.7} />
+          <circle cx={limb.cx} cy={limb.cy} r={limb.r - 8} fill="none" stroke="#0A1A24" strokeWidth={22} opacity={0.45} />
+          {/* re-entry glow pooling just above the limb */}
+          {[0, 1, 2].map((i) => (
+            <ellipse
+              key={i}
+              cx={520 + Math.sin(frame / 40 + i) * 40 + i * 24}
+              cy={1168 + i * 10}
+              rx={120 + i * 40}
+              ry={16 + i * 6}
+              fill="#7FD4E8"
+              opacity={0.05 * entry}
+              filter="url(#soft)"
+            />
+          ))}
           {[
             { from: [960, -120] as Pt, to: [520, 1190] as Pt, lift: -150, delay: 0.0, len: 0.16 },
             { from: [1080, 40] as Pt, to: [640, 1200] as Pt, lift: -90, delay: 0.22, len: 0.13 },
