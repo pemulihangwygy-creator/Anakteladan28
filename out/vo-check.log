@@ -1,0 +1,52 @@
+VO cues: 9
+speech intervals: 391 · speech time 149.8 s · last word at 172.6 s
+stem: vo_check.wav · 174.21 s
+
+window  speech?  rms dBFS  verdict
+   0.0s   yes        -18.7   ok
+   5.0s   yes        -18.7   ok
+  10.0s   yes        -19.4   ok
+  15.0s   yes        -21.1   ok
+  20.0s   yes        -17.1   ok
+  25.0s   yes        -17.5   ok
+  30.0s   yes        -20.0   ok
+  35.0s   yes        -20.7   ok
+  40.0s   yes        -18.2   ok
+  45.0s   yes        -18.0   ok
+  50.0s   yes        -18.0   ok
+  55.0s   yes        -19.5   ok
+  60.0s   yes        -20.6   ok
+  65.0s   yes        -18.2   ok
+  70.0s   yes        -17.4   ok
+  75.0s   yes        -21.2   ok
+  80.0s   yes        -19.0   ok
+  85.0s   yes        -18.6   ok
+  90.0s   yes        -17.9   ok
+  95.0s   yes        -18.6   ok
+ 100.0s   yes        -19.6   ok
+ 105.0s   yes        -19.1   ok
+ 110.0s   yes        -18.0   ok
+ 115.0s   yes        -19.2   ok
+ 120.0s   yes        -18.5   ok
+ 125.0s   yes        -18.6   ok
+ 130.0s   yes        -20.1   ok
+ 135.0s   yes        -18.8   ok
+ 140.0s   yes        -20.6   ok
+ 145.0s   yes        -19.2   ok
+ 150.0s   yes        -18.2   ok
+ 155.0s   yes        -20.7   ok
+ 160.0s   yes        -18.1   ok
+ 165.0s   yes        -19.4   ok
+ 170.0s   yes        -23.6   ok
+
+y1:   0.30– 14.28s   -18.6 dBFS  ok
+y2:  15.28– 37.07s   -18.5 dBFS  ok
+y3:  37.78– 58.64s   -18.5 dBFS  ok
+y4:  59.35– 79.69s   -19.0 dBFS  ok
+y5:  80.42– 99.93s   -18.4 dBFS  ok
+y6: 100.63–118.61s   -18.7 dBFS  ok
+y7: 119.32–138.28s   -18.8 dBFS  ok
+y8: 139.07–156.15s   -19.3 dBFS  ok
+y9: 157.12–172.56s   -19.3 dBFS  ok
+
+VO CHECK PASSED — narration is continuous from the first word to the last.
