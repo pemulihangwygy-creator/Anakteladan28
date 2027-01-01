@@ -1,0 +1,91 @@
+[
+  {
+    "file": "audio/bed.mp3",
+    "atFrame": 0,
+    "frames": 10536,
+    "gain": 0.3,
+    "kind": "music",
+    "label": "score bed"
+  },
+  {
+    "file": "vo/vo01.mp3",
+    "atFrame": 18,
+    "frames": 841,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y1 vo"
+  },
+  {
+    "file": "vo/vo02.mp3",
+    "atFrame": 917,
+    "frames": 1309,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y2 vo"
+  },
+  {
+    "file": "vo/vo03.mp3",
+    "atFrame": 2267,
+    "frames": 1253,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y3 vo"
+  },
+  {
+    "file": "vo/vo04.mp3",
+    "atFrame": 3561,
+    "frames": 1223,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y4 vo"
+  },
+  {
+    "file": "vo/vo05.mp3",
+    "atFrame": 4825,
+    "frames": 1172,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y5 vo"
+  },
+  {
+    "file": "vo/vo06.mp3",
+    "atFrame": 6038,
+    "frames": 1080,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y6 vo"
+  },
+  {
+    "file": "vo/vo07.mp3",
+    "atFrame": 7159,
+    "frames": 1140,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y7 vo"
+  },
+  {
+    "file": "vo/vo08.mp3",
+    "atFrame": 8344,
+    "frames": 1027,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y8 vo"
+  },
+  {
+    "file": "vo/vo09.mp3",
+    "atFrame": 9427,
+    "frames": 929,
+    "gain": 1,
+    "rate": 1,
+    "kind": "vo",
+    "label": "y9 vo"
+  }
+]

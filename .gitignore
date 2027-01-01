@@ -1,0 +1,7 @@
+node_modules
+out
+.vercel
+
+# the film is drawn entirely in code: no generated raster plates are kept
+assets/plates/
+*.plate.webp

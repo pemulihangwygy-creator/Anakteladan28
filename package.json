@@ -1,0 +1,31 @@
+{
+  "name": "anakteladan28-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anakteladan28 2D motion-graphics production system (Remotion).",
+  "scripts": {
+    "score": "node tools/score.mjs",
+    "vo": "node tools/measure-vo.mjs",
+    "audio": "node tools/score.mjs && node tools/audio.mjs",
+    "mix": "node tools/mix.mjs",
+    "qa": "node tools/qa.mjs",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Anakteladan28",
+    "render": "remotion render src/index.ts Anakteladan28 out/video.mp4 --codec=h264 --crf=17 --x264-preset=medium --concurrency=2 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@types/react": "19.0.2",
+    "lamejs": "1.2.1",
+    "music-metadata": "^13.10.0",
+    "typescript": "5.7.2"
+  }
+}
